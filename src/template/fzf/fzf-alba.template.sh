@@ -1,0 +1,12 @@
+export FZF_DEFAULT_OPTS="\
+--color=bg:{{ALBA_BLACK}},bg+:{{ALBA_GREY1}} \
+--color=fg:{{ALBA_HAZE}},fg+:{{ALBA_PEACH}} \
+--color=hl:{{ALBA_ORANGE}},hl+:{{ALBA_ORANGE}} \
+--color=info:{{ALBA_GREY6}} \
+--color=prompt:{{ALBA_ORANGE}} \
+--color=pointer:{{ALBA_PEACH}} \
+--color=marker:{{ALBA_GREEN}} \
+--color=spinner:{{ALBA_CYAN}} \
+--color=header:{{ALBA_GREY6}} \
+--color=gutter:{{ALBA_BLACK}} \
+--color=border:{{ALBA_GREY3}}"

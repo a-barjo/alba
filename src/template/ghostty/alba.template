@@ -1,0 +1,19 @@
+background = {{ALBA_BLACK}}
+foreground = {{ALBA_HAZE}}
+
+palette = 0={{ALBA_BLACK}}
+palette = 1={{ALBA_ROUGE}}
+palette = 2={{ALBA_GREEN}}
+palette = 3={{ALBA_LUZ}}
+palette = 4={{ALBA_ORANGE}}
+palette = 5={{ALBA_ORANGE2}}
+palette = 6={{ALBA_ORANGE3}}
+palette = 7={{ALBA_WHITE}}
+palette = 8={{ALBA_GREY5}}
+palette = 9={{ALBA_RED_BRIGHT}}
+palette = 10={{ALBA_GREEN_BRIGHT}}
+palette = 11={{ALBA_YELLOW_BRIGHT}}
+palette = 12={{ALBA_ORANGE_BRIGHT}}
+palette = 13={{ALBA_ORANGE2_BRIGHT}}
+palette = 14={{ALBA_ORANGE3_BRIGHT}}
+palette = 15={{ALBA_HAZE}}
