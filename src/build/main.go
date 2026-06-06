@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 )
 
@@ -55,10 +56,11 @@ func loadMetadata(templateDir string) map[string]string {
 }
 
 func main() {
-	root, err := filepath.Abs(filepath.Join("..", ".."))
-	if err != nil {
-		panic(err)
+	_, filename, _, ok := runtime.Caller(0)
+	if !ok {
+		panic("could not determine source location")
 	}
+	root := filepath.Dir(filepath.Dir(filepath.Dir(filename)))
 
 	paletteBytes, err := os.ReadFile(filepath.Join(root, "src", "palette.json"))
 	if err != nil {

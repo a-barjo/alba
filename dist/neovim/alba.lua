@@ -3,25 +3,25 @@ vim.cmd.highlight("clear")
 
 vim.g.colors_name = "alba"
 
-vim.g.AlbaGrey1 = "#1d121f"
-vim.g.AlbaGrey2 = "#2f2431"
-vim.g.AlbaGrey3 = "#413643"
-vim.g.AlbaGrey4 = "#554a57"
-vim.g.AlbaGrey5 = "#6b606d"
-vim.g.AlbaGrey6 = "#837885"
-vim.g.AlbaGrey7 = "#9d929f"
-vim.g.AlbaGrey8 = "#cdc2cf"
+vim.g.AlbaGrey1 = "#160f1a"
+vim.g.AlbaGrey2 = "#241826"
+vim.g.AlbaGrey3 = "#463046"
+vim.g.AlbaGrey4 = "#5d4559"
+vim.g.AlbaGrey5 = "#795c6e"
+vim.g.AlbaGrey6 = "#967c89"
+vim.g.AlbaGrey7 = "#b5a6ab"
+vim.g.AlbaGrey8 = "#ded8d9"
 
 vim.g.AlbaCoral = "#ffbdbd"
 vim.g.AlbaDusk = "#e2c2ff"
-vim.g.AlbaHaze = "#ffeed8"
-vim.g.AlbaLuz = "#ffd485"
-vim.g.AlbaOrange = "#ffac6a"
-vim.g.AlbaPeach = "#ffc099"
+vim.g.AlbaHaze = "#ffe8ca"
+vim.g.AlbaLuz = "#ffde87"
+vim.g.AlbaOrange = "#ffb574"
+vim.g.AlbaPeach = "#ffcf9f"
 vim.g.AlbaPink = "#ffa3c4"
 vim.g.AlbaRouge = "#ff8f8f"
 
-vim.g.AlbaBlack = "#0f0810"
+vim.g.AlbaBlack = "#0e070f"
 vim.g.AlbaRed = vim.g.AlbaRouge
 vim.g.AlbaGreen = "#c4d89a"
 vim.g.AlbaYellow = vim.g.AlbaLuz
@@ -33,14 +33,14 @@ vim.g.AlbaWhite = "#ffffff"
 -- Editor
 
 vim.api.nvim_set_hl(0, "CmpItemAbbrMatch", { fg = vim.g.AlbaWhite })
-vim.api.nvim_set_hl(0, "ColorColumn", { bg = vim.g.AlbaGrey1 })
+vim.api.nvim_set_hl(0, "ColorColumn", { bg = vim.g.AlbaBlack })
 vim.api.nvim_set_hl(0, "Comment", { fg = vim.g.AlbaGrey6, italic = true })
 vim.api.nvim_set_hl(0, "CurSearch", { fg = vim.g.AlbaBlack, bg = vim.g.AlbaLuz })
 vim.api.nvim_set_hl(0, "CursorColumn", { bg = vim.g.AlbaGrey3 })
 vim.api.nvim_set_hl(0, "CursorLine", { bg = vim.g.AlbaGrey1 })
-vim.api.nvim_set_hl(0, "CursorLineFold", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaGrey1 })
-vim.api.nvim_set_hl(0, "CursorLineNr", { fg = vim.g.AlbaWhite, bg = vim.g.AlbaGrey2, bold = false })
-vim.api.nvim_set_hl(0, "CursorLineSign", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaGrey1 })
+vim.api.nvim_set_hl(0, "CursorLineFold", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaBlack })
+vim.api.nvim_set_hl(0, "CursorLineNr", { fg = vim.g.AlbaWhite, bold = true })
+vim.api.nvim_set_hl(0, "CursorLineSign", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaBlack })
 vim.api.nvim_set_hl(0, "DiagnosticError", { fg = vim.g.AlbaRouge })
 vim.api.nvim_set_hl(0, "DiagnosticHint", { fg = vim.g.AlbaPink })
 vim.api.nvim_set_hl(0, "DiagnosticInfo", { fg = vim.g.AlbaOrange })
@@ -50,9 +50,9 @@ vim.api.nvim_set_hl(0, "DiagnosticUnderlineInfo", { sp = vim.g.AlbaOrange, under
 vim.api.nvim_set_hl(0, "DiagnosticUnderlineWarn", { sp = vim.g.AlbaPeach, undercurl = true })
 vim.api.nvim_set_hl(0, "DiagnosticWarn", { fg = vim.g.AlbaPeach })
 vim.api.nvim_set_hl(0, "DiffAdd", { bg = vim.g.AlbaGrey2 })
-vim.api.nvim_set_hl(0, "DiffChange", { bg = vim.g.AlbaGrey2 })
-vim.api.nvim_set_hl(0, "DiffDelete", { fg = vim.g.AlbaGrey2 })
-vim.api.nvim_set_hl(0, "DiffText", { bg = vim.g.AlbaGrey5 })
+vim.api.nvim_set_hl(0, "DiffChange", { bg = vim.g.AlbaGrey1 })
+vim.api.nvim_set_hl(0, "DiffDelete", { fg = vim.g.AlbaGrey3 })
+vim.api.nvim_set_hl(0, "DiffText", { bg = vim.g.AlbaGrey4 })
 vim.api.nvim_set_hl(0, "Directory", { fg = vim.g.AlbaOrange })
 vim.api.nvim_set_hl(0, "EndOfBuffer", { fg = vim.g.AlbaGrey4 })
 vim.api.nvim_set_hl(0, "Error", { fg = vim.g.AlbaRouge, bg = vim.g.AlbaBlack })
@@ -60,13 +60,13 @@ vim.api.nvim_set_hl(0, "ErrorMsg", { fg = vim.g.AlbaRouge })
 vim.api.nvim_set_hl(0, "Float", { fg = vim.g.AlbaPink })
 vim.api.nvim_set_hl(0, "FloatBorder", { fg = vim.g.AlbaGrey2, bg = vim.g.AlbaBlack })
 vim.api.nvim_set_hl(0, "FloatTitle", { fg = vim.g.AlbaGrey8, bg = vim.g.AlbaBlack })
-vim.api.nvim_set_hl(0, "FoldColumn", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaGrey1 })
+vim.api.nvim_set_hl(0, "FoldColumn", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaBlack })
 vim.api.nvim_set_hl(0, "Folded", { fg = vim.g.AlbaGrey7, bg = vim.g.AlbaGrey2 })
-vim.api.nvim_set_hl(0, "GitSignsAdd", { fg = vim.g.AlbaGreen, bg = vim.g.AlbaGrey1 })
-vim.api.nvim_set_hl(0, "GitSignsChange", { fg = vim.g.AlbaGrey5, bg = vim.g.AlbaGrey1 })
-vim.api.nvim_set_hl(0, "GitSignsDelete", { fg = vim.g.AlbaRouge, bg = vim.g.AlbaGrey1 })
+vim.api.nvim_set_hl(0, "GitSignsAdd", { fg = vim.g.AlbaGreen, bg = vim.g.AlbaBlack })
+vim.api.nvim_set_hl(0, "GitSignsChange", { fg = vim.g.AlbaGrey5, bg = vim.g.AlbaBlack })
+vim.api.nvim_set_hl(0, "GitSignsDelete", { fg = vim.g.AlbaRouge, bg = vim.g.AlbaBlack })
 vim.api.nvim_set_hl(0, "IncSearch", { fg = vim.g.AlbaBlack, bg = vim.g.AlbaLuz })
-vim.api.nvim_set_hl(0, "LineNr", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaGrey1 })
+vim.api.nvim_set_hl(0, "LineNr", { fg = vim.g.AlbaGrey3, bg = vim.g.AlbaBlack })
 vim.api.nvim_set_hl(0, "ModeMsg", { fg = vim.g.AlbaHaze })
 vim.api.nvim_set_hl(0, "MoreMsg", { fg = vim.g.AlbaPeach })
 vim.api.nvim_set_hl(0, "MoreMsg", { fg = vim.g.AlbaPink })
@@ -79,7 +79,7 @@ vim.api.nvim_set_hl(0, "PmenuMatch", { fg = vim.g.AlbaWhite, bg = vim.g.AlbaGrey
 vim.api.nvim_set_hl(0, "PmenuSel", { fg = vim.g.AlbaGrey8, bg = vim.g.AlbaGrey2 })
 vim.api.nvim_set_hl(0, "QuickFixLine", { bg = vim.g.AlbaGrey3 })
 vim.api.nvim_set_hl(0, "Search", { fg = vim.g.AlbaHaze, bg = vim.g.AlbaGrey3 })
-vim.api.nvim_set_hl(0, "SignColumn", { bg = vim.g.AlbaGrey1 })
+vim.api.nvim_set_hl(0, "SignColumn", { bg = vim.g.AlbaBlack })
 vim.api.nvim_set_hl(0, "SpellBad", { fg = vim.g.AlbaRouge, undercurl = true })
 vim.api.nvim_set_hl(0, "SpellCap", { fg = vim.g.AlbaPeach, undercurl = true })
 vim.api.nvim_set_hl(0, "SpellLocal", { fg = vim.g.AlbaPink, undercurl = true })
@@ -87,17 +87,20 @@ vim.api.nvim_set_hl(0, "SpellRare", { fg = vim.g.AlbaHaze, undercurl = true })
 vim.api.nvim_set_hl(0, "StatusLine", { fg = vim.g.AlbaGrey8, bg = vim.g.AlbaGrey1 })
 vim.api.nvim_set_hl(0, "StatusLineNC", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaGrey1 })
 vim.api.nvim_set_hl(0, "Substitute", { fg = vim.g.AlbaBlack, bg = vim.g.AlbaLuz })
-vim.api.nvim_set_hl(0, "TabLine", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaGrey1 })
+vim.api.nvim_set_hl(0, "TabLine", { fg = vim.g.AlbaGrey5, bg = vim.g.AlbaGrey1 })
 vim.api.nvim_set_hl(0, "TabLineFill", { bg = vim.g.AlbaGrey1 })
 vim.api.nvim_set_hl(0, "TabLineSel", { fg = vim.g.AlbaGrey8, bg = vim.g.AlbaGrey2 })
 vim.api.nvim_set_hl(0, "Title", { fg = vim.g.AlbaOrange })
 vim.api.nvim_set_hl(0, "Underlined", { fg = vim.g.AlbaHaze, underline = true })
-vim.api.nvim_set_hl(0, "VertSplit", { fg = vim.g.AlbaGrey5, bg = vim.g.AlbaGrey1 })
-vim.api.nvim_set_hl(0, "Visual", { bg = vim.g.AlbaGrey3 })
+vim.api.nvim_set_hl(0, "VertSplit", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaBlack })
+vim.api.nvim_set_hl(0, "Visual", { bg = vim.g.AlbaGrey2 })
 vim.api.nvim_set_hl(0, "WarningMsg", { fg = vim.g.AlbaOrange })
 vim.api.nvim_set_hl(0, "WinBar", { fg = vim.g.AlbaGrey8, bg = vim.g.AlbaGrey1 })
 vim.api.nvim_set_hl(0, "WinBarNC", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaGrey1 })
-vim.api.nvim_set_hl(0, "WinSeparator", { fg = vim.g.AlbaGrey2, bg = vim.g.AlbaGrey1 })
+vim.api.nvim_set_hl(0, "WinSeparator", { fg = vim.g.AlbaGrey2, bg = vim.g.AlbaBlack })
+vim.api.nvim_set_hl(0, "diffAdded", { fg = vim.g.AlbaGreen })
+vim.api.nvim_set_hl(0, "diffChanged", { fg = vim.g.AlbaPeach })
+vim.api.nvim_set_hl(0, "diffRemoved", { fg = vim.g.AlbaRouge })
 
 -- Syntax
 
@@ -106,7 +109,7 @@ vim.g.AlbaFunction = vim.g.AlbaRouge
 vim.g.AlbaKeyword = vim.g.AlbaOrange
 vim.g.AlbaMisc = vim.g.AlbaDusk
 vim.g.AlbaProperty = vim.g.AlbaCoral
-vim.g.AlbaStorage = vim.g.AlbaGrey7
+vim.g.AlbaStorage = vim.g.AlbaGrey6
 vim.g.AlbaString = vim.g.AlbaPeach
 vim.g.AlbaType = vim.g.AlbaPink
 vim.g.AlbaVariable = vim.g.AlbaHaze
@@ -120,7 +123,7 @@ vim.api.nvim_set_hl(0, "Function", { fg = vim.g.AlbaFunction })
 vim.api.nvim_set_hl(0, "Identifier", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "Keyword", { fg = vim.g.AlbaKeyword })
 vim.api.nvim_set_hl(0, "Operator", { fg = vim.g.AlbaVariable })
-vim.api.nvim_set_hl(0, "PreProc", { fg = vim.g.AlbaKeyword })
+vim.api.nvim_set_hl(0, "PreProc", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "Question", { fg = vim.g.AlbaString })
 vim.api.nvim_set_hl(0, "Quote", { fg = vim.g.AlbaString })
 vim.api.nvim_set_hl(0, "Special", { fg = vim.g.AlbaMisc })
@@ -139,15 +142,55 @@ vim.api.nvim_set_hl(0, "netrwClassify", { fg = vim.g.AlbaProperty })
 --
 
 
--- C
+-- Ada
 
-vim.api.nvim_set_hl(0, "cStorageClass", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "adaSpecial", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "adaInc", { fg = vim.g.AlbaFunction })
+vim.api.nvim_set_hl(0, "adaBegin", { fg = vim.g.AlbaKeyword })
+vim.api.nvim_set_hl(0, "adaOperator", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "adaAttribute", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "adaStatement", { fg = vim.g.AlbaFunction })
+vim.api.nvim_set_hl(0, "adaAssignment", { fg = vim.g.AlbaStorage })
+
+
+-- Awk
+
+vim.api.nvim_set_hl(0, "awkExpression", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "awkOperator", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "awkArrayElement", { fg = vim.g.AlbaConstant })
+vim.api.nvim_set_hl(0, "awkComma", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "awkBrktRegExp", { fg = vim.g.AlbaConstant })
+vim.api.nvim_set_hl(0, "awkSearch", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "awkSemicolon", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "awkPatterns", { fg = vim.g.AlbaFunction })
+vim.api.nvim_set_hl(0, "awkVariables", { fg = vim.g.AlbaProperty })
+
+-- C++
+
+vim.api.nvim_set_hl(0, "cppRawStringDelimiter", { fg = vim.g.AlbaConstant })
+vim.api.nvim_set_hl(0, "cppStorageClass", { fg = vim.g.AlbaKeyword })
+vim.api.nvim_set_hl(0, "cppStructure", { fg = vim.g.AlbaKeyword })
 
 
 -- CSharp
 
 vim.api.nvim_set_hl(0, "csNewType", { fg = vim.g.AlbaType })
 vim.api.nvim_set_hl(0, "csOpSymbols", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "csIsType", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "csOpSymbols", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "csNew", { fg = vim.g.AlbaMisc })
+
+
+-- C
+
+vim.api.nvim_set_hl(0, "cStorageClass", { fg = vim.g.AlbaKeyword })
+vim.api.nvim_set_hl(0, "cCharacter", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "cOperator", { fg = vim.g.AlbaFunction })
+
+
+-- Clojure
+
+vim.api.nvim_set_hl(0, "clojureParen", { fg = vim.g.AlbaStorage })
 
 
 -- CSS
@@ -212,13 +255,69 @@ vim.api.nvim_set_hl(0, "cssUIProp", { fg = vim.g.AlbaProperty })
 -- Dart
 
 vim.api.nvim_set_hl(0, "dartNumber", { fg = vim.g.AlbaConstant })
-vim.api.nvim_set_hl(0, "dartRepeat", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "dartRepeat", { fg = vim.g.AlbaKeyword })
+
+-- Erlang
+
+vim.api.nvim_set_hl(0, "erlangAttribute", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "erlangAtom", { fg = vim.g.AlbaType })
+vim.api.nvim_set_hl(0, "erlangBracket", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "erlangLocalFuncCall", { fg = vim.g.AlbaFunction })
+vim.api.nvim_set_hl(0, "erlangRightArrow", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "erlangVariable", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "erlangGlobalFuncCall", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "erlangPipe", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "erlangModifier", { fg = vim.g.AlbaType })
+
+
+-- Fortran
+
+vim.api.nvim_set_hl(0, "fortranUnitHeader", { fg = vim.g.AlbaKeyword })
+vim.api.nvim_set_hl(0, "fortranUnitName", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "fortranStorageClass", { fg = vim.g.AlbaProperty })
 
 
 -- Go
 
 vim.api.nvim_set_hl(0, "goBuiltins", { fg = vim.g.AlbaFunction })
 vim.api.nvim_set_hl(0, "goDeclType", { fg = vim.g.AlbaMisc })
+
+
+-- Groovy
+
+vim.api.nvim_set_hl(0, "groovyClassDecl", { fg = vim.g.AlbaKeyword })
+vim.api.nvim_set_hl(0, "groovyCommentTitle", { fg = vim.g.AlbaStorage })
+
+
+-- Haskell
+
+vim.api.nvim_set_hl(0, "hsModule", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "hsImport", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "hsImportModuleName", { fg = vim.g.AlbaString })
+vim.api.nvim_set_hl(0, "hsStructure", { fg = vim.g.AlbaKeyword })
+vim.api.nvim_set_hl(0, "ConId", { fg = vim.g.AlbaType })
+vim.api.nvim_set_hl(0, "hsVarSym", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "hsConSym", { fg = vim.g.AlbaMisc })
+
+
+-- Java
+
+vim.api.nvim_set_hl(0, "javaClassDecl", { fg = vim.g.AlbaKeyword })
+vim.api.nvim_set_hl(0, "javaConceptKind", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "javaImportDeclBlock", { fg = vim.g.AlbaString })
+vim.api.nvim_set_hl(0, "javaLabel", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "javaLabelRegion", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "javaOperator", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "javaScopeDecl", { fg = vim.g.AlbaKeyword })
+vim.api.nvim_set_hl(0, "javaStorageClass", { fg = vim.g.AlbaProperty })
+
+
+
+
+
+
+
+
 
 
 -- HTML
@@ -236,16 +335,6 @@ vim.api.nvim_set_hl(0, "htmlTag", { fg = vim.g.AlbaGrey7 })
 vim.api.nvim_set_hl(0, "htmlTitle", { fg = vim.g.AlbaVariable })
 
 
--- Java
-
-vim.api.nvim_set_hl(0, "javaClassDecl", { fg = vim.g.AlbaType })
-vim.api.nvim_set_hl(0, "javaConceptKind", { fg = vim.g.AlbaMisc })
-vim.api.nvim_set_hl(0, "javaImportDeclBlock", { fg = vim.g.AlbaString })
-vim.api.nvim_set_hl(0, "javaLabel", { fg = vim.g.AlbaProperty })
-vim.api.nvim_set_hl(0, "javaLabelRegion", { fg = vim.g.AlbaMisc })
-vim.api.nvim_set_hl(0, "javaOperator", { fg = vim.g.AlbaFunction })
-vim.api.nvim_set_hl(0, "javaScopeDecl", { fg = vim.g.AlbaKeyword })
-vim.api.nvim_set_hl(0, "javaStorageClass", { fg = vim.g.AlbaMisc })
 
 
 -- JavaScript
@@ -343,14 +432,42 @@ vim.api.nvim_set_hl(0, "rustStorage", { fg = vim.g.AlbaProperty })
 
 vim.api.nvim_set_hl(0, "shCmdSubRegion", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "shCommandSub", { fg = vim.g.AlbaProperty })
-vim.api.nvim_set_hl(0, "shDeref", { fg = vim.g.AlbaType })
+vim.api.nvim_set_hl(0, "shDeref", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "shDerefSimple", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "shFunctionExprRegion", { fg = vim.g.AlbaVariable })
-vim.api.nvim_set_hl(0, "shFunctionOne", { fg = vim.g.AlbaFunction })
-vim.api.nvim_set_hl(0, "shFunctionOne", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "shFunctionOne", { fg = vim.g.AlbaKeyword })
 vim.api.nvim_set_hl(0, "shRedir", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "shTestOpr", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "shVariable", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "shDerefVar", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "shDerefSpecial", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "shDerefOffset", { fg = vim.g.AlbaConstant })
+vim.api.nvim_set_hl(0, "shFunctionExpr", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "shVar", { fg = vim.g.AlbaConstant })
+vim.api.nvim_set_hl(0, "shDerefVarArray", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "shStatement", { fg = vim.g.AlbaFunction })
+vim.api.nvim_set_hl(0, "shLoop", { fg = vim.g.AlbaKeyword })
+vim.api.nvim_set_hl(0, "shForPP", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "shQuote", { fg = vim.g.AlbaString })
+vim.api.nvim_set_hl(0, "shDblBrace", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "shBracketExprDelim", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "shSnglCase", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "shCaseLabel", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "shCaseEsac", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "shCaseRange", { fg = vim.g.AlbaConstant })
+vim.api.nvim_set_hl(0, "bashSpecialVariables", { fg = vim.g.AlbaType })
+vim.api.nvim_set_hl(0, "shNoQuote", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "shArithmetic", { fg = vim.g.AlbaConstant })
+vim.api.nvim_set_hl(0, "shRange", { fg = vim.g.AlbaType })
+vim.api.nvim_set_hl(0, "shDblParen", { fg = vim.g.AlbaType })
+vim.api.nvim_set_hl(0, "shCurlyIn", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "shOperator", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "shShellVariables", { fg = vim.g.AlbaType })
+vim.api.nvim_set_hl(0, "shFunctionTwo", { fg = vim.g.AlbaVariable })
+
+
+
+
 
 
 -- SQL
