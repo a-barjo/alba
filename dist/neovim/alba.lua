@@ -202,6 +202,7 @@ vim.api.nvim_set_hl(0, "csOpSymbols", { fg = vim.g.AlbaMisc })
 
 -- CSS
 
+vim.api.nvim_set_hl(0, "cssAtKeyword", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "cssAtRule", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "cssAtRule", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "cssAttrComma", { fg = vim.g.AlbaVariable })
@@ -502,6 +503,7 @@ vim.api.nvim_set_hl(0, "rustDerive", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "rustDynKeyword", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "rustEnumVariant", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "rustFuncName", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "rustIdentifier", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "rustMacro", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "rustModPath", { fg = vim.g.AlbaString })
 vim.api.nvim_set_hl(0, "rustModPathSep", { fg = vim.g.AlbaStorage })

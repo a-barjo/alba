@@ -1,28 +1,42 @@
 @font-face {
-  font-family: 'AdwaitaMono Nerd Font';
-  src: url('fonts/AdwaitaMonoNerdFont-Regular.ttf') format('truetype');
+  font-family: 'Roboto Mono';
+  src: url('fonts/RobotoMono-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'AdwaitaMono Nerd Font';
-  src: url('fonts/AdwaitaMonoNerdFont-Bold.ttf') format('truetype');
+  font-family: 'Roboto Mono';
+  src: url('fonts/RobotoMono-Bold.ttf') format('truetype');
   font-weight: bold;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'AdwaitaMono Nerd Font';
-  src: url('fonts/AdwaitaMonoNerdFont-Italic.ttf') format('truetype');
+  font-family: 'Roboto Mono';
+  src: url('fonts/RobotoMono-Italic.ttf') format('truetype');
   font-weight: normal;
   font-style: italic;
 }
 
 @font-face {
-  font-family: 'AdwaitaMono Nerd Font';
-  src: url('fonts/AdwaitaMonoNerdFont-BoldItalic.ttf') format('truetype');
+  font-family: 'Roboto Mono';
+  src: url('fonts/RobotoMono-BoldItalic.ttf') format('truetype');
   font-weight: bold;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('fonts/RobotoMono-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('fonts/RobotoMono-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
   font-style: italic;
 }
 
@@ -35,8 +49,8 @@
 body {
   background-color: #0e070f;
   color: #ffdec2;
-  font-family: 'AdwaitaMono Nerd Font', monospace;
-  font-weight: 700;
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 500;
   padding: 2rem;
   display: flex;
   flex-direction: column;
