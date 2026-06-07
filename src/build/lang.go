@@ -19,6 +19,7 @@ func langDisplayName(lang string) string {
 		"css":        "CSS",
 		"html":       "HTML",
 		"javascript": "JavaScript",
+		"json":       "JSON",
 		"objectivec": "Objective-C",
 		"ocaml":      "OCaml",
 		"php":        "PHP",
