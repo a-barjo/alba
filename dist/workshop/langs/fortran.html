@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Fortran</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Comment { color: #967c89; font-style: italic }
+.fortranUnitHeader { color: #ffac70 }
+.fortranUnitName { color: #ffdec2 }
+.Type { color: #fbb1cd }
+.Operator { color: #ffdec2 }
+.Constant { color: #ffd285 }
+.Statement { color: #ffac70 }
+.Keyword { color: #ffac70 }
+.String { color: #ffc89e }
+</style>
+</head>
+<body>
+<pre>
+<span class="Comment">! Fortran example</span>
+<span class="fortranUnitHeader">program</span> <span class="fortranUnitName">factorial</span>
+  <span class="Type">implicit none</span>
+<span class="Type">  integer</span> :: n, <span class="fortranUnitHeader">result</span>
+
+  n <span class="Operator">=</span> <span class="Constant">5</span>
+  <span class="fortranUnitHeader">result</span> <span class="Operator">=</span> <span class="Constant">1</span>
+
+  <span class="Statement">do</span> <span class="Statement">while</span> (n <span class="Operator">&gt;</span> <span class="Constant">0</span>)
+    <span class="fortranUnitHeader">result</span> <span class="Operator">=</span> <span class="fortranUnitHeader">result</span> <span class="Operator">*</span> n
+    n <span class="Operator">=</span> n <span class="Operator">-</span> <span class="Constant">1</span>
+  <span class="Statement">end do</span>
+
+  <span class="Keyword">print</span> <span class="Operator">*</span>, <span class="String">&quot;result:&quot;</span>, <span class="fortranUnitHeader">result</span>
+<span class="fortranUnitHeader">end program</span> <span class="fortranUnitName">factorial</span>
+
+</pre>
+</body>
+</html>

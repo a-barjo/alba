@@ -1,0 +1,74 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0e070f;
+  color: #ffdec2;
+  font-family: monospace;
+  padding: 2rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* @comment → Comment → GREY6 italic */
+.hl-comment  { color: #967c89; font-style: italic; }
+
+/* @string, @string.documentation, @string.regexp → String → PEACH */
+.hl-string   { color: #ffc89e; }
+
+/* @constant, @number, @boolean, @character → Constant → LUZ */
+.hl-constant { color: #ffd285; }
+
+/* @function, @function.call, @function.method, @function.method.call → Function → ROUGE */
+.hl-function { color: #f99880; }
+
+/* @keyword, @keyword.conditional, @keyword.repeat, @keyword.exception, @keyword.return,
+   @keyword.function, @keyword.coroutine, @keyword.operator, @label → Keyword/Statement → ORANGE */
+.hl-keyword  { color: #ffac70; }
+
+/* @type, @type.builtin, @type.definition, @keyword.type → Type → PINK */
+.hl-type     { color: #fbb1cd; }
+
+/* @property, @variable.parameter, @variable.member, @keyword.import,
+   @keyword.directive, @constant.macro, @function.macro, @attribute,
+   @module → Identifier/PreProc → CORAL */
+.hl-property { color: #ffc0bd; }
+
+/* @constructor, @function.builtin, @constant.builtin, @attribute.builtin,
+   @string.escape, @string.special, @character.special, @tag,
+   @tag.builtin, @keyword.debug → Special → DUSK */
+.hl-misc     { color: #dbbcf0; }
+
+/* @variable, @variable.builtin, @punctuation.*, @operator → AlbaVariable → HAZE */
+.hl-variable { color: #ffdec2; }
+
+/* AlbaStorage (= AlbaGrey7) → used by many language-specific groups */
+.hl-storage  { color: #b5a6ab; }
+
+/* @diff.plus → diffAdded → GREEN */
+.hl-green    { color: #c4d89a; }
+
+/* Extra aliases for readability */
+.hl-tag      { color: #dbbcf0; }           /* @tag → Special → DUSK */
+.hl-tag-attr { color: #ffc0bd; }          /* @tag.attribute → Identifier → CORAL */
+.hl-tag-delim { color: #ffdec2; }          /* @tag.delimiter → Operator → HAZE */
+.hl-constructor { color: #dbbcf0; }        /* @constructor → Special → DUSK */
+.hl-builtin  { color: #dbbcf0; }           /* @*.builtin → Special → DUSK */
+.hl-escape   { color: #dbbcf0; }           /* @string.escape → Special -> DUSK */
+.hl-param    { color: #ffc0bd; }          /* @variable.parameter → Identifier → CORAL */
+.hl-member   { color: #ffc0bd; }          /* @variable.member → Identifier → CORAL */
+.hl-module   { color: #ffc0bd; }          /* @module → Identifier → CORAL */
+.hl-attribute { color: #ffc0bd; }         /* @attribute → Macro/PreProc → CORAL */
+.hl-operator { color: #ffdec2; }           /* @operator → Operator → HAZE */
+.hl-label    { color: #ffac70; }         /* @label → Label/Statement → ORANGE */
+.hl-number   { color: #ffd285; }            /* @number → Constant → LUZ */
+.hl-boolean  { color: #ffd285; }            /* @boolean → Constant → LUZ */
+.hl-white    { color: #ffffff; }

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Go</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Statement { color: #ffac70 }
+.String { color: #ffc89e }
+.Comment { color: #967c89; font-style: italic }
+.Keyword { color: #ffac70 }
+.goDeclType { color: #dbbcf0 }
+.Type { color: #fbb1cd }
+.Constant { color: #ffd285 }
+.Special { color: #dbbcf0 }
+.goBuiltins { color: #f99880 }
+</style>
+</head>
+<body>
+<pre>
+<span class="Statement">package</span> main
+
+<span class="Statement">import</span> (
+  <span class="String">&quot;fmt&quot;</span>
+  <span class="String">&quot;strings&quot;</span>
+)
+
+<span class="Comment">// User represents a person</span>
+<span class="Keyword">type</span> User <span class="goDeclType">struct</span> {
+  Name <span class="Type">string</span>
+  Age  <span class="Type">int</span>
+}
+
+<span class="Comment">// NewUser creates a new User</span>
+<span class="Keyword">func</span> NewUser(name <span class="Type">string</span>, age <span class="Type">int</span>) User {
+  <span class="Statement">return</span> User{Name: name, Age: age}
+}
+
+<span class="Comment">// main demonstrates builtins</span>
+<span class="Keyword">func</span> main() {
+  u := NewUser(<span class="String">&quot;alice&quot;</span>, <span class="Constant">30</span>)
+  fmt.Printf(<span class="String">&quot;</span><span class="Special">%+v\n</span><span class="String">&quot;</span>, u)
+
+  <span class="Statement">if</span> u.Age &gt; <span class="Constant">18</span> {
+    items := <span class="goBuiltins">make</span>([]<span class="Type">string</span>, <span class="Constant">0</span>)
+    items = <span class="goBuiltins">append</span>(items, <span class="String">&quot;adult&quot;</span>)
+    fmt.Println(items)
+  }
+}
+
+</pre>
+</body>
+</html>

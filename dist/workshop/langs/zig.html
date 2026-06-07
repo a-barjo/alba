@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Zig</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.zigVarDecl { color: #ffac70 }
+.Operator { color: #ffdec2 }
+.zigBuiltinFn { color: #f99880 }
+.String { color: #ffc89e }
+.zigKeyword { color: #ffac70 }
+.Type { color: #fbb1cd }
+.Constant { color: #ffd285 }
+.Statement { color: #ffac70 }
+.Special { color: #dbbcf0 }
+.PreProc { color: #ffc0bd }
+.Comment { color: #967c89; font-style: italic }
+</style>
+</head>
+<body>
+<pre>
+<span class="zigVarDecl">const</span> std <span class="Operator">=</span> <span class="zigBuiltinFn">@import</span>(<span class="String">&quot;std&quot;</span>);
+<span class="zigVarDecl">const</span> stdout <span class="Operator">=</span> std.io.getStdOut().writer();
+
+<span class="zigKeyword">pub</span> <span class="zigKeyword">fn</span> main() <span class="Type">void</span> {
+  <span class="zigVarDecl">const</span> name: []<span class="zigVarDecl">const</span> <span class="Type">u8</span> <span class="Operator">=</span> <span class="String">&quot;zig&quot;</span>;
+  <span class="zigVarDecl">var</span> count: <span class="Type">u32</span> <span class="Operator">=</span> <span class="Constant">0</span>;
+
+  <span class="Statement">while</span> (count <span class="Operator">&lt;</span> <span class="Constant">3</span>) : (count <span class="Operator">+=</span> <span class="Constant">1</span>) {
+    stdout.print(<span class="String">&quot;hello {s}</span><span class="Special">\n</span><span class="String">&quot;</span>, .{name}) <span class="PreProc">catch</span> <span class="Constant">unreachable</span>;
+  }
+
+  <span class="Statement">if</span> (count <span class="Operator">==</span> <span class="Constant">3</span>) {
+    <span class="zigBuiltinFn">@panic</span>(<span class="String">&quot;done&quot;</span>);
+  }
+
+  <span class="zigVarDecl">const</span> result <span class="Operator">=</span> <span class="zigBuiltinFn">@as</span>(<span class="Type">u64</span>, <span class="zigBuiltinFn">@intCast</span>(count));
+  <span class="Comment">_</span> <span class="Operator">=</span> result;
+}
+
+</pre>
+</body>
+</html>

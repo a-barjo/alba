@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Pascal</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Statement { color: #ffac70 }
+.Type { color: #fbb1cd }
+.String { color: #ffc89e }
+.Function { color: #f99880 }
+</style>
+</head>
+<body>
+<pre>
+<span class="Statement">program</span> Hello;
+
+<span class="Statement">uses</span> SysUtils;
+
+<span class="Statement">var</span>
+  name: <span class="Type">string</span>;
+
+<span class="Statement">begin</span>
+  name := <span class="String">'World'</span>;
+  <span class="Function">WriteLn</span>(<span class="String">'Hello, '</span> + name + <span class="String">'!'</span>);
+<span class="Statement">end</span>.
+
+</pre>
+</body>
+</html>

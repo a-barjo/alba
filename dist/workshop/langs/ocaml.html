@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - OCaml</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Comment { color: #967c89; font-style: italic }
+.Keyword { color: #ffac70 }
+.ocamlKeyChar { color: #ffc0bd }
+.ocamlConstructor { color: #fbb1cd }
+.ocamlEqual { color: #ffdec2 }
+.ocamlArrow { color: #dbbcf0 }
+.ocamlEncl { color: #b5a6ab }
+.ocamlEmptyConstructor { color: #b5a6ab }
+.Float { color: #ffd285 }
+.ocamlInfixOp { color: #dbbcf0 }
+.String { color: #ffc89e }
+</style>
+</head>
+<body>
+<pre>
+<span class="Comment">(* OCaml example *)</span>
+<span class="Keyword">type</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeVar">'a</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeConstr">tree</span><span class="ocamlTypeBlank"> </span><span class="ocamlKeyChar">=</span>
+<span class="ocamlTypeBlank">  </span><span class="ocamlKeyChar">|</span><span class="ocamlTypeBlank"> </span><span class="ocamlConstructor">Leaf</span><span class="ocamlTypeBlank"> </span><span class="Keyword">of</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeVar">'a</span>
+<span class="ocamlTypeBlank">  </span><span class="ocamlKeyChar">|</span><span class="ocamlTypeBlank"> </span><span class="ocamlConstructor">Node</span><span class="ocamlTypeBlank"> </span><span class="Keyword">of</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeVar">'a</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeConstr">tree</span><span class="ocamlTypeBlank"> </span><span class="ocamlKeyChar">*</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeVar">'a</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeConstr">tree</span>
+
+<span class="Keyword">let</span> <span class="Keyword">rec</span> <span class="ocamlLCIdentifier">map</span> <span class="ocamlLCIdentifier">f</span> <span class="ocamlEqual">=</span> <span class="Keyword">function</span>
+  <span class="ocamlKeyChar">|</span> <span class="ocamlConstructor">Leaf</span> <span class="ocamlLCIdentifier">x</span> <span class="ocamlArrow">-&gt;</span> <span class="ocamlConstructor">Leaf</span> <span class="ocamlEncl">(</span><span class="ocamlLCIdentifier">f</span> <span class="ocamlLCIdentifier">x</span><span class="ocamlEncl">)</span>
+  <span class="ocamlKeyChar">|</span> <span class="ocamlConstructor">Node</span> <span class="ocamlEncl">(</span><span class="ocamlLCIdentifier">l</span>, <span class="ocamlLCIdentifier">r</span><span class="ocamlEncl">)</span> <span class="ocamlArrow">-&gt;</span> <span class="ocamlConstructor">Node</span> <span class="ocamlEncl">(</span><span class="ocamlLCIdentifier">map</span> <span class="ocamlLCIdentifier">f</span> <span class="ocamlLCIdentifier">l</span>, <span class="ocamlLCIdentifier">map</span> <span class="ocamlLCIdentifier">f</span> <span class="ocamlLCIdentifier">r</span><span class="ocamlEncl">)</span>
+
+<span class="Keyword">let</span> <span class="ocamlEmptyConstructor">()</span> <span class="ocamlEqual">=</span>
+  <span class="Keyword">let</span> <span class="ocamlLCIdentifier">t</span> <span class="ocamlEqual">=</span> <span class="ocamlConstructor">Node</span> <span class="ocamlEncl">(</span><span class="ocamlConstructor">Leaf</span> <span class="Float">1</span>, <span class="ocamlConstructor">Leaf</span> <span class="Float">2</span><span class="ocamlEncl">)</span> <span class="Keyword">in</span>
+  <span class="Keyword">let</span> <span class="ocamlLCIdentifier">t'</span> <span class="ocamlEqual">=</span> <span class="ocamlLCIdentifier">map</span> <span class="ocamlEncl">(</span><span class="Keyword">fun</span><span class="ocamlFun"> </span><span class="ocamlLCIdentifier">x</span><span class="ocamlFun"> </span><span class="ocamlArrow">-&gt;</span> <span class="ocamlLCIdentifier">x</span> <span class="ocamlInfixOp">+</span> <span class="Float">1</span><span class="ocamlEncl">)</span> <span class="ocamlLCIdentifier">t</span> <span class="Keyword">in</span>
+  <span class="ocamlLCIdentifier">print_endline</span> <span class="String">&quot;done&quot;</span>
+
+</pre>
+</body>
+</html>

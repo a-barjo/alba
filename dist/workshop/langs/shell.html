@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Shell</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Comment { color: #967c89; font-style: italic }
+.shVariable { color: #ffdec2 }
+.Constant { color: #ffd285 }
+.shLoop { color: #ffac70 }
+.Statement { color: #ffac70 }
+.shCmdSubRegion { color: #dbbcf0 }
+.shCommandSub { color: #ffc0bd }
+.shQuote { color: #ffc89e }
+.shDerefSimple { color: #ffc0bd }
+.shOperator { color: #ffdec2 }
+.shStatement { color: #f99880 }
+.String { color: #ffc89e }
+.shRange { color: #fbb1cd }
+.shTestOpr { color: #dbbcf0 }
+.PreProc { color: #ffc0bd }
+.shDerefVar { color: #ffc0bd }
+</style>
+</head>
+<body>
+<pre>
+<span class="Comment">#!/bin/bash</span>
+
+<span class="Comment"># check disk usage</span>
+<span class="shVariable">threshold</span><span class="shVarAssign">=</span><span class="Constant">90</span>
+
+<span class="shLoop">for</span><span class="shFor"> dir </span><span class="shLoop">in</span> /var/log /home; <span class="Statement">do</span>
+  <span class="shVariable">usage</span><span class="shVarAssign">=</span><span class="shCmdSubRegion">$(</span><span class="shCommandSub">df -h </span><span class="shQuote">&quot;</span><span class="shDerefSimple">$dir</span><span class="shQuote">&quot;</span><span class="shCommandSub"> </span><span class="shOperator">|</span><span class="shCommandSub"> </span><span class="shStatement">tail</span><span class="shCommandSub"> </span><span class="Constant">-1</span><span class="shCommandSub"> </span><span class="shOperator">|</span><span class="shCommandSub"> awk </span><span class="shQuote">'</span><span class="String">{print $5}</span><span class="shQuote">'</span><span class="shCommandSub"> </span><span class="shOperator">|</span><span class="shCommandSub"> </span><span class="shStatement">tr</span><span class="shCommandSub"> -d </span><span class="shQuote">'</span><span class="String">%</span><span class="shQuote">'</span><span class="shCmdSubRegion">)</span>
+  <span class="Statement">if </span><span class="shRange">[</span><span class="shExpr"> </span><span class="shQuote">&quot;</span><span class="shDerefSimple">$usage</span><span class="shQuote">&quot;</span><span class="shExpr"> </span><span class="shTestOpr">-gt</span><span class="shExpr"> </span><span class="shQuote">&quot;</span><span class="shDerefSimple">$threshold</span><span class="shQuote">&quot;</span><span class="shExpr"> </span><span class="shRange">]</span><span class="shOperator">;</span> <span class="Statement">then</span>
+    <span class="shStatement">echo</span><span class="String"> </span><span class="shQuote">&quot;</span><span class="String">WARNING: </span><span class="shDerefSimple">$dir</span><span class="String"> is at </span><span class="PreProc">${</span><span class="shDerefVar">usage</span><span class="PreProc">}</span><span class="String">%</span><span class="shQuote">&quot;</span>
+  <span class="Statement">fi</span>
+<span class="Statement">done</span>
+
+</pre>
+</body>
+</html>

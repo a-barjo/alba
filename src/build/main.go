@@ -1,9 +1,8 @@
-// Entry point: reads the palette and templates, does template substitution,
-// then generates language sample pages.
 package main
 
 import (
 	"encoding/json"
+	"flag"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -12,6 +11,9 @@ import (
 )
 
 func main() {
+	genLangs := flag.Bool("generate-lang-samples", false, "generate language sample pages (slow, requires nvim)")
+	flag.Parse()
+
 	_, filename, _, ok := runtime.Caller(0)
 	if !ok {
 		panic("could not determine source location")
@@ -90,7 +92,9 @@ func main() {
 		panic(err)
 	}
 
-	if err := generateLangSamples(root); err != nil {
-		panic(fmt.Sprintf("Language samples generation failed: %v", err))
+	if *genLangs {
+		if err := generateLangSamples(root); err != nil {
+			panic(fmt.Sprintf("Language samples generation failed: %v", err))
+		}
 	}
 }

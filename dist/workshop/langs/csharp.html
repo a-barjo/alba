@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - C#</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Statement { color: #ffac70 }
+.Type { color: #fbb1cd }
+.Keyword { color: #ffac70 }
+.csOpSymbols { color: #ffdec2 }
+.csNew { color: #dbbcf0 }
+.csNewType { color: #fbb1cd }
+.String { color: #ffc89e }
+.csIsType { color: #dbbcf0 }
+</style>
+</head>
+<body>
+<pre>
+<span class="Statement">using</span> System<span class="csEndColon">;</span>
+<span class="Statement">using</span> System.Collections.Generic<span class="csEndColon">;</span>
+<span class="Statement">using</span> System.Linq<span class="csEndColon">;</span>
+
+<span class="Type">namespace</span> TodoApp.Models<span class="csEndColon">;</span>
+
+<span class="Type">public</span> <span class="Type">class</span> <span class="Type">TaskItem </span><span class="csBraces">{</span>
+  <span class="Type">public</span> <span class="Type">int</span> Id <span class="csBraces">{</span> <span class="Keyword">get</span><span class="csEndColon">;</span> <span class="Keyword">set</span><span class="csEndColon">;</span> <span class="csBraces">}</span>
+  <span class="Type">public</span> <span class="Type">string</span> Title <span class="csBraces">{</span> <span class="Keyword">get</span><span class="csEndColon">;</span> <span class="Keyword">set</span><span class="csEndColon">;</span> <span class="csBraces">}</span>
+
+  <span class="Type">public</span> TaskItem<span class="csParens">(</span><span class="Type">string</span> title<span class="csParens">)</span> <span class="csBraces">{</span>
+    Title <span class="csOpSymbols">=</span> title<span class="csEndColon">;</span>
+  <span class="csBraces">}</span>
+
+  <span class="Type">public</span> <span class="Type">async</span> Task SaveAsync<span class="csParens">()</span> <span class="csBraces">{</span>
+    <span class="Statement">try</span> <span class="csBraces">{</span>
+      <span class="csNew">new</span> <span class="csNewType">TaskItem</span><span class="csParens">(</span><span class="String">&quot;test&quot;</span><span class="csParens">)</span><span class="csEndColon">;</span>
+      <span class="Keyword">await</span> Database.SaveAsync<span class="csParens">(</span><span class="Keyword">this</span><span class="csParens">)</span><span class="csEndColon">;</span>
+    <span class="csBraces">}</span> <span class="Statement">catch</span> <span class="csParens">(</span>Exception ex<span class="csParens">)</span> <span class="Statement">when</span> <span class="csParens">(</span>ex <span class="Keyword">is</span> <span class="csIsType">HttpException</span><span class="csParens">)</span> <span class="csBraces">{</span>
+      <span class="Statement">throw</span> <span class="csNew">new</span> <span class="csNewType">InvalidOperationException</span><span class="csParens">(</span><span class="String">&quot;save failed&quot;</span>, ex<span class="csParens">)</span><span class="csEndColon">;</span>
+    <span class="csBraces">}</span>
+  <span class="csBraces">}</span>
+<span class="csBraces">}</span>
+
+</pre>
+</body>
+</html>

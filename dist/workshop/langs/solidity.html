@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Solidity</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Comment { color: #967c89; font-style: italic }
+.Keyword { color: #ffac70 }
+.solOperator { color: #b5a6ab }
+.Float { color: #ffd285 }
+.Constant { color: #ffd285 }
+.solContract { color: #ffac70 }
+.solContractName { color: #ffdec2 }
+.Type { color: #fbb1cd }
+.String { color: #ffc89e }
+</style>
+</head>
+<body>
+<pre>
+<span class="Comment">// SPDX-License-Identifier: MIT</span>
+<span class="Keyword">pragma</span> solidity <span class="solOperator">^</span><span class="Float">0.8</span>.<span class="Constant">0</span>;
+
+<span class="solContract">contract</span> <span class="solContractName">Token</span> {
+  <span class="Type">string</span> <span class="Keyword">public</span> name;
+  <span class="Type">uint256</span> <span class="Keyword">public</span> totalSupply;
+
+  <span class="Keyword">constructor</span>(<span class="Type">string</span> <span class="Keyword">memory</span> _name) {
+    name <span class="solOperator">=</span> _name;
+    totalSupply <span class="solOperator">=</span> 1_000_000;
+  }
+
+  <span class="Keyword">function</span> balanceOf(<span class="Type">address</span> addr) <span class="Keyword">public</span> <span class="Keyword">view</span> <span class="Keyword">returns</span> (<span class="Type">uint256</span>) {
+    <span class="Keyword">return</span> addr.balance;
+  }
+
+  <span class="Keyword">function</span> transfer(<span class="Type">address</span> to, <span class="Type">uint256</span> amount) <span class="Keyword">public</span> <span class="Keyword">returns</span> (<span class="Type">bool</span>) {
+    <span class="Keyword">require</span>(amount <span class="solOperator">&gt;</span> <span class="Constant">0</span>, <span class="String">&quot;invalid amount&quot;</span>);
+    <span class="Keyword">emit</span> Transfer(<span class="Constant">msg</span>.sender, to, amount);
+    <span class="Keyword">return</span> <span class="Constant">true</span>;
+  }
+}
+
+</pre>
+</body>
+</html>

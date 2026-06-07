@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - PHP</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Delimiter { color: #ffdec2 }
+.Statement { color: #ffac70 }
+.phpParent { color: #ffdec2 }
+.phpOperator { color: #ffdec2 }
+.Constant { color: #ffd285 }
+.phpStructure { color: #ffac70 }
+.PreProc { color: #ffc0bd }
+.phpStorageClass { color: #ffc0bd }
+.phpDefine { color: #ffac70 }
+.phpSpecialFunction { color: #f99880 }
+.Type { color: #fbb1cd }
+.phpVarSelector { color: #b5a6ab }
+.phpIdentifier { color: #ffdec2 }
+.String { color: #ffc89e }
+.phpRelation { color: #b5a6ab }
+.phpMemberSelector { color: #dbbcf0 }
+.Function { color: #f99880 }
+</style>
+</head>
+<body>
+<pre>
+<span class="Delimiter">&lt;?php</span>
+
+<span class="Statement">declare</span><span class="phpParent">(</span><span class="phpRegion">strict_types</span><span class="phpOperator">=</span><span class="Constant">1</span><span class="phpParent">)</span><span class="phpRegion">;</span>
+
+<span class="phpStructure">namespace</span><span class="phpRegion"> App\Model;</span>
+
+<span class="PreProc">use</span><span class="phpRegion"> App\</span><span class="phpStructure">Interface</span><span class="phpRegion">\Cacheable;</span>
+
+<span class="phpStructure">class</span><span class="phpRegion"> User </span><span class="phpStructure">implements</span><span class="phpRegion"> Cacheable</span>
+<span class="phpParent">{</span>
+<span class="phpRegion">  </span><span class="phpStorageClass">public</span><span class="phpRegion"> </span><span class="phpDefine">function</span><span class="phpRegion"> </span><span class="phpSpecialFunction">__construct</span><span class="phpParent">(</span>
+<span class="phpRegion">    </span><span class="phpStorageClass">private</span><span class="phpRegion"> </span><span class="phpStorageClass">readonly</span><span class="phpRegion"> </span><span class="Type">int</span><span class="phpRegion"> </span><span class="phpVarSelector">$</span><span class="phpIdentifier">id</span><span class="phpRegion">,</span>
+<span class="phpRegion">    </span><span class="phpStorageClass">public</span><span class="phpRegion"> </span><span class="Type">string</span><span class="phpRegion"> </span><span class="phpVarSelector">$</span><span class="phpIdentifier">name</span><span class="phpRegion">,</span>
+<span class="phpRegion">  </span><span class="phpParent">)</span><span class="phpRegion"> </span><span class="phpParent">{}</span>
+
+<span class="phpRegion">  </span><span class="phpStorageClass">public</span><span class="phpRegion"> </span><span class="phpDefine">function</span><span class="phpRegion"> jsonSerialize</span><span class="phpParent">()</span><span class="phpOperator">:</span><span class="phpRegion"> </span><span class="Type">array</span>
+<span class="phpRegion">  </span><span class="phpParent">{</span>
+<span class="phpRegion">    </span><span class="Statement">return</span><span class="phpRegion"> </span><span class="phpParent">[</span>
+<span class="phpRegion">      </span><span class="String">'id'</span><span class="phpRegion"> </span><span class="phpOperator">=</span><span class="phpRelation">&gt;</span><span class="phpRegion"> </span><span class="phpVarSelector">$</span><span class="phpIdentifier">this</span><span class="phpMemberSelector">-&gt;</span><span class="phpMethodsVar">id</span><span class="phpRegion">,</span>
+<span class="phpRegion">      </span><span class="String">'name'</span><span class="phpRegion"> </span><span class="phpOperator">=</span><span class="phpRelation">&gt;</span><span class="phpRegion"> </span><span class="phpVarSelector">$</span><span class="phpIdentifier">this</span><span class="phpMemberSelector">-&gt;</span><span class="Function">name</span><span class="phpRegion">,</span>
+<span class="phpRegion">    </span><span class="phpParent">]</span><span class="phpRegion">;</span>
+<span class="phpRegion">  </span><span class="phpParent">}</span>
+<span class="phpParent">}</span>
+
+</pre>
+</body>
+</html>

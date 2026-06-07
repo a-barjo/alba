@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Rust</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Keyword { color: #ffac70 }
+.rustModPath { color: #ffc89e }
+.rustModPathSep { color: #b5a6ab }
+.Special { color: #dbbcf0 }
+.rustAttribute { color: #dbbcf0 }
+.rustDerive { color: #dbbcf0 }
+.Type { color: #fbb1cd }
+.Identifier { color: #ffc0bd }
+.Function { color: #f99880 }
+.rustOperator { color: #b5a6ab }
+.rustSigil { color: #ffc0bd }
+.rustFuncName { color: #ffdec2 }
+.rustSelf { color: #ffc0bd }
+.rustArrowCharacter { color: #b5a6ab }
+.Statement { color: #ffac70 }
+.Constant { color: #ffd285 }
+.rustStorage { color: #ffc0bd }
+.rustEnumVariant { color: #ffc0bd }
+.rustMacro { color: #dbbcf0 }
+.String { color: #ffc89e }
+</style>
+</head>
+<body>
+<pre>
+<span class="Keyword">use</span> <span class="rustModPath">std</span><span class="rustModPathSep">::</span><span class="rustModPath">collections</span><span class="rustModPathSep">::</span>HashMap;
+<span class="Keyword">use</span> <span class="rustModPath">std</span><span class="rustModPathSep">::</span>fmt;
+
+<span class="Special">/// Error types for the parser</span>
+<span class="rustAttribute">#[</span><span class="rustDerive">derive(</span><span class="Type">Debug</span><span class="rustDerive">)</span><span class="rustAttribute">]</span>
+<span class="Keyword">pub</span> <span class="Keyword">enum</span> <span class="Identifier">ParseError</span> {
+  UnexpectedToken,
+  UnclosedBrace,
+  <span class="Function">InvalidSyntax</span>(<span class="Type">String</span>),
+}
+
+<span class="Keyword">pub</span> <span class="Keyword">struct</span> <span class="Identifier">Token</span><span class="rustOperator">&lt;</span><span class="Special">'a</span><span class="rustOperator">&gt;</span> {
+  kind: TokenKind,
+  text: <span class="rustSigil">&amp;</span><span class="Special">'a</span> <span class="Type">str</span>,
+}
+
+<span class="Keyword">impl</span> Token<span class="rustOperator">&lt;</span><span class="Special">'_</span><span class="rustOperator">&gt;</span> {
+  <span class="Keyword">pub</span> <span class="Keyword">fn</span> <span class="rustFuncName">is_keyword</span>(<span class="rustSigil">&amp;</span><span class="rustSelf">self</span>) <span class="rustArrowCharacter">-&gt;</span> <span class="Type">bool</span> {
+    <span class="Statement">match</span> <span class="rustSelf">self</span>.kind {
+      <span class="rustModPath">TokenKind</span><span class="rustModPathSep">::</span>Let <span class="rustOperator">|</span> <span class="rustModPath">TokenKind</span><span class="rustModPathSep">::</span><span class="Type">Fn</span> <span class="rustOperator">|</span> <span class="rustModPath">TokenKind</span><span class="rustModPathSep">::</span>Return <span class="rustOperator">=&gt;</span> <span class="Constant">true</span>,
+      _ <span class="rustOperator">=&gt;</span> <span class="Constant">false</span>,
+    }
+  }
+}
+
+<span class="Keyword">pub</span> <span class="Keyword">fn</span> <span class="rustFuncName">parse</span>(source: <span class="rustSigil">&amp;</span><span class="Type">str</span>) <span class="rustArrowCharacter">-&gt;</span> <span class="Type">Result</span><span class="rustOperator">&lt;</span><span class="Type">Vec</span><span class="rustOperator">&lt;</span>Token<span class="rustOperator">&gt;</span>, ParseError<span class="rustOperator">&gt;</span> {
+  <span class="Keyword">let</span> <span class="rustStorage">mut</span> tokens <span class="rustOperator">=</span> <span class="Type">Vec</span><span class="rustModPathSep">::</span><span class="Function">new</span>();
+  <span class="Statement">for</span> line <span class="Statement">in</span> source.<span class="Function">lines</span>() {
+    <span class="Statement">if</span> <span class="rustOperator">!</span>line.<span class="Function">is_empty</span>() {
+      tokens.<span class="Function">push</span>(Token { kind: <span class="rustModPath">TokenKind</span><span class="rustModPathSep">::</span>Text, text: line });
+    }
+  }
+  <span class="rustEnumVariant">Ok</span>(tokens)
+}
+
+<span class="Keyword">fn</span> <span class="rustFuncName">print_tokens</span>(tokens: <span class="rustSigil">&amp;</span>[Token]) {
+  <span class="Statement">for</span> t <span class="Statement">in</span> tokens {
+    <span class="rustMacro">println!</span>(<span class="String">&quot;{:?}&quot;</span>, t);
+  }
+}
+
+</pre>
+</body>
+</html>

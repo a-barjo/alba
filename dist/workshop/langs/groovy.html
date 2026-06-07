@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Groovy</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Comment { color: #967c89; font-style: italic }
+.groovyClassDecl { color: #ffac70 }
+.Type { color: #fbb1cd }
+.String { color: #ffc89e }
+.Identifier { color: #ffc0bd }
+.Special { color: #dbbcf0 }
+.Operator { color: #ffdec2 }
+.Function { color: #f99880 }
+</style>
+</head>
+<body>
+<pre>
+<span class="Comment">// simple groovy script</span>
+<span class="groovyClassDecl">class</span> Greeter {
+  <span class="Type">String</span> name
+
+  <span class="Type">String</span> greet<span class="groovyParen">()</span> {
+    <span class="String">&quot;Hello, </span><span class="Identifier">${name}</span><span class="String">!&quot;</span>
+  }
+}
+
+<span class="Special">def</span> greeter = <span class="Operator">new</span> Greeter<span class="groovyParen">(</span>name: <span class="String">&quot;World&quot;</span><span class="groovyParen">)</span>
+<span class="Function">println</span> greeter.greet<span class="groovyParen">()</span>
+
+</pre>
+</body>
+</html>

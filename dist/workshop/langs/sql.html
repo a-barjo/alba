@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - SQL</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Comment { color: #967c89; font-style: italic }
+.Statement { color: #ffac70 }
+.sqlKeyword { color: #ffc0bd }
+.Constant { color: #ffd285 }
+</style>
+</head>
+<body>
+<pre>
+<span class="Comment">-- fetch user orders</span>
+<span class="Statement">SELECT</span>
+  u.id,
+  u.name,
+  o.total <span class="sqlKeyword">AS</span> order_total
+<span class="sqlKeyword">FROM</span> users u
+<span class="sqlKeyword">JOIN</span> orders o <span class="sqlKeyword">ON</span> u.id = o.user_id
+<span class="sqlKeyword">WHERE</span> o.total &gt; <span class="Constant">100</span>
+<span class="sqlKeyword">ORDER</span> <span class="sqlKeyword">BY</span> o.total <span class="sqlKeyword">DESC</span>;
+
+</pre>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Scala</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.PreProc { color: #ffc0bd }
+.scalaCapitalWord { color: #ffc0bd }
+.Keyword { color: #ffac70 }
+.scalaInstanceDeclaration { color: #ffdec2 }
+.Type { color: #fbb1cd }
+.scalaNameDefinition { color: #ffdec2 }
+.scalaSquareBracketsBrackets { color: #b5a6ab }
+.String { color: #ffc89e }
+</style>
+</head>
+<body>
+<pre>
+<span class="PreProc">package</span> com.example
+
+<span class="PreProc">import</span> scala.concurrent.<span class="scalaCapitalWord">Future</span>
+
+<span class="Keyword">case</span> <span class="Keyword">class</span> <span class="scalaInstanceDeclaration">User</span>(i<span class="scalaTypeAnnotation">d: </span><span class="Type">Int</span>, nam<span class="scalaTypeAnnotation">e: </span><span class="Type">String</span>)
+
+<span class="Keyword">object</span> <span class="scalaInstanceDeclaration">Service</span> <span class="scalaBlock">{</span>
+<span class="scalaBlock">  </span><span class="Keyword">def</span><span class="scalaBlock"> </span><span class="scalaNameDefinition">fetch</span><span class="scalaBlock">(i</span><span class="scalaTypeAnnotation">d: </span><span class="Type">Int</span><span class="scalaTypeAnnotation">): </span><span class="Type">Future</span><span class="scalaSquareBracketsBrackets">[</span><span class="Type">User</span><span class="scalaSquareBracketsBrackets">]</span><span class="scalaBlock"> = {</span>
+<span class="scalaBlock">    </span><span class="scalaCapitalWord">Future</span><span class="scalaBlock">.successful(</span><span class="scalaCapitalWord">User</span><span class="scalaBlock">(id, </span><span class="String">&quot;default&quot;</span><span class="scalaBlock">))</span>
+<span class="scalaBlock">  }</span>
+<span class="scalaBlock">}</span>
+
+</pre>
+</body>
+</html>

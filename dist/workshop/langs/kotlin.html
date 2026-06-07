@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Kotlin</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.PreProc { color: #ffc0bd }
+.ktOperator { color: #b5a6ab }
+.Comment { color: #967c89; font-style: italic }
+.ktModifier { color: #dbbcf0 }
+.ktStructure { color: #ffac70 }
+.Type { color: #fbb1cd }
+.Constant { color: #ffd285 }
+.Keyword { color: #ffac70 }
+.Statement { color: #ffac70 }
+.String { color: #ffc89e }
+</style>
+</head>
+<body>
+<pre>
+<span class="PreProc">package</span> com.example.todo
+
+<span class="PreProc">import</span> kotlinx.coroutines.<span class="ktOperator">*</span>
+<span class="PreProc">import</span> java.time.LocalDate
+
+<span class="Comment">// data class with default values</span>
+<span class="ktModifier">data</span> <span class="ktStructure">class</span> Task(
+    <span class="ktStructure">val</span> id: <span class="Type">Long</span>,
+    <span class="ktStructure">val</span> title: <span class="Type">String</span>,
+    <span class="ktStructure">val</span> isDone: <span class="Type">Boolean</span> = <span class="Constant">false</span>,
+    <span class="ktStructure">val</span> dueDate: LocalDate? = <span class="Constant">null</span>,
+)
+
+<span class="ktModifier">sealed</span> <span class="ktStructure">class</span> <span class="Type">Result</span>&lt;<span class="Keyword">out</span> T&gt; {
+    <span class="ktModifier">data</span> <span class="ktStructure">class</span> Success&lt;T&gt;(<span class="ktStructure">val</span> data: T) : <span class="Type">Result</span>&lt;T&gt;()
+    <span class="ktModifier">data</span> <span class="ktStructure">class</span> <span class="Type">Error</span>(<span class="ktStructure">val</span> message: <span class="Type">String</span>) : <span class="Type">Result</span>&lt;<span class="Type">Nothing</span>&gt;()
+}
+
+<span class="ktStructure">class</span> TaskRepository {
+    <span class="ktModifier">suspend</span> <span class="ktStructure">fun</span> fetchTasks(): <span class="Type">Result</span>&lt;<span class="Type">List</span>&lt;Task&gt;&gt; {
+        <span class="Statement">return</span> <span class="Statement">try</span> {
+            <span class="ktStructure">val</span> response = api.getTasks()
+            <span class="Type">Result</span>.Success(response)
+        } <span class="Statement">catch</span> (e: <span class="Type">Exception</span>) {
+            <span class="Type">Result</span>.<span class="Type">Error</span>(e.message <span class="ktOperator">?:</span> <span class="String">&quot;unknown error&quot;</span>)
+        }
+    }
+}
+
+</pre>
+</body>
+</html>

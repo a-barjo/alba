@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Clojure</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.clojureParen { color: #b5a6ab }
+.PreProc { color: #ffc0bd }
+.Keyword { color: #ffac70 }
+.Function { color: #f99880 }
+.String { color: #ffc89e }
+.Statement { color: #ffac70 }
+.Constant { color: #ffd285 }
+</style>
+</head>
+<body>
+<pre>
+<span class="clojureParen">(</span><span class="PreProc">ns</span><span class="clojureSexp"> </span><span class="clojureSymbol">myapp.core</span>
+<span class="clojureSexp">  </span><span class="clojureParen">(</span><span class="Keyword">:require</span><span class="clojureSexp"> </span><span class="clojureParen">[</span><span class="clojureSymbol">clojure.string</span><span class="clojureVector"> </span><span class="Keyword">:as</span><span class="clojureVector"> </span><span class="Function">str</span><span class="clojureParen">]))</span>
+
+<span class="clojureParen">(</span><span class="PreProc">defn</span><span class="clojureSexp"> </span><span class="clojureSymbol">greet</span><span class="clojureSexp"> </span><span class="clojureParen">[</span><span class="Function">name</span><span class="clojureParen">]</span>
+<span class="clojureSexp">  </span><span class="clojureParen">(</span><span class="Function">str</span><span class="clojureSexp"> </span><span class="String">&quot;Hello, &quot;</span><span class="clojureSexp"> </span><span class="Function">name</span><span class="clojureSexp"> </span><span class="String">&quot;!&quot;</span><span class="clojureParen">))</span>
+
+<span class="clojureParen">(</span><span class="Function">println</span><span class="clojureSexp"> </span><span class="clojureParen">(</span><span class="clojureSymbol">greet</span><span class="clojureSexp"> </span><span class="String">&quot;world&quot;</span><span class="clojureParen">))</span>
+
+<span class="clojureParen">(</span><span class="PreProc">defn</span><span class="clojureSexp"> </span><span class="clojureSymbol">fac</span><span class="clojureSexp"> </span><span class="clojureParen">[</span><span class="clojureSymbol">n</span><span class="clojureParen">]</span>
+<span class="clojureSexp">  </span><span class="clojureParen">(</span><span class="Statement">if</span><span class="clojureSexp"> </span><span class="clojureParen">(</span><span class="Function">&lt;=</span><span class="clojureSexp"> </span><span class="clojureSymbol">n</span><span class="clojureSexp"> </span><span class="Constant">1</span><span class="clojureParen">)</span>
+<span class="clojureSexp">    </span><span class="Constant">1</span>
+<span class="clojureSexp">    </span><span class="clojureParen">(</span><span class="Function">*</span><span class="clojureSexp"> </span><span class="clojureSymbol">n</span><span class="clojureSexp"> </span><span class="clojureParen">(</span><span class="clojureSymbol">fac</span><span class="clojureSexp"> </span><span class="clojureParen">(</span><span class="Function">dec</span><span class="clojureSexp"> </span><span class="clojureSymbol">n</span><span class="clojureParen">)))))</span>
+
+<span class="clojureParen">(</span><span class="Function">map</span><span class="clojureSexp"> </span><span class="Function">inc</span><span class="clojureSexp"> </span><span class="clojureParen">[</span><span class="Constant">1</span><span class="clojureVector"> </span><span class="Constant">2</span><span class="clojureVector"> </span><span class="Constant">3</span><span class="clojureParen">])</span>
+
+</pre>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - TSX</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Keyword { color: #ffac70 }
+.typescriptBraces { color: #ffdec2 }
+.String { color: #ffc89e }
+.typescriptInterfaceName { color: #ffdec2 }
+.typescriptMember { color: #ffc0bd }
+.Type { color: #fbb1cd }
+.typescriptEndColons { color: #ffdec2 }
+.typescriptTypeReference { color: #fbb1cd }
+.Normal { color: #ffdec2 }
+.typescriptCall { color: #ffdec2 }
+.Operator { color: #ffdec2 }
+.typescriptArrowFunc { color: #dbbcf0 }
+.typescriptDestructureVariable { color: #ffdec2 }
+.Constant { color: #ffd285 }
+.typescriptFuncCallArg { color: #ffdec2 }
+.typescriptGlobalMethod { color: #f99880 }
+.typescriptTemplateSB { color: #dbbcf0 }
+.typescriptPromiseMethod { color: #f99880 }
+.PreProc { color: #ffc0bd }
+.Statement { color: #ffac70 }
+.htmltag { color: #b5a6ab }
+.htmlTagName { color: #dbbcf0 }
+.tsxAttrib { color: #ffc0bd }
+</style>
+</head>
+<body>
+<pre>
+<span class="Keyword">import</span> <span class="typescriptBraces">{</span><span class="typescriptImportBlock"> useState, useEffect </span><span class="typescriptBraces">}</span> <span class="Keyword">from</span> <span class="String">&quot;react&quot;</span>;
+
+<span class="Keyword">interface</span> <span class="typescriptInterfaceName">User</span> <span class="typescriptBraces">{</span>
+<span class="typescriptObjectType">  </span><span class="typescriptMember">id</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="Type">number</span><span class="typescriptEndColons">;</span>
+<span class="typescriptObjectType">  </span><span class="typescriptMember">name</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="Type">string</span><span class="typescriptEndColons">;</span>
+<span class="typescriptBraces">}</span>
+
+<span class="Keyword">const</span> <span class="typescriptVariableDeclaration">UserCard</span><span class="typescriptTypeAnnotation">:</span> <span class="typescriptTypeReference">React.FC</span><span class="typescriptTypeBrackets">&lt;</span><span class="typescriptTypeReference">User</span><span class="typescriptTypeBrackets">&gt;</span> <span class="typescriptAssign">=</span> <span class="Normal">(</span><span class="typescriptCall">{ id</span><span class="Operator">,</span><span class="typescriptCall"> name }</span><span class="Normal">)</span><span class="typescriptArrowFuncDef"> </span><span class="typescriptArrowFunc">=&gt;</span> <span class="typescriptBraces">{</span>
+<span class="typescriptBlock">  </span><span class="Keyword">const</span><span class="typescriptBlock"> </span><span class="typescriptBraces">[</span><span class="typescriptDestructureVariable">loaded</span><span class="typescriptDestructureComma">,</span><span class="typescriptBlock"> </span><span class="typescriptDestructureVariable">setLoaded</span><span class="typescriptBraces">]</span><span class="typescriptBlock"> </span><span class="typescriptAssign">=</span><span class="typescriptBlock"> useState</span><span class="Normal">(</span><span class="Constant">false</span><span class="Normal">)</span><span class="typescriptBlock">;</span>
+
+<span class="typescriptBlock">  useEffect</span><span class="Normal">(()</span><span class="typescriptArrowFuncDef"> </span><span class="typescriptArrowFunc">=&gt;</span><span class="typescriptFuncCallArg"> </span><span class="typescriptBraces">{</span>
+<span class="typescriptBlock">    </span><span class="typescriptGlobalMethod">fetch</span><span class="Normal">(</span><span class="String">`/api/users/</span><span class="typescriptTemplateSB">${</span><span class="typescriptTemplateSubstitution">id</span><span class="typescriptTemplateSB">}</span><span class="String">`</span><span class="Normal">)</span><span class="typescriptDotNotation">.</span><span class="typescriptPromiseMethod">then</span><span class="Normal">(</span><span class="PreProc">r</span><span class="typescriptArrowFuncDef"> </span><span class="typescriptArrowFunc">=&gt;</span><span class="typescriptFuncCallArg"> r</span><span class="typescriptDotNotation">.</span><span class="typescriptFuncCallArg">json</span><span class="Normal">())</span><span class="typescriptBlock">;</span>
+<span class="typescriptBlock">  </span><span class="typescriptBraces">}</span><span class="typescriptFuncCallArg">, </span><span class="typescriptBraces">[</span><span class="typescriptArray">id</span><span class="typescriptBraces">]</span><span class="Normal">)</span><span class="typescriptBlock">;</span>
+
+<span class="typescriptBlock">  </span><span class="Statement">return</span><span class="typescriptBlock"> </span><span class="Normal">(</span><span class="htmltag">&lt;</span><span class="htmlTagName">div</span><span class="htmltag"> </span><span class="tsxAttrib">className</span><span class="tsxEqual">=</span><span class="String">&quot;card&quot;</span><span class="htmltag">&gt;</span><span class="tsxRegion">UserCard</span><span class="htmltag">&lt;/</span><span class="htmlTagName">div</span><span class="htmltag">&gt;</span><span class="Normal">)</span><span class="typescriptBlock">;</span>
+<span class="typescriptBraces">}</span>;
+
+</pre>
+</body>
+</html>

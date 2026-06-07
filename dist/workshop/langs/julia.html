@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Julia</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Comment { color: #967c89; font-style: italic }
+.Keyword { color: #ffac70 }
+.String { color: #ffc89e }
+.juliaFunctionName { color: #ffdec2 }
+.Operator { color: #ffdec2 }
+.Type { color: #fbb1cd }
+.juliaOperator { color: #ffc0bd }
+.Constant { color: #ffd285 }
+.juliaFunctionCall { color: #f99880 }
+.Float { color: #ffd285 }
+.Statement { color: #ffac70 }
+.PreProc { color: #ffc0bd }
+.Special { color: #dbbcf0 }
+</style>
+</head>
+<body>
+<pre>
+<span class="Comment"># numerical integration</span>
+<span class="Keyword">using</span><span class="juliaImportLine"> Statistics</span>
+<span class="Keyword">using</span><span class="juliaImportLine"> Printf</span>
+
+<span class="String">&quot;&quot;&quot;</span>
+<span class="String">    integrate(f, a, b, n)</span>
+
+<span class="String">Approximate the definite integral of f from a to b</span>
+<span class="String">using the trapezoidal rule with n steps.</span>
+<span class="String">&quot;&quot;&quot;</span>
+<span class="Keyword">function</span><span class="juliaFunctionBlock"> </span><span class="juliaFunctionName">integrate</span><span class="juliaNone">(</span>
+<span class="juliaParBlock">    f</span><span class="Operator">::</span><span class="Type">Function</span><span class="juliaNone">,</span>
+<span class="juliaParBlock">    a</span><span class="Operator">::</span><span class="Type">Float64</span><span class="juliaNone">,</span>
+<span class="juliaParBlock">    b</span><span class="Operator">::</span><span class="Type">Float64</span><span class="juliaNone">,</span>
+<span class="juliaParBlock">    n</span><span class="Operator">::</span><span class="Type">Int</span><span class="juliaParBlock"> </span><span class="juliaOperator">=</span><span class="juliaParBlock"> </span><span class="Constant">1000</span>
+<span class="juliaNone">)</span>
+<span class="juliaFunctionBlock">    h </span><span class="juliaOperator">=</span><span class="juliaFunctionBlock"> </span><span class="juliaNone">(</span><span class="juliaParBlock">b </span><span class="juliaOperator">-</span><span class="juliaParBlock"> a</span><span class="juliaNone">)</span><span class="juliaFunctionBlock"> </span><span class="juliaOperator">/</span><span class="juliaFunctionBlock"> n</span>
+<span class="juliaFunctionBlock">    total </span><span class="juliaOperator">=</span><span class="juliaFunctionBlock"> </span><span class="juliaNone">(</span><span class="juliaFunctionCall">f</span><span class="juliaNone">(</span><span class="juliaParBlock">a</span><span class="juliaNone">)</span><span class="juliaParBlock"> </span><span class="juliaOperator">+</span><span class="juliaParBlock"> </span><span class="juliaFunctionCall">f</span><span class="juliaNone">(</span><span class="juliaParBlock">b</span><span class="juliaNone">))</span><span class="juliaFunctionBlock"> </span><span class="juliaOperator">/</span><span class="juliaFunctionBlock"> </span><span class="Float">2.0</span>
+
+<span class="juliaFunctionBlock">    </span><span class="Statement">for</span><span class="juliaForBlock"> i </span><span class="Keyword">in</span><span class="juliaForBlock"> </span><span class="Constant">1</span><span class="juliaOperator">:</span><span class="juliaNone">(</span><span class="juliaParBlock">n </span><span class="juliaOperator">-</span><span class="juliaParBlock"> </span><span class="Constant">1</span><span class="juliaNone">)</span>
+<span class="juliaForBlock">        x </span><span class="juliaOperator">=</span><span class="juliaForBlock"> a </span><span class="juliaOperator">+</span><span class="juliaForBlock"> i </span><span class="juliaOperator">*</span><span class="juliaForBlock"> h</span>
+<span class="juliaForBlock">        total </span><span class="juliaOperator">+=</span><span class="juliaForBlock"> </span><span class="juliaFunctionCall">f</span><span class="juliaNone">(</span><span class="juliaParBlock">x</span><span class="juliaNone">)</span>
+<span class="juliaForBlock">    </span><span class="Statement">end</span>
+
+<span class="juliaFunctionBlock">    </span><span class="Keyword">return</span><span class="juliaFunctionBlock"> total </span><span class="juliaOperator">*</span><span class="juliaFunctionBlock"> h</span>
+<span class="Keyword">end</span>
+
+<span class="Comment"># test with a simple function</span>
+result <span class="juliaOperator">=</span> <span class="juliaFunctionCall">integrate</span><span class="juliaNone">(</span><span class="juliaParBlock">x </span><span class="juliaOperator">-&gt;</span><span class="juliaParBlock"> x </span><span class="juliaOperator">^</span><span class="juliaParBlock"> </span><span class="Constant">2</span><span class="juliaNone">,</span><span class="juliaParBlock"> </span><span class="Float">0.0</span><span class="juliaNone">,</span><span class="juliaParBlock"> </span><span class="Float">1.0</span><span class="juliaNone">,</span><span class="juliaParBlock"> </span><span class="Constant">10_000</span><span class="juliaNone">)</span>
+<span class="PreProc">@printf</span> <span class="String">&quot;integral = </span><span class="Special">%.6f\n</span><span class="String">&quot;</span> result
+
+</pre>
+</body>
+</html>

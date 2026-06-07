@@ -1,0 +1,16 @@
+# server config
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+database:
+  url: "postgres://localhost:5432/db"
+  pool: 10
+  ssl: true
+
+logging:
+  level: debug
+
+services:
+  - web
+  - api

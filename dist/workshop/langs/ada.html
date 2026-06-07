@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Ada</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Comment { color: #967c89; font-style: italic }
+.adaInc { color: #f99880 }
+.adaSpecial { color: #ffc0bd }
+.Keyword { color: #ffac70 }
+.adaBegin { color: #ffac70 }
+.String { color: #ffc89e }
+.adaOperator { color: #dbbcf0 }
+</style>
+</head>
+<body>
+<pre>
+<span class="Comment">-- Ada 2012 example</span>
+<span class="adaInc">with</span> Ada<span class="adaSpecial">.</span>Text_IO<span class="adaSpecial">;</span> <span class="Keyword">use</span> Ada<span class="adaSpecial">.</span>Text_IO<span class="adaSpecial">;</span>
+
+<span class="adaBegin">procedure</span> Greet <span class="Keyword">is</span>
+   <span class="Comment">-- say hello</span>
+   <span class="adaBegin">procedure</span> Say_Hello <span class="adaSpecial">(</span>Name <span class="adaSpecial">:</span> <span class="Keyword">in</span> String<span class="adaSpecial">)</span> <span class="Keyword">is</span>
+   <span class="adaBegin">begin</span>
+      Put_Line <span class="adaSpecial">(</span><span class="String">&quot;Hello, &quot;</span> <span class="adaOperator">&amp;</span> Name <span class="adaOperator">&amp;</span> <span class="String">&quot;!&quot;</span><span class="adaSpecial">);</span>
+   <span class="Keyword">end</span> Say_Hello<span class="adaSpecial">;</span>
+<span class="adaBegin">begin</span>
+   Say_Hello <span class="adaSpecial">(</span><span class="String">&quot;World&quot;</span><span class="adaSpecial">);</span>
+<span class="Keyword">end</span> Greet<span class="adaSpecial">;</span>
+
+</pre>
+</body>
+</html>

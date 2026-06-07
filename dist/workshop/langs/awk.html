@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Awk</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Comment { color: #967c89; font-style: italic }
+.Special { color: #dbbcf0 }
+.Constant { color: #ffd285 }
+.Statement { color: #ffac70 }
+.String { color: #ffc89e }
+.awkComma { color: #ffdec2 }
+.awkVariables { color: #ffc0bd }
+</style>
+</head>
+<body>
+<pre>
+<span class="Comment">#!/usr/bin/awk -f</span>
+
+<span class="Comment"># print lines where field 3 &gt; 100</span>
+<span class="Special">$3</span> &gt; <span class="Constant">100</span> {
+  <span class="Statement">printf</span> <span class="String">&quot;</span><span class="Special">%s</span><span class="String">: </span><span class="Special">%d\n</span><span class="String">&quot;</span><span class="awkComma">,</span> <span class="Special">$1</span><span class="awkComma">,</span> $<span class="awkVariables">NF</span>
+}
+
+</pre>
+</body>
+</html>

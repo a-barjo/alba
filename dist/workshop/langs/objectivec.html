@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Objective-C</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.PreProc { color: #ffc0bd }
+.String { color: #ffc89e }
+.objcObjDef { color: #dbbcf0 }
+.cOperator { color: #f99880 }
+.Constant { color: #ffd285 }
+.Type { color: #fbb1cd }
+.Function { color: #f99880 }
+.Special { color: #dbbcf0 }
+.objcHiddenArgument { color: #b5a6ab }
+.objcMethodCall { color: #ffdec2 }
+.Statement { color: #ffac70 }
+</style>
+</head>
+<body>
+<pre>
+<span class="PreProc">#import </span><span class="String"><span class="DiagnosticUnderlineError">&lt;Foundation/Foundation.h&gt;</span></span>
+
+<span class="objcObjDef">@interface</span> <span class="DiagnosticUnderlineWarn">Person</span> : <span class="DiagnosticUnderlineError">NSObject</span>
+<span class="cOperator"><span class="DiagnosticUnderlineError">@</span>property</span> (<span class="Constant">nonatomic</span>, <span class="Constant">strong</span>) <span class="Type"><span class="DiagnosticUnderlineError">NSString</span></span> *name;
+<span class="Function">- </span>(<span class="Type">void</span>)sayHello;
+<span class="objcObjDef">@end</span>
+
+<span class="objcObjDef">@implementation</span> Person
+<span class="Function">- </span>(<span class="Type">void</span>)sayHello {
+  <span class="DiagnosticUnderlineError">NSLog</span>(<span class="String">@&quot;Hello, </span><span class="Special">%@</span><span class="String">&quot;</span>, <span class="objcHiddenArgument"><span class="DiagnosticUnderlineWarn">self</span></span><span class="DiagnosticUnderlineWarn">.name</span>);
+}
+<span class="objcObjDef">@end</span>
+
+<span class="Type">int</span> main(<span class="Type">void</span>) {
+  <span class="cOperator">@autoreleasepool</span> {
+    Person *p = <span class="objcMethodCall">[[Person <span class="DiagnosticUnderlineWarn">alloc</span>] <span class="DiagnosticUnderlineWarn">init</span>]</span>;
+    <span class="objcMethodCall">[p sayHello]</span>;
+  }
+  <span class="Statement">return</span> <span class="Constant">0</span>;
+}
+
+</pre>
+</body>
+</html>

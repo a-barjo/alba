@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - YAML</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Comment { color: #967c89; font-style: italic }
+.yamlBlockMappingKey { color: #ffac70 }
+.yamlBlockMappingDelimiter { color: #b5a6ab }
+.String { color: #ffc89e }
+.Constant { color: #ffd285 }
+.Statement { color: #ffac70 }
+</style>
+</head>
+<body>
+<pre>
+<span class="Comment"># server config</span>
+<span class="yamlBlockMappingKey">server</span><span class="yamlBlockMappingDelimiter">:</span>
+  <span class="yamlBlockMappingKey">host</span><span class="yamlBlockMappingDelimiter">:</span> <span class="String">&quot;0.0.0.0&quot;</span>
+  <span class="yamlBlockMappingKey">port</span><span class="yamlBlockMappingDelimiter">:</span> <span class="Constant">8080</span>
+
+<span class="yamlBlockMappingKey">database</span><span class="yamlBlockMappingDelimiter">:</span>
+  <span class="yamlBlockMappingKey">url</span><span class="yamlBlockMappingDelimiter">:</span> <span class="String">&quot;postgres://localhost:5432/db&quot;</span>
+  <span class="yamlBlockMappingKey">pool</span><span class="yamlBlockMappingDelimiter">:</span> <span class="Constant">10</span>
+  <span class="yamlBlockMappingKey">ssl</span><span class="yamlBlockMappingDelimiter">:</span> <span class="Constant">true</span>
+
+<span class="yamlBlockMappingKey">logging</span><span class="yamlBlockMappingDelimiter">:</span>
+  <span class="yamlBlockMappingKey">level</span><span class="yamlBlockMappingDelimiter">:</span> <span class="yamlPlainScalar">debug</span>
+
+<span class="yamlBlockMappingKey">services</span><span class="yamlBlockMappingDelimiter">:</span>
+  <span class="Statement">-</span> <span class="yamlPlainScalar">web</span>
+  <span class="Statement">-</span> <span class="yamlPlainScalar">api</span>
+
+</pre>
+</body>
+</html>

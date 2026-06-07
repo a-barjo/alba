@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Perl</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.perlSharpBang { color: #b5a6ab }
+.perlStatementInclude { color: #ffc0bd }
+.Comment { color: #967c89; font-style: italic }
+.Statement { color: #ffac70 }
+.Identifier { color: #ffc0bd }
+.Constant { color: #ffd285 }
+.perlConditional { color: #b5a6ab }
+.perlMatchStartEnd { color: #dbbcf0 }
+.String { color: #ffc89e }
+.Special { color: #dbbcf0 }
+</style>
+</head>
+<body>
+<pre>
+<span class="perlSharpBang">#!/usr/bin/perl</span>
+<span class="perlStatementInclude">use strict</span>;
+<span class="perlStatementInclude">use warnings</span>;
+
+<span class="Comment"># count lines</span>
+<span class="Statement">my</span> <span class="Identifier">$count</span> = <span class="Constant">0</span>;
+
+<span class="Statement">while</span> (<span class="Statement">my</span> <span class="Identifier">$line</span> = <span class="Identifier">&lt;STDIN&gt;</span>) {
+  <span class="Statement">chomp</span> <span class="Identifier">$line</span>;
+  <span class="Statement">next</span> <span class="perlConditional">if</span> <span class="Identifier">$line</span> =~ <span class="perlMatchStartEnd">/</span><span class="String">^</span><span class="Special">\s*</span><span class="String">$</span><span class="perlMatchStartEnd">/</span>;
+  <span class="Identifier">$count</span>++;
+}
+
+<span class="Statement">print</span> <span class="String">&quot;</span><span class="Identifier">$count</span><span class="String"> non-empty lines</span><span class="Special">\n</span><span class="String">&quot;</span>;
+
+</pre>
+</body>
+</html>

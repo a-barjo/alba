@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Python</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.PreProc { color: #ffc0bd }
+.Comment { color: #967c89; font-style: italic }
+.pythonDecorator { color: #dbbcf0 }
+.pythonDecoratorName { color: #dbbcf0 }
+.Statement { color: #ffac70 }
+.Type { color: #fbb1cd }
+.pythonBuiltin { color: #f99880 }
+.Function { color: #f99880 }
+.pythonAsync { color: #ffc0bd }
+.pythonFunction { color: #ffdec2 }
+.pythonClassVar { color: #dbbcf0 }
+.pythonOperator { color: #b5a6ab }
+.String { color: #ffc89e }
+</style>
+</head>
+<body>
+<pre>
+<span class="PreProc">from</span> dataclasses <span class="PreProc">import</span> dataclass
+<span class="PreProc">from</span> typing <span class="PreProc">import</span> Optional
+<span class="PreProc">import</span> asyncio
+
+<span class="Comment"># async task runner with dataclass model</span>
+
+<span class="pythonDecorator">@</span><span class="pythonDecoratorName">dataclass</span>
+<span class="Statement">class</span> <span class="Type">Task</span>:
+    title: <span class="pythonBuiltin">str</span>
+    done: <span class="pythonBuiltin">bool</span> = <span class="Function">False</span>
+
+    <span class="pythonAsync">async</span> <span class="Statement">def</span> <span class="pythonFunction">run</span>(<span class="pythonClassVar">self</span>) -&gt; <span class="Function">None</span>:
+        result = <span class="pythonAsync">await</span> process(<span class="pythonClassVar">self</span>.title)
+        <span class="Statement">if</span> result <span class="pythonOperator">is</span> <span class="pythonOperator">not</span> <span class="Function">None</span>:
+            <span class="Statement">raise</span> <span class="Type">ValueError</span>(<span class="String">&quot;task failed&quot;</span>)
+        <span class="Statement">return</span> result
+
+<span class="pythonAsync">async</span> <span class="Statement">def</span> <span class="pythonFunction">main</span>():
+    task = Task(<span class="String">&quot;learn alba&quot;</span>, <span class="Function">False</span>)
+    <span class="pythonAsync">await</span> task.run()
+    <span class="pythonBuiltin">print</span>(<span class="String">&quot;done&quot;</span>)
+
+asyncio.run(main())
+
+</pre>
+</body>
+</html>

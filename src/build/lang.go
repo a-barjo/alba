@@ -1,5 +1,3 @@
-// Language sample generation: runs TOhtml + :highlight in neovim for each
-// snippet, then post-processes the HTML with inline styles and metadata.
 package main
 
 import (
@@ -16,45 +14,19 @@ import (
 
 func langDisplayName(lang string) string {
 	names := map[string]string{
-		"ada":         "Ada",
-		"awk":         "Awk",
-		"c":           "C",
-		"clojure":     "Clojure",
-		"cpp":         "C++",
-		"csharp":      "C#",
-		"css":         "CSS",
-		"dart":        "Dart",
-		"erlang":      "Erlang",
-		"fortran":     "Fortran",
-		"go":          "Go",
-		"groovy":      "Groovy",
-		"haskell":     "Haskell",
-		"html":        "HTML",
-		"java":        "Java",
-		"javascript":  "JavaScript",
-		"julia":       "Julia",
-		"kotlin":      "Kotlin",
-		"lua":         "Lua",
-		"objectivec":  "Objective-C",
-		"ocaml":       "OCaml",
-		"odin":        "Odin",
-		"pascal":      "Pascal",
-		"perl":        "Perl",
-		"php":         "PHP",
-		"powershell":  "PowerShell",
-		"python":      "Python",
-		"ruby":        "Ruby",
-		"rust":        "Rust",
-		"scala":       "Scala",
-		"shell":       "Shell",
-		"solidity":    "Solidity",
-		"sql":         "SQL",
-		"swift":       "Swift",
-		"tsx":         "TSX",
-		"typescript":  "TypeScript",
-		"vim":         "Vim",
-		"yaml":        "YAML",
-		"zig":         "Zig",
+		"cpp":        "C++",
+		"csharp":     "C#",
+		"css":        "CSS",
+		"html":       "HTML",
+		"javascript": "JavaScript",
+		"objectivec": "Objective-C",
+		"ocaml":      "OCaml",
+		"php":        "PHP",
+		"powershell": "PowerShell",
+		"sql":        "SQL",
+		"tsx":        "TSX",
+		"typescript": "TypeScript",
+		"yaml":       "YAML",
 	}
 	if name, ok := names[lang]; ok {
 		return name
@@ -64,18 +36,18 @@ func langDisplayName(lang string) string {
 
 func generateLangList(root string) string {
 	snippetsDir := filepath.Join(root, "src", "snippets")
-	entries, err := os.ReadDir(snippetsDir)
+	snippets, err := os.ReadDir(snippetsDir)
 	if err != nil {
 		return ""
 	}
 
 	var langs []string
-	for _, entry := range entries {
-		if entry.IsDir() {
+	for _, snippet := range snippets {
+		if snippet.IsDir() {
 			continue
 		}
-		ext := filepath.Ext(entry.Name())
-		lang := strings.TrimSuffix(entry.Name(), ext)
+		ext := filepath.Ext(snippet.Name())
+		lang := strings.TrimSuffix(snippet.Name(), ext)
 		langs = append(langs, lang)
 	}
 	sort.Strings(langs)
@@ -83,17 +55,17 @@ func generateLangList(root string) string {
 	var sb strings.Builder
 	for _, lang := range langs {
 		name := langDisplayName(lang)
-		sb.WriteString(fmt.Sprintf("      <a href=\"langs/%s.html\">%s</a>\n", lang, name))
+		fmt.Fprintf(&sb, "      <a href=\"langs/%s.html\">%s</a>\n", lang, name)
 	}
 	return sb.String()
 }
 
-var langFiletype = map[string]string{
-	"csharp":      "cs",
-	"objectivec":  "objc",
-	"powershell":  "ps1",
-	"shell":       "sh",
-	"tsx":         "typescriptreact",
+var langToNvimFT = map[string]string{
+	"csharp":     "cs",
+	"objectivec": "objc",
+	"powershell": "ps1",
+	"shell":      "sh",
+	"tsx":        "typescriptreact",
 }
 
 type langResult struct {
@@ -101,22 +73,22 @@ type langResult struct {
 	err  error
 }
 
-func processLanguage(lang, entryName, snippetPath, outputDir string) error {
+func processSnippet(lang, snippetFilename, snippetPath, outputDir string) error {
 	snippetContent, err := os.ReadFile(snippetPath)
 	if err != nil {
 		return fmt.Errorf("reading snippet %s: %w", lang, err)
 	}
 
-	tmpInput := filepath.Join(os.TempDir(), "alba-"+entryName)
-	tmpOutput := filepath.Join(os.TempDir(), "alba-"+entryName+".html")
-	hlDump := filepath.Join(os.TempDir(), "alba-hl-"+entryName+".txt")
+	tmpInput := filepath.Join(os.TempDir(), "alba-"+snippetFilename)
+	tmpOutput := filepath.Join(os.TempDir(), "alba-"+snippetFilename+".html")
+	hlDump := filepath.Join(os.TempDir(), "alba-hl-"+snippetFilename+".txt")
 
 	if err := os.WriteFile(tmpInput, snippetContent, 0644); err != nil {
 		return fmt.Errorf("writing temp file: %w", err)
 	}
 
 	ft := lang
-	if mapped, ok := langFiletype[lang]; ok {
+	if mapped, ok := langToNvimFT[lang]; ok {
 		ft = mapped
 	}
 
@@ -233,22 +205,22 @@ func generateLangSamples(root string) error {
 		return err
 	}
 
-	entries, err := os.ReadDir(snippetsDir)
+	snippets, err := os.ReadDir(snippetsDir)
 	if err != nil {
 		return err
 	}
 
 	type langEntry struct {
 		lang      string
-		entryName string
+		snippetFilename string
 		path      string
 	}
 	var langEntries []langEntry
-	for _, entry := range entries {
-		if !entry.IsDir() {
-			ext := filepath.Ext(entry.Name())
-			lang := strings.TrimSuffix(entry.Name(), ext)
-			langEntries = append(langEntries, langEntry{lang, entry.Name(), filepath.Join(snippetsDir, entry.Name())})
+	for _, snippet := range snippets {
+		if !snippet.IsDir() {
+			ext := filepath.Ext(snippet.Name())
+			lang := strings.TrimSuffix(snippet.Name(), ext)
+			langEntries = append(langEntries, langEntry{lang, snippet.Name(), filepath.Join(snippetsDir, snippet.Name())})
 		}
 	}
 
@@ -262,7 +234,7 @@ func generateLangSamples(root string) error {
 			defer wg.Done()
 			sem <- struct{}{}
 			defer func() { <-sem }()
-			err := processLanguage(le.lang, le.entryName, le.path, outputDir)
+			err := processSnippet(le.lang, le.snippetFilename, le.path, outputDir)
 			errs <- langResult{le.lang, err}
 		}(le)
 	}

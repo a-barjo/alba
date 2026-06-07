@@ -1,5 +1,3 @@
-// Template rendering: walks the template tree, substitutes palette variables,
-// and writes output files (with optional sync to a destination).
 package main
 
 import (

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - CSS</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Comment { color: #967c89; font-style: italic }
+.Statement { color: #ffac70 }
+.cssAttrComma { color: #ffdec2 }
+.cssPseudoClassId { color: #fbb1cd }
+.cssBraces { color: #ffdec2 }
+.cssUIProp { color: #ffc0bd }
+.Constant { color: #ffd285 }
+.cssClassNameDot { color: #dbbcf0 }
+.cssClassName { color: #dbbcf0 }
+.cssPositioningProp { color: #ffc0bd }
+.cssGridProp { color: #ffc0bd }
+.cssBoxProp { color: #ffc0bd }
+.Function { color: #f99880 }
+.cssBackgroundProp { color: #ffc0bd }
+.cssTextProp { color: #ffc0bd }
+</style>
+</head>
+<body>
+<pre>
+<span class="Comment">/* reset */</span>
+<span class="Statement">*</span><span class="cssAttrComma">,</span> <span class="Statement">*</span><span class="Noise">::</span><span class="cssPseudoClassId">before</span><span class="cssAttrComma">,</span> <span class="Statement">*</span><span class="Noise">::</span><span class="cssPseudoClassId">after</span> <span class="cssBraces">{</span>
+  <span class="cssUIProp">box-sizing</span><span class="Noise">:</span><span class="cssAttrRegion"> </span><span class="Constant">border-box</span><span class="Noise">;</span>
+<span class="cssBraces">}</span>
+
+<span class="cssClassNameDot">.</span><span class="cssClassName">container</span> <span class="cssBraces">{</span>
+  <span class="cssPositioningProp">display</span><span class="Noise">:</span><span class="cssAttrRegion"> </span><span class="Constant">flex</span><span class="Noise">;</span>
+  <span class="cssGridProp">gap</span><span class="Noise">:</span><span class="cssAttrRegion"> </span><span class="Constant">1rem</span><span class="Noise">;</span>
+  <span class="cssBoxProp">padding</span><span class="Noise">:</span><span class="cssAttrRegion"> </span><span class="Constant">2rem</span><span class="Noise">;</span>
+<span class="cssBraces">}</span>
+
+<span class="Function">#app</span> <span class="cssBraces">{</span>
+  <span class="cssBackgroundProp">background-color</span><span class="Noise">:</span><span class="cssAttrRegion"> </span><span class="Constant">#0e070f</span><span class="Noise">;</span>
+  <span class="cssTextProp">color</span><span class="Noise">:</span><span class="cssAttrRegion"> </span><span class="Constant">#ffdec2</span><span class="Noise">;</span>
+<span class="cssBraces">}</span>
+
+</pre>
+</body>
+</html>

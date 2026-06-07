@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - Odin</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Statement { color: #ffac70 }
+.String { color: #ffc89e }
+.odinProcedure { color: #ffdec2 }
+.Comment { color: #967c89; font-style: italic }
+.Type { color: #fbb1cd }
+.odinOperator { color: #b5a6ab }
+.Constant { color: #ffd285 }
+</style>
+</head>
+<body>
+<pre>
+<span class="Statement">package</span> main
+
+<span class="Statement">import</span> <span class="String">&quot;core:fmt&quot;</span>
+
+<span class="odinProcedure">main</span> :: <span class="Statement">proc</span>() {
+  <span class="Comment">// calculate factorial</span>
+  <span class="odinProcedure">factorial</span> :: <span class="Statement">proc</span>(n: <span class="Type">int</span>) <span class="odinOperator">-&gt;</span> <span class="Type">int</span> {
+    <span class="Statement">if</span> n &lt;= <span class="Constant">1</span> {
+      <span class="Statement">return</span> <span class="Constant">1</span>
+    }
+    <span class="Statement">return</span> n * factorial(n - <span class="Constant">1</span>)
+  }
+
+  result := factorial(<span class="Constant">10</span>)
+  fmt.println(<span class="String">&quot;result:&quot;</span>, result)
+}
+
+</pre>
+</body>
+</html>

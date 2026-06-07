@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Alba - PowerShell</title>
+
+<link rel="stylesheet" href="alba.css">
+<style>
+.Comment { color: #967c89; font-style: italic }
+.ps1Variable { color: #ffc0bd }
+.ps1Operator { color: #b5a6ab }
+.Constant { color: #ffd285 }
+.ps1Cmdlet { color: #ffdec2 }
+.ps1Function { color: #ffdec2 }
+.ps1BuiltIn { color: #dbbcf0 }
+.ps1Label { color: #ffc0bd }
+.String { color: #ffc89e }
+</style>
+</head>
+<body>
+<pre>
+<span class="Comment"># get running processes</span>
+<span class="ps1Variable">$threshold</span> <span class="ps1Operator">=</span> <span class="Constant">100</span>
+
+<span class="ps1Cmdlet">Get-Process</span> <span class="ps1Operator">|</span> <span class="ps1Function">Where-Object</span> {
+  <span class="ps1BuiltIn">$_</span>.WorkingSet<span class="ps1Label"> -gt</span> <span class="ps1Variable">$threshold</span>
+} <span class="ps1Operator">|</span> <span class="ps1Cmdlet">Select-Object</span> Name<span class="ps1Operator">,</span> Id<span class="ps1Operator">,</span> @{Name<span class="ps1Operator">=</span><span class="String">&quot;MB&quot;</span>; Expression<span class="ps1Operator">=</span>{<span class="ps1BuiltIn">$_</span>.WorkingSet <span class="ps1Operator">/</span> <span class="Constant">1MB</span>}}
+
+</pre>
+</body>
+</html>

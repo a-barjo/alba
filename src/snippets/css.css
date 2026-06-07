@@ -1,0 +1,15 @@
+/* reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.container {
+  display: flex;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+#app {
+  background-color: #0e070f;
+  color: #ffdec2;
+}
