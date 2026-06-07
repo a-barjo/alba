@@ -1,0 +1,92 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: {{ALBA_BLACK}};
+  color: {{ALBA_HAZE}};
+  font-family: monospace;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.swatch {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0.5rem;
+  font-size: 1rem;
+  text-align: center;
+  position: relative;
+}
+
+.swatch span {
+  background: {{ALBA_BLACK}}54;
+  color: {{ALBA_HAZE}};
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.grey1  { background-color: {{ALBA_GREY1}}; }
+.grey2  { background-color: {{ALBA_GREY2}}; }
+.grey3  { background-color: {{ALBA_GREY3}}; }
+.grey4  { background-color: {{ALBA_GREY4}}; }
+.grey5  { background-color: {{ALBA_GREY5}}; }
+.grey6  { background-color: {{ALBA_GREY6}}; }
+.grey7  { background-color: {{ALBA_GREY7}}; }
+.grey8  { background-color: {{ALBA_GREY8}}; }
+
+.dusk   { background-color: {{ALBA_DUSK}}; }
+.pink   { background-color: {{ALBA_PINK}}; }
+.rouge  { background-color: {{ALBA_ROUGE}}; }
+.coral  { background-color: {{ALBA_CORAL}}; }
+.orange { background-color: {{ALBA_ORANGE}}; }
+.peach  { background-color: {{ALBA_PEACH}}; }
+.luz    { background-color: {{ALBA_LUZ}}; }
+.haze   { background-color: {{ALBA_HAZE}}; }
+
+.ansi-0  { background-color: {{ALBA_GREY3}}; }
+.ansi-1  { background-color: {{ALBA_ROUGE}}; }
+.ansi-2  { background-color: {{ALBA_GREEN}}; }
+.ansi-3  { background-color: {{ALBA_LUZ}}; }
+.ansi-4  { background-color: {{ALBA_ORANGE}}; }
+.ansi-5  { background-color: {{ALBA_PEACH}}; }
+.ansi-6  { background-color: {{ALBA_HAZE}}; }
+.ansi-7  { background-color: {{ALBA_WHITE}}; }
+
+.ansi-8   { background-color: {{ALBA_GREY5}}; }
+.ansi-9   { background-color: {{ALBA_ROUGE_BRIGHT}}; }
+.ansi-10  { background-color: {{ALBA_GREEN_BRIGHT}}; }
+.ansi-11  { background-color: {{ALBA_LUZ_BRIGHT}}; }
+.ansi-12  { background-color: {{ALBA_ORANGE_BRIGHT}}; }
+.ansi-13  { background-color: {{ALBA_PEACH_BRIGHT}}; }
+.ansi-14  { background-color: {{ALBA_HAZE_BRIGHT}}; }
+.ansi-15  { background-color: {{ALBA_HAZE}}; }

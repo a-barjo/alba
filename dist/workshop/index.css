@@ -1,0 +1,92 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0e070f;
+  color: #ffdec2;
+  font-family: monospace;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.swatch {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0.5rem;
+  font-size: 1rem;
+  text-align: center;
+  position: relative;
+}
+
+.swatch span {
+  background: #0e070f54;
+  color: #ffdec2;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.grey1  { background-color: #160f1a; }
+.grey2  { background-color: #241826; }
+.grey3  { background-color: #463046; }
+.grey4  { background-color: #5d4559; }
+.grey5  { background-color: #795c6e; }
+.grey6  { background-color: #967c89; }
+.grey7  { background-color: #b5a6ab; }
+.grey8  { background-color: #ded8d9; }
+
+.dusk   { background-color: #dbbcf0; }
+.pink   { background-color: #fbb1cd; }
+.rouge  { background-color: #f99880; }
+.coral  { background-color: #ffc0bd; }
+.orange { background-color: #ffac70; }
+.peach  { background-color: #ffc89e; }
+.luz    { background-color: #ffd285; }
+.haze   { background-color: #ffdec2; }
+
+.ansi-0  { background-color: #463046; }
+.ansi-1  { background-color: #f99880; }
+.ansi-2  { background-color: #c4d89a; }
+.ansi-3  { background-color: #ffd285; }
+.ansi-4  { background-color: #ffac70; }
+.ansi-5  { background-color: #ffc89e; }
+.ansi-6  { background-color: #ffdec2; }
+.ansi-7  { background-color: #ffffff; }
+
+.ansi-8   { background-color: #795c6e; }
+.ansi-9   { background-color: #fbc1b2; }
+.ansi-10  { background-color: #d0e0ae; }
+.ansi-11  { background-color: #ffe4b5; }
+.ansi-12  { background-color: #ffcda9; }
+.ansi-13  { background-color: #ffdec4; }
+.ansi-14  { background-color: #ffebda; }
+.ansi-15  { background-color: #ffdec2; }
