@@ -1,22 +1,19 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-contract Token {
-  string public name;
-  uint256 public totalSupply;
+contract Auction {
+   event HighestBidIncreased(address bidder, uint amount);
+   address public highestBidder;
+   uint public highestBid;
 
-  constructor(string memory _name) {
-    name = _name;
-    totalSupply = 1_000_000;
-  }
+   modifier onlyHigher(uint amount) {
+      require(amount > highestBid, "Bid too low");
+      _;
+   }
 
-  function balanceOf(address addr) public view returns (uint256) {
-    return addr.balance;
-  }
-
-  function transfer(address to, uint256 amount) public returns (bool) {
-    require(amount > 0, "invalid amount");
-    emit Transfer(msg.sender, to, amount);
-    return true;
-  }
+   function bid() external payable onlyHigher(msg.value) {
+      highestBidder = msg.sender;
+      highestBid = msg.value;
+      emit HighestBidIncreased(msg.sender, msg.value);
+   }
 }

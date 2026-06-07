@@ -1,23 +1,13 @@
-<?php
-
-declare(strict_types=1);
-
-namespace App\Model;
-
-use App\Interface\Cacheable;
-
-class User implements Cacheable
-{
-  public function __construct(
-    private readonly int $id,
-    public string $name,
-  ) {}
-
-  public function jsonSerialize(): array
-  {
-    return [
-      'id' => $this->id,
-      'name' => $this->name,
-    ];
-  }
+enum Status: string {
+   case Active = 'active';
+   case Inactive = 'inactive';
 }
+
+function describe(string $name, Status $status = Status::Active): string {
+   return match ($status) {
+      Status::Active => "$name is active",
+      Status::Inactive => "$name is inactive",
+   };
+}
+
+echo describe(name: 'Alice');

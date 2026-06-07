@@ -7,29 +7,52 @@
 
 <link rel="stylesheet" href="alba.css">
 <style>
-.Comment { color: #967c89; font-style: italic }
-.adaInc { color: #f99880 }
-.adaSpecial { color: #ffc0bd }
-.Keyword { color: #ffac70 }
+.adaInc { color: #ffc0bd }
+.adaSpecial { color: #ffdec2 }
 .adaBegin { color: #ffac70 }
+.Keyword { color: #ffac70 }
+.adaTypedef { color: #ffac70 }
+.Type { color: #fbb1cd }
+.Constant { color: #ffd285 }
+.adaStatement { color: #f99880 }
+.adaAssignment { color: #b5a6ab }
+.adaAttribute { color: #ffc0bd }
 .String { color: #ffc89e }
 .adaOperator { color: #dbbcf0 }
 </style>
 </head>
 <body>
 <pre>
-<span class="Comment">-- Ada 2012 example</span>
-<span class="adaInc">with</span> Ada<span class="adaSpecial">.</span>Text_IO<span class="adaSpecial">;</span> <span class="Keyword">use</span> Ada<span class="adaSpecial">.</span>Text_IO<span class="adaSpecial">;</span>
+<span class="adaInc">with</span> Ada<span class="adaSpecial">.</span>Text_IO<span class="adaSpecial">;</span>
+<span class="adaInc">with</span> Ada<span class="adaSpecial">.</span>Strings<span class="adaSpecial">.</span>Unbounded<span class="adaSpecial">;</span>
 
-<span class="adaBegin">procedure</span> Greet <span class="Keyword">is</span>
-   <span class="Comment">-- say hello</span>
-   <span class="adaBegin">procedure</span> Say_Hello <span class="adaSpecial">(</span>Name <span class="adaSpecial">:</span> <span class="Keyword">in</span> String<span class="adaSpecial">)</span> <span class="Keyword">is</span>
+<span class="adaBegin">procedure</span> Main <span class="Keyword">is</span>
+   <span class="adaTypedef">type</span> Person <span class="Keyword">is</span> <span class="Type">record</span>
+      Name <span class="adaSpecial">:</span> Ada<span class="adaSpecial">.</span>Strings<span class="adaSpecial">.</span>Unbounded<span class="adaSpecial">.</span>Unbounded_String<span class="adaSpecial">;</span>
+      Age  <span class="adaSpecial">:</span> Natural<span class="adaSpecial">;</span>
+   <span class="Type">end record</span><span class="adaSpecial">;</span>
+
+   <span class="adaBegin">task</span> <span class="adaTypedef">type</span> Greeter <span class="Keyword">is</span>
+      <span class="adaBegin">entry</span> Start <span class="adaSpecial">(</span>Msg <span class="adaSpecial">:</span> String<span class="adaSpecial">);</span>
+   <span class="Keyword">end</span> Greeter<span class="adaSpecial">;</span>
+
+   <span class="adaBegin">task</span> <span class="adaBegin">body</span> Greeter <span class="Keyword">is</span>
+      Message <span class="adaSpecial">:</span> String <span class="adaSpecial">(</span><span class="Constant">1</span> <span class="adaSpecial">..</span> <span class="Constant">80</span><span class="adaSpecial">);</span>
+      Len     <span class="adaSpecial">:</span> Natural<span class="adaSpecial">;</span>
    <span class="adaBegin">begin</span>
-      Put_Line <span class="adaSpecial">(</span><span class="String">&quot;Hello, &quot;</span> <span class="adaOperator">&amp;</span> Name <span class="adaOperator">&amp;</span> <span class="String">&quot;!&quot;</span><span class="adaSpecial">);</span>
-   <span class="Keyword">end</span> Say_Hello<span class="adaSpecial">;</span>
+      <span class="adaStatement">accept</span> Start <span class="adaSpecial">(</span>Msg <span class="adaSpecial">:</span> String<span class="adaSpecial">)</span> <span class="Keyword">do</span>
+         Len <span class="adaAssignment">:=</span> Msg<span class="adaAttribute">'Length</span><span class="adaSpecial">;</span>
+         Message <span class="adaSpecial">(</span><span class="Constant">1</span> <span class="adaSpecial">..</span> Len<span class="adaSpecial">)</span> <span class="adaAssignment">:=</span> Msg<span class="adaSpecial">;</span>
+      <span class="Keyword">end</span> Start<span class="adaSpecial">;</span>
+      Ada<span class="adaSpecial">.</span>Text_IO<span class="adaSpecial">.</span>Put_Line <span class="adaSpecial">(</span>Message <span class="adaSpecial">(</span><span class="Constant">1</span> <span class="adaSpecial">..</span> Len<span class="adaSpecial">));</span>
+   <span class="Keyword">end</span> Greeter<span class="adaSpecial">;</span>
+
+   G <span class="adaSpecial">:</span> Greeter<span class="adaSpecial">;</span>
+   P <span class="adaSpecial">:</span> Person <span class="adaAssignment">:=</span> <span class="adaSpecial">(</span>Ada<span class="adaSpecial">.</span>Strings<span class="adaSpecial">.</span>Unbounded<span class="adaSpecial">.</span>To_Unbounded_String <span class="adaSpecial">(</span><span class="String">&quot;Ada&quot;</span><span class="adaSpecial">),</span> <span class="Constant">10</span><span class="adaSpecial">);</span>
 <span class="adaBegin">begin</span>
-   Say_Hello <span class="adaSpecial">(</span><span class="String">&quot;World&quot;</span><span class="adaSpecial">);</span>
-<span class="Keyword">end</span> Greet<span class="adaSpecial">;</span>
+   Ada<span class="adaSpecial">.</span>Text_IO<span class="adaSpecial">.</span>Put_Line <span class="adaSpecial">(</span>Ada<span class="adaSpecial">.</span>Strings<span class="adaSpecial">.</span>Unbounded<span class="adaSpecial">.</span>To_String <span class="adaSpecial">(</span>P<span class="adaSpecial">.</span>Name<span class="adaSpecial">)</span> <span class="adaOperator">&amp;</span> <span class="String">&quot; is&quot;</span> <span class="adaOperator">&amp;</span> Natural<span class="adaAttribute">'Image</span> <span class="adaSpecial">(</span>P<span class="adaSpecial">.</span>Age<span class="adaSpecial">));</span>
+   G<span class="adaSpecial">.</span>Start <span class="adaSpecial">(</span><span class="String">&quot;hello from a task&quot;</span><span class="adaSpecial">);</span>
+<span class="Keyword">end</span> Main<span class="adaSpecial">;</span>
 
 </pre>
 </body>

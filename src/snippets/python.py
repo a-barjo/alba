@@ -1,23 +1,8 @@
-from dataclasses import dataclass
-from typing import Optional
-import asyncio
+from functools import cache
 
-# async task runner with dataclass model
+@cache
+def fib(n: int) -> int:
+   return n if n < 2 else fib(n - 1) + fib(n - 2)
 
-@dataclass
-class Task:
-	title: str
-	done: bool = False
-
-	async def run(self) -> None:
-		result = await process(self.title)
-		if result is not None:
-			raise ValueError("task failed")
-		return result
-
-async def main():
-	task = Task("learn alba", False)
-	await task.run()
-	print("done")
-
-asyncio.run(main())
+squares = [x * x for x in range(10)]
+print(f"fib(42)={fib(42)}, squares={squares}")

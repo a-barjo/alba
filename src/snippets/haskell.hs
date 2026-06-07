@@ -1,24 +1,12 @@
--- Binary search tree
-module BST where
+data Maybe a = Nothing | Just a
 
-data Tree a
-    = Empty
-    | Node {
-        value :: a,
-        left  :: Tree a,
-        right :: Tree a
-    }
-    deriving (Show, Eq)
+safeDiv :: Int -> Int -> Maybe Int
+safeDiv _ 0 = Nothing
+safeDiv x y = Just (x `div` y)
 
--- insert an element into the tree
-insert :: Ord a => a -> Tree a -> Tree a
-insert x Empty = Node x Empty Empty
-insert x node@(Node v l r)
-    | x < v     = node { left = insert x l }
-    | x > v     = node { right = insert x r }
-    | otherwise = node
+eval :: Maybe Int -> String
+eval (Just n) = "Result: " ++ show n
+eval Nothing  = "Division by zero"
 
--- in-order traversal
-inorder :: Tree a -> [a]
-inorder Empty       = []
-inorder (Node v l r) = inorder l ++ [v] ++ inorder r
+main :: IO ()
+main = putStrLn $ eval $ safeDiv 10 2

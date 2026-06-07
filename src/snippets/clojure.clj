@@ -1,14 +1,11 @@
-(ns myapp.core
-  (:require [clojure.string :as str]))
+;; immutable data structures, functional composition, threading macros
+(def data [{:name "Alice" :age 30}
+           {:name "Bob"   :age 25}
+           {:name "Eve"   :age 35}])
 
-(defn greet [name]
-  (str "Hello, " name "!"))
-
-(println (greet "world"))
-
-(defn fac [n]
-  (if (<= n 1)
-    1
-    (* n (fac (dec n)))))
-
-(map inc [1 2 3])
+(->> data
+     (filter #(> (:age %) 28))
+     (map :name)
+     (sort)
+     (clojure.string/join ", ")
+     (println "Guests over 28:"))

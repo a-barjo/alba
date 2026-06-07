@@ -7,41 +7,29 @@
 
 <link rel="stylesheet" href="alba.css">
 <style>
-.Statement { color: #ffac70 }
 .Type { color: #fbb1cd }
-.Keyword { color: #ffac70 }
-.csOpSymbols { color: #ffdec2 }
+.csOpSymbols { color: #dbbcf0 }
 .csNew { color: #dbbcf0 }
 .csNewType { color: #fbb1cd }
 .String { color: #ffc89e }
-.csIsType { color: #dbbcf0 }
+.Constant { color: #ffd285 }
+.csAsyncOperator { color: #dbbcf0 }
+.Statement { color: #ffac70 }
 </style>
 </head>
 <body>
 <pre>
-<span class="Statement">using</span> System<span class="csEndColon">;</span>
-<span class="Statement">using</span> System.Collections.Generic<span class="csEndColon">;</span>
-<span class="Statement">using</span> System.Linq<span class="csEndColon">;</span>
+<span class="Type">var</span> people <span class="csOpSymbols">=</span> <span class="csNew">new</span> <span class="csNewType">List</span><span class="csBraces">&lt;</span><span class="csGeneric">Person</span><span class="csBraces">&gt;</span> <span class="csBraces">{</span>
+   <span class="csNew">new</span><span class="csParens">(</span><span class="String">&quot;Alice&quot;</span>, <span class="Constant">30</span><span class="csParens">)</span>, <span class="csNew">new</span><span class="csParens">(</span><span class="String">&quot;Bob&quot;</span>, <span class="Constant">25</span><span class="csParens">)</span>, <span class="csNew">new</span><span class="csParens">(</span><span class="String">&quot;Eve&quot;</span>, <span class="Constant">35</span><span class="csParens">)</span>
+<span class="csBraces">}</span><span class="csEndColon">;</span>
 
-<span class="Type">namespace</span> TodoApp.Models<span class="csEndColon">;</span>
+<span class="Type">var</span> result <span class="csOpSymbols">=</span> people.Where<span class="csParens">(</span>p <span class="csOpSymbols">=&gt;</span> p.Age <span class="csOpSymbols">&gt;</span> <span class="Constant">28</span><span class="csParens">)</span>
+                   .Select<span class="csParens">(</span>p <span class="csOpSymbols">=&gt;</span> p.Name<span class="csParens">)</span><span class="csEndColon">;</span>
 
-<span class="Type">public</span> <span class="Type">class</span> <span class="Type">TaskItem </span><span class="csBraces">{</span>
-        <span class="Type">public</span> <span class="Type">int</span> Id <span class="csBraces">{</span> <span class="Keyword">get</span><span class="csEndColon">;</span> <span class="Keyword">set</span><span class="csEndColon">;</span> <span class="csBraces">}</span>
-        <span class="Type">public</span> <span class="Type">string</span> Title <span class="csBraces">{</span> <span class="Keyword">get</span><span class="csEndColon">;</span> <span class="Keyword">set</span><span class="csEndColon">;</span> <span class="csBraces">}</span>
+<span class="csAsyncOperator">await</span> <span class="Statement">foreach</span> <span class="csParens">(</span><span class="Type">var</span> name <span class="Statement">in</span> result.ToAsyncEnumerable<span class="csParens">())</span>
+   Console.WriteLine<span class="csParens">(</span>name<span class="csParens">)</span><span class="csEndColon">;</span>
 
-        <span class="Type">public</span> TaskItem<span class="csParens">(</span><span class="Type">string</span> title<span class="csParens">)</span> <span class="csBraces">{</span>
-                Title <span class="csOpSymbols">=</span> title<span class="csEndColon">;</span>
-        <span class="csBraces">}</span>
-
-        <span class="Type">public</span> <span class="Type">async</span> Task SaveAsync<span class="csParens">()</span> <span class="csBraces">{</span>
-                <span class="Statement">try</span> <span class="csBraces">{</span>
-                        <span class="csNew">new</span> <span class="csNewType">TaskItem</span><span class="csParens">(</span><span class="String">&quot;test&quot;</span><span class="csParens">)</span><span class="csEndColon">;</span>
-                        <span class="Keyword">await</span> Database.SaveAsync<span class="csParens">(</span><span class="Keyword">this</span><span class="csParens">)</span><span class="csEndColon">;</span>
-                <span class="csBraces">}</span> <span class="Statement">catch</span> <span class="csParens">(</span>Exception ex<span class="csParens">)</span> <span class="Statement">when</span> <span class="csParens">(</span>ex <span class="Keyword">is</span> <span class="csIsType">HttpException</span><span class="csParens">)</span> <span class="csBraces">{</span>
-                        <span class="Statement">throw</span> <span class="csNew">new</span> <span class="csNewType">InvalidOperationException</span><span class="csParens">(</span><span class="String">&quot;save failed&quot;</span>, ex<span class="csParens">)</span><span class="csEndColon">;</span>
-                <span class="csBraces">}</span>
-        <span class="csBraces">}</span>
-<span class="csBraces">}</span>
+<span class="Type">public record</span> Person<span class="csParens">(</span><span class="Type">string</span> Name, <span class="Type">int</span> Age<span class="csParens">)</span><span class="csEndColon">;</span>
 
 </pre>
 </body>

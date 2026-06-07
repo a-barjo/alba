@@ -13,43 +13,28 @@
 .Normal { color: #ffdec2 }
 .Operator { color: #ffdec2 }
 .Constant { color: #ffd285 }
-.Keyword { color: #ffac70 }
-.Comment { color: #967c89; font-style: italic }
 .erlangLocalFuncCall { color: #f99880 }
 .erlangRightArrow { color: #dbbcf0 }
-.Function { color: #f99880 }
+.Keyword { color: #ffac70 }
 .erlangVariable { color: #ffdec2 }
-.erlangPipe { color: #ffdec2 }
+.Function { color: #f99880 }
 </style>
 </head>
 <body>
 <pre>
-<span class="erlangAttribute">-module</span>(<span class="erlangAtom">todo_server</span>).
-<span class="erlangAttribute">-export</span>(<span class="erlangBracket">[</span><span class="Normal">start</span><span class="Operator">/</span><span class="Constant">0</span>, <span class="Normal">stop</span><span class="Operator">/</span><span class="Constant">0</span>, <span class="Normal">add_task</span><span class="Operator">/</span><span class="Constant">1</span><span class="erlangBracket">]</span>).
-<span class="Keyword">-record</span>(<span class="erlangAtom">task</span>, <span class="erlangBracket">{</span><span class="erlangAtom">id</span>, <span class="erlangAtom">title</span>, <span class="erlangAtom">done</span> <span class="Operator">=</span> <span class="Constant">false</span><span class="erlangBracket">}</span>).
+<span class="erlangAttribute">-module</span>(<span class="erlangAtom">counter</span>).
+<span class="erlangAttribute">-export</span>(<span class="erlangBracket">[</span><span class="Normal">start</span><span class="Operator">/</span><span class="Constant">0</span>, <span class="Normal">loop</span><span class="Operator">/</span><span class="Constant">0</span>, <span class="Normal">inc</span><span class="Operator">/</span><span class="Constant">1</span>, <span class="Normal">val</span><span class="Operator">/</span><span class="Constant">1</span><span class="erlangBracket">]</span>).
 
-<span class="Comment">% start the server process</span>
-<span class="erlangLocalFuncCall">start</span>() <span class="erlangRightArrow">-&gt;</span>
-    <span class="Function">spawn</span>(<span class="erlangAtom">todo_server</span>, <span class="erlangAtom">init</span>, <span class="erlangBracket">[]</span>).
+<span class="erlangLocalFuncCall">loop</span>() <span class="erlangRightArrow">-&gt;</span>
+   <span class="Keyword">receive</span>
+      <span class="erlangBracket">{</span><span class="erlangAtom">inc</span>, <span class="erlangVariable">Pid</span><span class="erlangBracket">}</span> <span class="erlangRightArrow">-&gt;</span> <span class="erlangVariable">Pid</span> <span class="Operator">!</span> <span class="erlangAtom">ok</span>, <span class="erlangLocalFuncCall">loop</span>();
+      <span class="erlangBracket">{</span><span class="erlangAtom">val</span>,  <span class="erlangVariable">Pid</span><span class="erlangBracket">}</span> <span class="erlangRightArrow">-&gt;</span> <span class="erlangVariable">Pid</span> <span class="Operator">!</span> <span class="Constant">0</span>,  <span class="erlangLocalFuncCall">loop</span>();
+      <span class="erlangAtom">stop</span> <span class="erlangRightArrow">-&gt;</span> <span class="erlangAtom">ok</span>
+   <span class="Keyword">end</span>.
 
-<span class="erlangLocalFuncCall">stop</span>() <span class="erlangRightArrow">-&gt;</span>
-    <span class="erlangAtom">todo_server</span> <span class="Operator">!</span> <span class="erlangBracket">{</span><span class="erlangAtom">stop</span><span class="erlangBracket">}</span>.
-
-<span class="erlangLocalFuncCall">add_task</span>(<span class="erlangVariable">Title</span>) <span class="erlangRightArrow">-&gt;</span>
-    <span class="erlangAtom">todo_server</span> <span class="Operator">!</span> <span class="erlangBracket">{</span><span class="erlangAtom">add</span>, <span class="erlangVariable">Title</span><span class="erlangBracket">}</span>.
-
-<span class="Comment">% internal loop</span>
-<span class="erlangLocalFuncCall">init</span>() <span class="erlangRightArrow">-&gt;</span>
-    <span class="erlangLocalFuncCall">loop</span>(<span class="Constant">0</span>, <span class="erlangBracket">[]</span>).
-
-<span class="erlangLocalFuncCall">loop</span>(<span class="erlangVariable">NextId</span>, <span class="erlangVariable">Tasks</span>) <span class="erlangRightArrow">-&gt;</span>
-    <span class="Keyword">receive</span>
-        <span class="erlangBracket">{</span><span class="erlangAtom">add</span>, <span class="erlangVariable">Title</span><span class="erlangBracket">}</span> <span class="erlangRightArrow">-&gt;</span>
-            <span class="erlangVariable">Task</span> <span class="Operator">=</span> <span class="erlangBracket">{</span><span class="erlangAtom">task</span>, <span class="erlangVariable">NextId</span>, <span class="erlangVariable">Title</span>, <span class="Constant">false</span><span class="erlangBracket">}</span>,
-            <span class="erlangLocalFuncCall">loop</span>(<span class="erlangVariable">NextId</span> <span class="Operator">+</span> <span class="Constant">1</span>, <span class="erlangBracket">[</span><span class="erlangVariable">Task</span> <span class="erlangPipe">|</span> <span class="erlangVariable">Tasks</span><span class="erlangBracket">]</span>);
-        <span class="erlangBracket">{</span><span class="erlangAtom">stop</span><span class="erlangBracket">}</span> <span class="erlangRightArrow">-&gt;</span>
-            <span class="erlangAtom">ok</span>
-    <span class="Keyword">end</span>.
+<span class="erlangLocalFuncCall">inc</span>(<span class="erlangVariable">Pid</span>) <span class="erlangRightArrow">-&gt;</span> <span class="erlangVariable">Pid</span> <span class="Operator">!</span> <span class="erlangBracket">{</span><span class="erlangAtom">inc</span>, <span class="Function">self</span>()<span class="erlangBracket">}</span>, <span class="Keyword">receive</span> <span class="erlangAtom">ok</span> <span class="erlangRightArrow">-&gt;</span> <span class="erlangAtom">ok</span> <span class="Keyword">end</span>.
+<span class="erlangLocalFuncCall">val</span>(<span class="erlangVariable">Pid</span>) <span class="erlangRightArrow">-&gt;</span> <span class="erlangVariable">Pid</span> <span class="Operator">!</span> <span class="erlangBracket">{</span><span class="erlangAtom">val</span>, <span class="Function">self</span>()<span class="erlangBracket">}</span>, <span class="Keyword">receive</span> <span class="erlangVariable">V</span> <span class="erlangRightArrow">-&gt;</span> <span class="erlangVariable">V</span> <span class="Keyword">end</span>.
+<span class="erlangLocalFuncCall">start</span>() <span class="erlangRightArrow">-&gt;</span> <span class="Function">spawn</span>(<span class="Keyword">fun</span> <span class="Normal">loop</span><span class="Operator">/</span><span class="Constant">0</span>).
 
 </pre>
 </body>

@@ -1,29 +1,21 @@
 package main
 
-import (
-	"fmt"
-	"strings"
-)
+import "fmt"
 
-// User represents a person
-type User struct {
-	Name string
-	Age  int
+type Greeter interface {
+   Greet() string
 }
 
-// NewUser creates a new User
-func NewUser(name string, age int) User {
-	return User{Name: name, Age: age}
+type Person struct{ Name string }
+
+func (p Person) Greet() string {
+   return "Hi, I'm " + p.Name
 }
 
-// main demonstrates builtins
 func main() {
-	u := NewUser("alice", 30)
-	fmt.Printf("%+v\n", u)
-
-	if u.Age > 18 {
-		items := make([]string, 0)
-		items = append(items, "adult")
-		fmt.Println(items)
-	}
+   ch := make(chan string, 2)
+   go func() { ch <- Person{"Alice"}.Greet() }()
+   go func() { ch <- Person{"Bob"}.Greet() }()
+   fmt.Println(<-ch)
+   fmt.Println(<-ch)
 }

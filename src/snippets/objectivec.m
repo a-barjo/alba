@@ -1,20 +1,25 @@
 #import <Foundation/Foundation.h>
 
-@interface Person : NSObject
-@property (nonatomic, strong) NSString *name;
-- (void)sayHello;
+@protocol Speaker
+- (void)speak;
+@end
+
+@interface Person : NSObject <Speaker>
+@property NSString *name;
++ (instancetype)withName:(NSString *)name;
 @end
 
 @implementation Person
-- (void)sayHello {
-  NSLog(@"Hello, %@", self.name);
++ (instancetype)withName:(NSString *)name {
+   return [[self alloc] init].name = name;
+}
+- (void)speak {
+   NSLog(@"%@ says hello", self.name);
 }
 @end
 
 int main(void) {
-  @autoreleasepool {
-    Person *p = [[Person alloc] init];
-    [p sayHello];
-  }
-  return 0;
+   id<Speaker> p = [Person withName:@"Alice"];
+   [p speak];
+   return 0;
 }

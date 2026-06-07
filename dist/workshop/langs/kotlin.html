@@ -7,47 +7,27 @@
 
 <link rel="stylesheet" href="alba.css">
 <style>
-.PreProc { color: #ffc0bd }
-.ktOperator { color: #b5a6ab }
-.Comment { color: #967c89; font-style: italic }
 .ktModifier { color: #dbbcf0 }
 .ktStructure { color: #ffac70 }
 .Type { color: #fbb1cd }
-.Constant { color: #ffd285 }
-.Keyword { color: #ffac70 }
-.Statement { color: #ffac70 }
 .String { color: #ffc89e }
+.Constant { color: #ffd285 }
+.ktArrow { color: #dbbcf0 }
+.ktComplexInterpolationBrace { color: #dbbcf0 }
+.ktOperator { color: #b5a6ab }
 </style>
 </head>
 <body>
 <pre>
-<span class="PreProc">package</span> com.example.todo
+<span class="ktModifier">data</span> <span class="ktStructure">class</span> Person(<span class="ktStructure">val</span> name: <span class="Type">String</span>, <span class="ktStructure">val</span> age: <span class="Type">Int</span>)
 
-<span class="PreProc">import</span> kotlinx.coroutines.<span class="ktOperator">*</span>
-<span class="PreProc">import</span> java.time.LocalDate
-
-<span class="Comment">// data class with default values</span>
-<span class="ktModifier">data</span> <span class="ktStructure">class</span> Task(
-    <span class="ktStructure">val</span> id: <span class="Type">Long</span>,
-    <span class="ktStructure">val</span> title: <span class="Type">String</span>,
-    <span class="ktStructure">val</span> isDone: <span class="Type">Boolean</span> = <span class="Constant">false</span>,
-    <span class="ktStructure">val</span> dueDate: LocalDate? = <span class="Constant">null</span>,
-)
-
-<span class="ktModifier">sealed</span> <span class="ktStructure">class</span> <span class="Type">Result</span>&lt;<span class="Keyword">out</span> T&gt; {
-    <span class="ktModifier">data</span> <span class="ktStructure">class</span> Success&lt;T&gt;(<span class="ktStructure">val</span> data: T) : <span class="Type">Result</span>&lt;T&gt;()
-    <span class="ktModifier">data</span> <span class="ktStructure">class</span> <span class="Type">Error</span>(<span class="ktStructure">val</span> message: <span class="Type">String</span>) : <span class="Type">Result</span>&lt;<span class="Type">Nothing</span>&gt;()
-}
-
-<span class="ktStructure">class</span> TaskRepository {
-    <span class="ktModifier">suspend</span> <span class="ktStructure">fun</span> fetchTasks(): <span class="Type">Result</span>&lt;<span class="Type">List</span>&lt;Task&gt;&gt; {
-        <span class="Statement">return</span> <span class="Statement">try</span> {
-            <span class="ktStructure">val</span> response = api.getTasks()
-            <span class="Type">Result</span>.Success(response)
-        } <span class="Statement">catch</span> (e: <span class="Type">Exception</span>) {
-            <span class="Type">Result</span>.<span class="Type">Error</span>(e.message <span class="ktOperator">?:</span> <span class="String">&quot;unknown error&quot;</span>)
-        }
-    }
+<span class="ktStructure">fun</span> main() {
+   <span class="ktStructure">val</span> people = listOf(Person(<span class="String">&quot;Alice&quot;</span>, <span class="Constant">30</span>), <span class="Constant">null</span>)
+   people.forEach { person <span class="ktArrow">-&gt;</span>
+      person?.let {
+         println(<span class="String">&quot;</span><span class="ktComplexInterpolationBrace">${</span><span class="ktComplexInterpolation">it.name</span><span class="ktComplexInterpolationBrace">}</span><span class="String"> is </span><span class="ktComplexInterpolationBrace">${</span><span class="ktComplexInterpolation">it.age</span><span class="ktComplexInterpolationBrace">}</span><span class="String">&quot;</span>)
+      } <span class="ktOperator">?:</span> println(<span class="String">&quot;unknown person&quot;</span>)
+   }
 }
 
 </pre>

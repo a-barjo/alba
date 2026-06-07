@@ -1,13 +1,8 @@
-" vimscript example with common patterns
-function! s:Greet(name) abort
-  if a:name isnot# ''
-    echo "Hello, " . a:name
-  else
-    echom "nobody to greet"
-  endif
-endfunction
-
-let s:greeter = "world"
-call s:Greet(s:greeter)
-
-set tabstop=2 shiftwidth=2
+augroup highlight_todos
+   autocmd!
+   autocmd BufRead,BufNewFile *.md,*.txt
+      \  call matchadd('Todo', '\cTODO\|FIXME')
+   autocmd BufWritePre *.md
+      \  let g:word_count = wordcount()["words"]
+      \| echom "Words: " . g:word_count
+augroup END

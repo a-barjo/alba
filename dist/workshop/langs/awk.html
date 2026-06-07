@@ -8,21 +8,28 @@
 <link rel="stylesheet" href="alba.css">
 <style>
 .Comment { color: #967c89; font-style: italic }
-.Special { color: #dbbcf0 }
-.Constant { color: #ffd285 }
 .Statement { color: #ffac70 }
-.String { color: #ffc89e }
-.awkComma { color: #ffdec2 }
+.awkOperator { color: #dbbcf0 }
+.Constant { color: #ffd285 }
+.awkSemicolon { color: #ffdec2 }
+.awkExpression { color: #dbbcf0 }
 .awkVariables { color: #ffc0bd }
+.awkArrayElement { color: #ffd285 }
+.awkPatterns { color: #f99880 }
+.awkComma { color: #ffdec2 }
 </style>
 </head>
 <body>
 <pre>
-<span class="Comment">#!/usr/bin/awk -f</span>
-
-<span class="Comment"># print lines where field 3 &gt; 100</span>
-<span class="Special">$3</span> &gt; <span class="Constant">100</span> {
-  <span class="Statement">printf</span> <span class="String">&quot;</span><span class="Special">%s</span><span class="String">: </span><span class="Special">%d\n</span><span class="String">&quot;</span><span class="awkComma">,</span> <span class="Special">$1</span><span class="awkComma">,</span> $<span class="awkVariables">NF</span>
+<span class="Comment"># Count word frequency: pattern matching + associative arrays</span>
+{
+   <span class="Statement">for</span> (i <span class="awkOperator">=</span> <span class="Constant">1</span><span class="awkSemicolon">;</span> i <span class="awkExpression">&lt;=</span> <span class="awkVariables">NF</span><span class="awkSemicolon">;</span> i<span class="awkOperator">++</span>)
+      count[<span class="awkArrayElement">tolower($i)</span>]<span class="awkOperator">++</span>
+}
+<span class="awkPatterns">END</span> {
+   <span class="Statement">for</span> (w <span class="awkExpression">in</span> count)
+      <span class="Statement">if</span> (count[<span class="awkArrayElement">w</span>] &gt; <span class="Constant">1</span>)
+         <span class="Statement">print</span> w<span class="awkComma">,</span> count[<span class="awkArrayElement">w</span>]
 }
 
 </pre>

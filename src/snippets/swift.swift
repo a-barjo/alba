@@ -1,14 +1,14 @@
-import Foundation
-
-// mark as sendable
-struct User: Codable {
-  let id: Int
-  var name: String
+protocol Speakable {
+   var name: String { get }
+   func greet() -> String
 }
 
-@MainActor
-func loadUser(id: Int) async throws -> User {
-  let url = URL(string: "https://api.example.com/users/\(id)")!
-  let (data, _) = try await URLSession.shared.data(from: url)
-  return try JSONDecoder().decode(User.self, from: data)
+struct Person: Speakable {
+   let name: String
+   func greet() -> String { "Hello, \(name)!" }
+}
+
+let maybe: Person? = Person(name: "Alice")
+if let p = maybe {
+   print(p.greet())
 }

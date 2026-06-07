@@ -7,34 +7,37 @@
 
 <link rel="stylesheet" href="alba.css">
 <style>
-.Comment { color: #967c89; font-style: italic }
 .Keyword { color: #ffac70 }
 .ocamlKeyChar { color: #ffc0bd }
 .ocamlConstructor { color: #fbb1cd }
+.Type { color: #fbb1cd }
 .ocamlEqual { color: #ffdec2 }
 .ocamlArrow { color: #dbbcf0 }
+.ocamlModPath { color: #dbbcf0 }
+.ocamlInfixOp { color: #dbbcf0 }
 .ocamlEncl { color: #b5a6ab }
+.ocamlModule { color: #ffdec2 }
+.String { color: #ffc89e }
 .ocamlEmptyConstructor { color: #b5a6ab }
 .Float { color: #ffd285 }
-.ocamlInfixOp { color: #dbbcf0 }
-.String { color: #ffc89e }
 </style>
 </head>
 <body>
 <pre>
-<span class="Comment">(* OCaml example *)</span>
-<span class="Keyword">type</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeVar">'a</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeConstr">tree</span><span class="ocamlTypeBlank"> </span><span class="ocamlKeyChar">=</span>
-<span class="ocamlTypeBlank">  </span><span class="ocamlKeyChar">|</span><span class="ocamlTypeBlank"> </span><span class="ocamlConstructor">Leaf</span><span class="ocamlTypeBlank"> </span><span class="Keyword">of</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeVar">'a</span>
-<span class="ocamlTypeBlank">  </span><span class="ocamlKeyChar">|</span><span class="ocamlTypeBlank"> </span><span class="ocamlConstructor">Node</span><span class="ocamlTypeBlank"> </span><span class="Keyword">of</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeVar">'a</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeConstr">tree</span><span class="ocamlTypeBlank"> </span><span class="ocamlKeyChar">*</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeVar">'a</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeConstr">tree</span>
+<span class="Keyword">type</span><span class="ocamlTypeBlank"> </span><span class="ocamlTypeConstr">shape</span><span class="ocamlTypeBlank"> </span><span class="ocamlKeyChar">=</span>
+<span class="ocamlTypeBlank">   </span><span class="ocamlKeyChar">|</span><span class="ocamlTypeBlank"> </span><span class="ocamlConstructor">Circle</span><span class="ocamlTypeBlank"> </span><span class="Keyword">of</span><span class="ocamlTypeBlank"> </span><span class="Type">float</span>
+<span class="ocamlTypeBlank">   </span><span class="ocamlKeyChar">|</span><span class="ocamlTypeBlank"> </span><span class="ocamlConstructor">Rect</span><span class="ocamlTypeBlank">   </span><span class="Keyword">of</span><span class="ocamlTypeBlank"> </span><span class="Type">float</span><span class="ocamlTypeBlank"> </span><span class="ocamlKeyChar">*</span><span class="ocamlTypeBlank"> </span><span class="Type">float</span>
 
-<span class="Keyword">let</span> <span class="Keyword">rec</span> <span class="ocamlLCIdentifier">map</span> <span class="ocamlLCIdentifier">f</span> <span class="ocamlEqual">=</span> <span class="Keyword">function</span>
-  <span class="ocamlKeyChar">|</span> <span class="ocamlConstructor">Leaf</span> <span class="ocamlLCIdentifier">x</span> <span class="ocamlArrow">-&gt;</span> <span class="ocamlConstructor">Leaf</span> <span class="ocamlEncl">(</span><span class="ocamlLCIdentifier">f</span> <span class="ocamlLCIdentifier">x</span><span class="ocamlEncl">)</span>
-  <span class="ocamlKeyChar">|</span> <span class="ocamlConstructor">Node</span> <span class="ocamlEncl">(</span><span class="ocamlLCIdentifier">l</span>, <span class="ocamlLCIdentifier">r</span><span class="ocamlEncl">)</span> <span class="ocamlArrow">-&gt;</span> <span class="ocamlConstructor">Node</span> <span class="ocamlEncl">(</span><span class="ocamlLCIdentifier">map</span> <span class="ocamlLCIdentifier">f</span> <span class="ocamlLCIdentifier">l</span>, <span class="ocamlLCIdentifier">map</span> <span class="ocamlLCIdentifier">f</span> <span class="ocamlLCIdentifier">r</span><span class="ocamlEncl">)</span>
+<span class="Keyword">let</span> <span class="ocamlLCIdentifier">area</span> <span class="ocamlEqual">=</span> <span class="Keyword">function</span>
+   <span class="ocamlKeyChar">|</span> <span class="ocamlConstructor">Circle</span> <span class="ocamlLCIdentifier">r</span> <span class="ocamlArrow">-&gt;</span> <span class="ocamlModPath">Float</span>.<span class="ocamlLCIdentifier">pi</span> <span class="ocamlInfixOp">*.</span> <span class="ocamlLCIdentifier">r</span> <span class="ocamlInfixOp">*.</span> <span class="ocamlLCIdentifier">r</span>
+   <span class="ocamlKeyChar">|</span> <span class="ocamlConstructor">Rect</span> <span class="ocamlEncl">(</span><span class="ocamlLCIdentifier">w</span>, <span class="ocamlLCIdentifier">h</span><span class="ocamlEncl">)</span> <span class="ocamlArrow">-&gt;</span> <span class="ocamlLCIdentifier">w</span> <span class="ocamlInfixOp">*.</span> <span class="ocamlLCIdentifier">h</span>
 
-<span class="Keyword">let</span> <span class="ocamlEmptyConstructor">()</span> <span class="ocamlEqual">=</span>
-  <span class="Keyword">let</span> <span class="ocamlLCIdentifier">t</span> <span class="ocamlEqual">=</span> <span class="ocamlConstructor">Node</span> <span class="ocamlEncl">(</span><span class="ocamlConstructor">Leaf</span> <span class="Float">1</span>, <span class="ocamlConstructor">Leaf</span> <span class="Float">2</span><span class="ocamlEncl">)</span> <span class="Keyword">in</span>
-  <span class="Keyword">let</span> <span class="ocamlLCIdentifier">t'</span> <span class="ocamlEqual">=</span> <span class="ocamlLCIdentifier">map</span> <span class="ocamlEncl">(</span><span class="Keyword">fun</span><span class="ocamlFun"> </span><span class="ocamlLCIdentifier">x</span><span class="ocamlFun"> </span><span class="ocamlArrow">-&gt;</span> <span class="ocamlLCIdentifier">x</span> <span class="ocamlInfixOp">+</span> <span class="Float">1</span><span class="ocamlEncl">)</span> <span class="ocamlLCIdentifier">t</span> <span class="Keyword">in</span>
-  <span class="ocamlLCIdentifier">print_endline</span> <span class="String">&quot;done&quot;</span>
+<span class="Keyword">module</span><span class="ocamlModule"> ShapePrinter</span><span class="ocamlPreDef"> </span><span class="Keyword">=</span> <span class="ocamlModule">struct</span>
+<span class="ocamlStruct">   </span><span class="Keyword">let</span><span class="ocamlStruct"> </span><span class="ocamlLCIdentifier">print</span><span class="ocamlStruct"> </span><span class="ocamlLCIdentifier">s</span><span class="ocamlStruct"> </span><span class="ocamlEqual">=</span>
+<span class="ocamlStruct">      </span><span class="ocamlModPath">Printf</span><span class="ocamlStruct">.</span><span class="ocamlLCIdentifier">printf</span><span class="ocamlStruct"> </span><span class="String">&quot;Area: %.2f\n&quot;</span><span class="ocamlStruct"> </span><span class="ocamlEncl">(</span><span class="ocamlLCIdentifier">area</span><span class="ocamlStruct"> </span><span class="ocamlLCIdentifier">s</span><span class="ocamlEncl">)</span>
+<span class="ocamlModule">end</span>
+
+<span class="Keyword">let</span> <span class="ocamlEmptyConstructor">()</span> <span class="ocamlEqual">=</span> <span class="ocamlModPath">List</span>.<span class="ocamlLCIdentifier">iter</span> <span class="ocamlModPath">ShapePrinter</span>.<span class="ocamlLCIdentifier">print</span> <span class="ocamlEncl">[</span><span class="ocamlConstructor">Circle</span> <span class="Float">3.0</span><span class="ocamlKeyChar">;</span> <span class="ocamlConstructor">Rect</span> <span class="Float">4.0</span> <span class="Float">5.0</span><span class="ocamlEncl">]</span>
 
 </pre>
 </body>

@@ -12,24 +12,33 @@
 .htmlTagName { color: #dbbcf0 }
 .htmlArg { color: #ffc0bd }
 .String { color: #ffc89e }
-.PreProc { color: #ffc0bd }
 .htmlTitle { color: #ffdec2 }
 .htmlH1 { color: #ffdec2 }
+.Statement { color: #ffac70 }
+.javaScript { color: #ffdec2 }
+.Keyword { color: #ffac70 }
+.javaScriptMember { color: #ffc0bd }
+.Constant { color: #ffd285 }
 </style>
 </head>
 <body>
 <pre>
 <span class="Comment">&lt;!DOCTYPE html&gt;</span>
 <span class="htmltag">&lt;</span><span class="htmlTagName">html</span><span class="htmltag"> </span><span class="htmlArg">lang</span><span class="htmltag">=</span><span class="String">&quot;en&quot;</span><span class="htmltag">&gt;</span>
-<span class="htmltag">&lt;</span><span class="htmlTagName">head</span><span class="htmltag">&gt;</span>
-<span class="PreProc">  </span><span class="htmltag">&lt;</span><span class="htmlTagName">meta</span><span class="htmltag"> </span><span class="htmlArg">charset</span><span class="htmltag">=</span><span class="String">&quot;UTF-8&quot;</span><span class="htmltag">&gt;</span>
-<span class="PreProc">  </span><span class="htmltag">&lt;</span><span class="htmlTagName">title</span><span class="htmltag">&gt;</span><span class="htmlTitle">Page</span><span class="htmltag">&lt;/</span><span class="htmlTagName">title</span><span class="htmltag">&gt;</span>
-<span class="htmltag">&lt;/</span><span class="htmlTagName">head</span><span class="htmltag">&gt;</span>
+<span class="htmltag">&lt;</span><span class="htmlTagName">head</span><span class="htmltag">&gt;&lt;</span><span class="htmlTagName">meta</span><span class="htmltag"> </span><span class="htmlArg">charset</span><span class="htmltag">=</span><span class="String">&quot;UTF-8&quot;</span><span class="htmltag">&gt;&lt;</span><span class="htmlTagName">title</span><span class="htmltag">&gt;</span><span class="htmlTitle">Demo</span><span class="htmltag">&lt;/</span><span class="htmlTagName">title</span><span class="htmltag">&gt;&lt;/</span><span class="htmlTagName">head</span><span class="htmltag">&gt;</span>
 <span class="htmltag">&lt;</span><span class="htmlTagName">body</span><span class="htmltag">&gt;</span>
-  <span class="htmltag">&lt;</span><span class="htmlTagName">div</span><span class="htmltag"> </span><span class="htmlArg">id</span><span class="htmltag">=</span><span class="String">&quot;app&quot;</span><span class="htmltag"> </span><span class="htmlArg">class</span><span class="htmltag">=</span><span class="String">&quot;container&quot;</span><span class="htmltag">&gt;</span>
-    <span class="htmltag">&lt;</span><span class="htmlTagName">h1</span><span class="htmltag">&gt;</span><span class="htmlH1">Hello World</span><span class="htmltag">&lt;/</span><span class="htmlTagName">h1</span><span class="htmltag">&gt;</span>
-    <span class="htmltag">&lt;</span><span class="htmlTagName">p</span><span class="htmltag">&gt;</span>Welcome to the site.<span class="htmltag">&lt;/</span><span class="htmlTagName">p</span><span class="htmltag">&gt;</span>
-  <span class="htmltag">&lt;/</span><span class="htmlTagName">div</span><span class="htmltag">&gt;</span>
+  <span class="htmltag">&lt;</span><span class="htmlTagName">header</span><span class="htmltag">&gt;&lt;</span><span class="htmlTagName">h1</span><span class="htmltag">&gt;</span><span class="htmlH1">Greeting</span><span class="htmltag">&lt;/</span><span class="htmlTagName">h1</span><span class="htmltag">&gt;&lt;/</span><span class="htmlTagName">header</span><span class="htmltag">&gt;</span>
+  <span class="htmltag">&lt;</span><span class="htmlTagName">main</span><span class="htmltag">&gt;</span>
+    <span class="htmltag">&lt;</span><span class="htmlTagName">output</span><span class="htmltag"> </span><span class="htmlArg">id</span><span class="htmltag">=</span><span class="String">&quot;out&quot;</span><span class="htmltag">&gt;&lt;/</span><span class="htmlTagName">output</span><span class="htmltag">&gt;</span>
+  <span class="htmltag">&lt;/</span><span class="htmlTagName">main</span><span class="htmltag">&gt;</span>
+  <span class="htmltag">&lt;</span><span class="htmlTagName">template</span><span class="htmltag"> </span><span class="htmlArg">id</span><span class="htmltag">=</span><span class="String">&quot;tpl&quot;</span><span class="htmltag">&gt;</span>
+    <span class="htmltag">&lt;</span><span class="htmlTagName">p</span><span class="htmltag">&gt;</span>Hello, <span class="htmltag">&lt;</span><span class="htmlTagName">span</span><span class="htmltag"> </span><span class="htmlArg">class</span><span class="htmltag">=</span><span class="String">&quot;name&quot;</span><span class="htmltag">&gt;&lt;/</span><span class="htmlTagName">span</span><span class="htmltag">&gt;</span>!<span class="htmltag">&lt;/</span><span class="htmlTagName">p</span><span class="htmltag">&gt;</span>
+  <span class="htmltag">&lt;/</span><span class="htmlTagName">template</span><span class="htmltag">&gt;</span>
+  <span class="htmltag">&lt;</span><span class="Statement">script</span><span class="htmltag">&gt;</span>
+<span class="javaScript">    </span><span class="Keyword">const</span><span class="javaScript"> t = </span><span class="javaScriptMember">document</span><span class="javaScript">.getElementById</span><span class="javaScriptParens">(</span><span class="String">&quot;tpl&quot;</span><span class="javaScriptParens">)</span><span class="javaScript">;</span>
+<span class="javaScript">    t.content.querySelector</span><span class="javaScriptParens">(</span><span class="String">&quot;.name&quot;</span><span class="javaScriptParens">)</span><span class="javaScript">.textContent = </span><span class="String">&quot;world&quot;</span><span class="javaScript">;</span>
+<span class="javaScript">    </span><span class="javaScriptMember">document</span><span class="javaScript">.getElementById</span><span class="javaScriptParens">(</span><span class="String">&quot;out&quot;</span><span class="javaScriptParens">)</span><span class="javaScript">.appendChild</span><span class="javaScriptParens">(</span><span class="javaScript">t.content.cloneNode</span><span class="javaScriptParens">(</span><span class="Constant">true</span><span class="javaScriptParens">))</span><span class="javaScript">;</span>
+<span class="javaScript">  </span><span class="htmltag">&lt;/</span><span class="Statement">script</span><span class="htmltag">&gt;</span>
 <span class="htmltag">&lt;/</span><span class="htmlTagName">body</span><span class="htmltag">&gt;</span>
 <span class="htmltag">&lt;/</span><span class="htmlTagName">html</span><span class="htmltag">&gt;</span>
 

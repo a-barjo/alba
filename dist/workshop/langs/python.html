@@ -8,45 +8,27 @@
 <link rel="stylesheet" href="alba.css">
 <style>
 .PreProc { color: #ffc0bd }
-.Comment { color: #967c89; font-style: italic }
 .pythonDecorator { color: #dbbcf0 }
 .pythonDecoratorName { color: #dbbcf0 }
 .Statement { color: #ffac70 }
-.Type { color: #fbb1cd }
-.pythonBuiltin { color: #f99880 }
-.Function { color: #f99880 }
-.pythonAsync { color: #ffc0bd }
 .pythonFunction { color: #ffdec2 }
-.pythonClassVar { color: #dbbcf0 }
+.pythonBuiltin { color: #f99880 }
+.Constant { color: #ffd285 }
 .pythonOperator { color: #b5a6ab }
 .String { color: #ffc89e }
+.Special { color: #dbbcf0 }
 </style>
 </head>
 <body>
 <pre>
-<span class="PreProc">from</span> dataclasses <span class="PreProc">import</span> dataclass
-<span class="PreProc">from</span> typing <span class="PreProc">import</span> Optional
-<span class="PreProc">import</span> asyncio
+<span class="PreProc">from</span> functools <span class="PreProc">import</span> cache
 
-<span class="Comment"># async task runner with dataclass model</span>
+<span class="pythonDecorator">@</span><span class="pythonDecoratorName">cache</span>
+<span class="Statement">def</span> <span class="pythonFunction">fib</span>(n: <span class="pythonBuiltin">int</span>) -&gt; <span class="pythonBuiltin">int</span>:
+   <span class="Statement">return</span> n <span class="Statement">if</span> n &lt; <span class="Constant">2</span> <span class="Statement">else</span> fib(n - <span class="Constant">1</span>) + fib(n - <span class="Constant">2</span>)
 
-<span class="pythonDecorator">@</span><span class="pythonDecoratorName">dataclass</span>
-<span class="Statement">class</span> <span class="Type">Task</span>:
-    title: <span class="pythonBuiltin">str</span>
-    done: <span class="pythonBuiltin">bool</span> = <span class="Function">False</span>
-
-    <span class="pythonAsync">async</span> <span class="Statement">def</span> <span class="pythonFunction">run</span>(<span class="pythonClassVar">self</span>) -&gt; <span class="Function">None</span>:
-        result = <span class="pythonAsync">await</span> process(<span class="pythonClassVar">self</span>.title)
-        <span class="Statement">if</span> result <span class="pythonOperator">is</span> <span class="pythonOperator">not</span> <span class="Function">None</span>:
-            <span class="Statement">raise</span> <span class="Type">ValueError</span>(<span class="String">&quot;task failed&quot;</span>)
-        <span class="Statement">return</span> result
-
-<span class="pythonAsync">async</span> <span class="Statement">def</span> <span class="pythonFunction">main</span>():
-    task = Task(<span class="String">&quot;learn alba&quot;</span>, <span class="Function">False</span>)
-    <span class="pythonAsync">await</span> task.run()
-    <span class="pythonBuiltin">print</span>(<span class="String">&quot;done&quot;</span>)
-
-asyncio.run(main())
+squares = [x * x <span class="Statement">for</span> x <span class="pythonOperator">in</span> <span class="pythonBuiltin">range</span>(<span class="Constant">10</span>)]
+<span class="pythonBuiltin">print</span>(<span class="String">f&quot;fib(42)=</span><span class="Special">{</span><span class="pythonFStringField">fib</span><span class="pythonFStringFieldSkip">(</span><span class="Constant">42</span><span class="pythonFStringFieldSkip">)</span><span class="Special">}</span><span class="String">, squares=</span><span class="Special">{</span><span class="pythonFStringField">squares</span><span class="Special">}</span><span class="String">&quot;</span>)
 
 </pre>
 </body>

@@ -1,16 +1,19 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
-interface User {
-	id: number;
-	name: string;
+interface Props<T> {
+   items: T[];
+   renderItem: (item: T) => React.ReactNode;
 }
 
-const UserCard: React.FC<User> = ({ id, name }) => {
-	const [loaded, setLoaded] = useState(false);
-
-	useEffect(() => {
-		fetch(`/api/users/${id}`).then(r => r.json());
-	}, [id]);
-
-	return (<div className="card">UserCard</div>);
-};
+function List<T>({ items, renderItem }: Props<T>) {
+   const [selected, setSelected] = useState<T | null>(null);
+   return (
+      <ul>
+         {items.map((item, i) => (
+            <li key={i} onClick={() => setSelected(item)}>
+               {renderItem(item)}
+            </li>
+         ))}
+      </ul>
+   );
+}

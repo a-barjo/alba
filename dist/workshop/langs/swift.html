@@ -7,39 +7,35 @@
 
 <link rel="stylesheet" href="alba.css">
 <style>
-.PreProc { color: #ffc0bd }
-.swiftImportModule { color: #ffc89e }
-.Comment { color: #967c89; font-style: italic }
 .swiftTypeDefinition { color: #ffac70 }
 .swiftTypeName { color: #ffdec2 }
-.swiftTypeDeclaration { color: #ffdec2 }
-.Type { color: #fbb1cd }
 .swiftVarDefinition { color: #ffac70 }
 .swiftVarName { color: #ffdec2 }
-.swiftAttribute { color: #dbbcf0 }
-.swiftDefinitionModifier { color: #dbbcf0 }
-.swiftOperator { color: #ffdec2 }
+.swiftTypeDeclaration { color: #dbbcf0 }
+.Type { color: #fbb1cd }
+.Operator { color: #ffdec2 }
+.swiftFuncDefinition { color: #ffac70 }
 .String { color: #ffc89e }
 .Special { color: #dbbcf0 }
+.swiftOperator { color: #ffdec2 }
 .Statement { color: #ffac70 }
-.Identifier { color: #ffc0bd }
 </style>
 </head>
 <body>
 <pre>
-<span class="PreProc">import</span> <span class="swiftImportModule">Foundation</span>
-
-<span class="Comment">// mark as sendable</span>
-<span class="swiftTypeDefinition">struct</span> <span class="swiftTypeName">User</span><span class="swiftTypeDeclaration">:</span> <span class="Type">Codable</span> {
-  <span class="swiftVarDefinition">let</span> <span class="swiftVarName">id</span><span class="swiftTypeDeclaration">:</span> <span class="Type">Int</span>
-  <span class="swiftVarDefinition">var</span> <span class="swiftVarName">name</span><span class="swiftTypeDeclaration">:</span> <span class="Type">String</span>
+<span class="swiftTypeDefinition">protocol</span> <span class="swiftTypeName">Speakable</span> {
+   <span class="swiftVarDefinition">var</span> <span class="swiftVarName">name</span><span class="swiftTypeDeclaration">:</span> <span class="Type">String</span> { <span class="Operator">get</span> }
+   <span class="swiftFuncDefinition">func</span> <span class="swiftTypeName">greet</span><span class="swiftParenthesisRegion">()</span> <span class="swiftTypeDeclaration">-&gt;</span> <span class="Type">String</span>
 }
 
-<span class="swiftAttribute">@MainActor</span>
-<span class="Type">func</span> loadUser<span class="swiftParenthesisRegion">(id</span><span class="swiftTypeDeclaration">:</span><span class="swiftParenthesisRegion"> </span><span class="Type">Int</span><span class="swiftParenthesisRegion">)</span> async <span class="swiftDefinitionModifier">throws</span> <span class="swiftTypeDeclaration">-&gt;</span> <span class="Type">User</span> {
-  <span class="swiftVarDefinition">let</span> <span class="swiftVarName">url</span> <span class="swiftOperator">=</span> URL<span class="swiftParenthesisRegion">(string</span><span class="swiftTypeDeclaration">:</span><span class="swiftParenthesisRegion"> </span><span class="String">&quot;https://api.example.com/users/</span><span class="Special">\(</span><span class="swiftInterpolationRegion">id</span><span class="Special">)</span><span class="String">&quot;</span><span class="swiftParenthesisRegion">)</span><span class="swiftOperator">!</span>
-  <span class="swiftVarDefinition">let</span> <span class="swiftParenthesisRegion">(data, _)</span> <span class="swiftOperator">=</span> <span class="Statement">try</span> await URLSession.shared.data<span class="swiftParenthesisRegion">(from</span><span class="swiftTypeDeclaration">:</span><span class="swiftParenthesisRegion"> </span><span class="Type">url</span><span class="swiftParenthesisRegion">)</span>
-  <span class="Statement">return</span> <span class="Statement">try</span> JSONDecoder<span class="swiftParenthesisRegion">()</span>.decode<span class="swiftParenthesisRegion">(User.</span><span class="Identifier">self</span><span class="swiftParenthesisRegion">, from</span><span class="swiftTypeDeclaration">:</span><span class="swiftParenthesisRegion"> </span><span class="Type">data</span><span class="swiftParenthesisRegion">)</span>
+<span class="swiftTypeDefinition">struct</span> <span class="swiftTypeName">Person</span><span class="swiftTypeDeclaration">:</span> <span class="Type">Speakable</span> {
+   <span class="swiftVarDefinition">let</span> <span class="swiftVarName">name</span><span class="swiftTypeDeclaration">:</span> <span class="Type">String</span>
+   <span class="swiftFuncDefinition">func</span> <span class="swiftTypeName">greet</span><span class="swiftParenthesisRegion">()</span> <span class="swiftTypeDeclaration">-&gt;</span> <span class="Type">String</span> { <span class="String">&quot;Hello, </span><span class="Special">\(</span><span class="swiftInterpolationRegion">name</span><span class="Special">)</span><span class="String">!&quot;</span> }
+}
+
+<span class="swiftVarDefinition">let</span> <span class="swiftVarName">maybe</span><span class="swiftTypeDeclaration">:</span> <span class="Type">Person?</span> <span class="swiftOperator">=</span> Person<span class="swiftParenthesisRegion">(name</span><span class="swiftTypeDeclaration">:</span><span class="swiftParenthesisRegion"> </span><span class="String">&quot;Alice&quot;</span><span class="swiftParenthesisRegion">)</span>
+<span class="Statement">if</span> <span class="swiftVarDefinition">let</span> <span class="swiftVarName">p</span> <span class="swiftOperator">=</span> maybe {
+   print<span class="swiftParenthesisRegion">(p.greet())</span>
 }
 
 </pre>

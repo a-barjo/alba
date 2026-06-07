@@ -1,18 +1,16 @@
 const std = @import("std");
-const stdout = std.io.getStdOut().writer();
 
-pub fn main() void {
-  const name: []const u8 = "zig";
-  var count: u32 = 0;
+fn max(comptime T: type, a: T, b: T) T {
+   return if (a > b) a else b;
+}
 
-  while (count < 3) : (count += 1) {
-    stdout.print("hello {s}\n", .{name}) catch unreachable;
-  }
+pub fn main() !void {
+   var gpa = std.heap.GeneralPurposeAllocator(.{}){};
+   defer _ = gpa.deinit();
+   const alloc = gpa.allocator();
 
-  if (count == 3) {
-    @panic("done");
-  }
+   const slice = try alloc.dupe(u8, "hello");
+   defer alloc.free(slice);
 
-  const result = @as(u64, @intCast(count));
-  _ = result;
+   std.debug.print("{s} {d}\n", .{ slice, max(u8, 1, 2) });
 }

@@ -7,29 +7,32 @@
 
 <link rel="stylesheet" href="alba.css">
 <style>
-.PreProc { color: #ffc0bd }
 .scalaCapitalWord { color: #ffc0bd }
 .Keyword { color: #ffac70 }
-.scalaInstanceDeclaration { color: #ffdec2 }
 .Type { color: #fbb1cd }
 .scalaNameDefinition { color: #ffdec2 }
-.scalaSquareBracketsBrackets { color: #b5a6ab }
-.String { color: #ffc89e }
+.scalaCaseFollowing { color: #ffdec2 }
+.scalaSpecial { color: #b5a6ab }
+.Constant { color: #ffd285 }
+.scalaAnnotation { color: #dbbcf0 }
 </style>
 </head>
 <body>
 <pre>
-<span class="PreProc">package</span> com.example
+enum <span class="scalaCapitalWord">Shape</span>:
+   <span class="Keyword">case</span> <span class="scalaCapitalWord">Circle</span>(<span class="scalaTypeAnnotation">r: </span><span class="Type">Double</span>)
+   <span class="Keyword">case</span> <span class="scalaCapitalWord">Rect</span>(<span class="scalaTypeAnnotation">w: </span><span class="Type">Double</span>, <span class="scalaTypeAnnotation">h: </span><span class="Type">Double</span>)
 
-<span class="PreProc">import</span> scala.concurrent.<span class="scalaCapitalWord">Future</span>
+<span class="Keyword">def</span> <span class="scalaNameDefinition">area</span>(<span class="scalaTypeAnnotation">s: </span><span class="Type">Shape</span><span class="scalaTypeAnnotation">): </span><span class="Type">Double</span> = s <span class="Keyword">match</span>
+   <span class="Keyword">case</span> <span class="scalaCapitalWord">Shape</span><span class="scalaCaseFollowing">.</span><span class="scalaCapitalWord">Circle</span>(r)   <span class="scalaSpecial">=&gt;</span> math.<span class="scalaCapitalWord">Pi</span> * r * r
+   <span class="Keyword">case</span> <span class="scalaCapitalWord">Shape</span><span class="scalaCaseFollowing">.</span><span class="scalaCapitalWord">Rect</span>(w, h)  <span class="scalaSpecial">=&gt;</span> w * h
 
-<span class="Keyword">case</span> <span class="Keyword">class</span> <span class="scalaInstanceDeclaration">User</span>(i<span class="scalaTypeAnnotation">d: </span><span class="Type">Int</span>, nam<span class="scalaTypeAnnotation">e: </span><span class="Type">String</span>)
+<span class="Keyword">val</span> <span class="scalaNameDefinition">shapes</span> = <span class="Keyword">for</span>
+   r <span class="scalaSpecial">&lt;-</span> <span class="scalaCapitalWord">List</span>(<span class="Constant">1.0</span>, <span class="Constant">2.0</span>)
+   s <span class="scalaSpecial">&lt;-</span> <span class="scalaCapitalWord">List</span>(<span class="scalaCapitalWord">Shape</span>.<span class="scalaCapitalWord">Circle</span>(r))
+<span class="Keyword">yield</span> area(s)
 
-<span class="Keyword">object</span> <span class="scalaInstanceDeclaration">Service</span> <span class="scalaBlock">{</span>
-<span class="scalaBlock">  </span><span class="Keyword">def</span><span class="scalaBlock"> </span><span class="scalaNameDefinition">fetch</span><span class="scalaBlock">(i</span><span class="scalaTypeAnnotation">d: </span><span class="Type">Int</span><span class="scalaTypeAnnotation">): </span><span class="Type">Future</span><span class="scalaSquareBracketsBrackets">[</span><span class="Type">User</span><span class="scalaSquareBracketsBrackets">]</span><span class="scalaBlock"> = {</span>
-<span class="scalaBlock">    </span><span class="scalaCapitalWord">Future</span><span class="scalaBlock">.successful(</span><span class="scalaCapitalWord">User</span><span class="scalaBlock">(id, </span><span class="String">&quot;default&quot;</span><span class="scalaBlock">))</span>
-<span class="scalaBlock">  }</span>
-<span class="scalaBlock">}</span>
+<span class="scalaAnnotation">@main</span> <span class="Keyword">def</span> <span class="scalaNameDefinition">run</span>() = shapes.foreach(println)
 
 </pre>
 </body>

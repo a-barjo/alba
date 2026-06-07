@@ -1,11 +1,5 @@
-// simple groovy script
-class Greeter {
-  String name
+def greet = { String name -> "Hello, $name!" }
+def people = [name: "Alice", age: 30]
 
-  String greet() {
-    "Hello, ${name}!"
-  }
-}
-
-def greeter = new Greeter(name: "World")
-println greeter.greet()
+println greet(people?.name ?: "stranger")
+println "Age: ${people?.age ?: 'unknown'}"

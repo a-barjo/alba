@@ -1,14 +1,7 @@
-#!/usr/bin/perl
-use strict;
-use warnings;
+my $text = "hello world 42 times";
+my ($word, $num) = $text =~ /^(\w+)\s+\w+\s+(\d+)/;
+my @nums = map { $_ * 2 } (1, 2, 3);
 
-# count lines
-my $count = 0;
-
-while (my $line = <STDIN>) {
-  chomp $line;
-  next if $line =~ /^\s*$/;
-  $count++;
-}
-
-print "$count non-empty lines\n";
+print "Word: $word, Num: $num\n";
+local $_ = join ", ", @nums;
+print "Doubled: $_\n";

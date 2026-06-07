@@ -1,22 +1,13 @@
-import { readFile } from "fs/promises";
+interface Animal { kind: string }
 
-interface Config {
-	host: string;
-	port?: number;
-	readonly timeout: number;
+interface Dog extends Animal { kind: "dog"; bark: string }
+interface Cat extends Animal { kind: "cat"; meow: string }
+
+type Pet = Dog | Cat;
+
+function speak<T extends Pet>(pet: T): string {
+   switch (pet.kind) {
+      case "dog": return pet.bark;
+      case "cat": return pet.meow;
+   }
 }
-
-type JsonValue =
-	| string
-	| number
-	| boolean
-	| null
-	| JsonValue[]
-	| { [key: string]: JsonValue };
-
-async function loadConfig(path: string): Promise<Config> {
-	const data = await readFile(path, "utf-8");
-	return JSON.parse(data) as Config;
-}
-
-let x: number = 42;

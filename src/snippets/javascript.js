@@ -1,18 +1,7 @@
-import { readFile } from "fs/promises";
+const user = { name: "Alice", address: { city: "Paris" } };
+const city = user.address?.city ?? "unknown";
 
-// fetch user data
-async function loadUser(id) {
-	const res = await fetch(`/api/users/${id}`);
-	if (!res.ok) throw new Error("fetch failed");
+const greet = ({ name, ...rest }) =>
+   `Hello ${name}, from ${rest.address?.city ?? "somewhere"}`;
 
-	const data = await res.json();
-	return data.items.map(item => item.name);
-}
-
-class Cache {
-	#store = new Map();
-
-	get(key) {
-		return this.#store.get(key);
-	}
-}
+console.log(greet(user));

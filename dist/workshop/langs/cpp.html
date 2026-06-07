@@ -12,39 +12,32 @@
 .cppStructure { color: #ffac70 }
 .Statement { color: #ffac70 }
 .Type { color: #fbb1cd }
+.cStorageClass { color: #ffac70 }
 .Constant { color: #ffd285 }
-.cppRawStringDelimiter { color: #ffd285 }
 </style>
 </head>
 <body>
 <pre>
 <span class="PreProc">#include </span><span class="String">&lt;iostream&gt;</span>
+<span class="PreProc">#include </span><span class="String">&lt;memory&gt;</span>
 <span class="PreProc">#include </span><span class="String">&lt;vector&gt;</span>
-<span class="PreProc">#include </span><span class="String">&lt;string&gt;</span>
 
 <span class="cppStructure">template</span> &lt;<span class="cppStructure">typename</span> T&gt;
-<span class="cppStructure">class</span> Stack {
-        std::vector&lt;T&gt; data;
-
+<span class="cppStructure">class</span> ScopedVector {
+   std::vector&lt;T&gt; data_;
 <span class="Statement">public</span>:
-        <span class="Type">void</span> push(T value) {
-                data.push_back(value);
-        }
-
-        T pop() {
-                T top = data.back();
-                data.pop_back();
-                <span class="Statement">return</span> top;
-        }
+   ScopedVector(std::initializer_list&lt;T&gt; il) : data_(il) {}
+   ScopedVector(ScopedVector &amp;&amp;other) <span class="Statement">noexcept</span>
+       : data_(std::move(other.data_)) {}
+   <span class="Type">void</span> push(T val) { data_.push_back(val); }
+   <span class="Type">auto</span> begin() <span class="cStorageClass">const</span> { <span class="Statement">return</span> data_.begin(); }
+   <span class="Type">auto</span> end() <span class="cStorageClass">const</span> { <span class="Statement">return</span> data_.end(); }
 };
 
 <span class="Type">int</span> main() {
-        Stack&lt;<span class="Type">int</span>&gt; s;
-        s.push(<span class="Constant">42</span>);
-        s.push(<span class="Constant">7</span>);
-        std::cout &lt;&lt; s.pop() &lt;&lt; std::endl;
-
-        <span class="Type">auto</span> str = <span class="cppRawStringDelimiter">R&quot;(</span><span class="String">raw string</span><span class="cppRawStringDelimiter">)&quot;</span>;
+   <span class="Type">auto</span> sv = ScopedVector({<span class="Constant">1</span>, <span class="Constant">2</span>, <span class="Constant">3</span>});
+   sv.push(<span class="Constant">4</span>);
+   <span class="Statement">for</span> (<span class="Type">auto</span> n : sv) std::cout &lt;&lt; n &lt;&lt; <span class="String">&quot; &quot;</span>;
 }
 
 </pre>

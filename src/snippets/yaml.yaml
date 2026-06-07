@@ -1,16 +1,17 @@
-# server config
-server:
-  host: "0.0.0.0"
-  port: 8080
+database: &default
+  host: localhost
+  port: 5432
 
-database:
-  url: "postgres://localhost:5432/db"
-  pool: 10
-  ssl: true
+development:
+  <<: *default
+  database: dev_db
+  debug: !!bool yes
 
-logging:
-  level: debug
+description: >
+  This is a single
+  paragraph that will
+  be folded into one.
 
-services:
-  - web
-  - api
+literal: |
+  This block
+  keeps newlines.

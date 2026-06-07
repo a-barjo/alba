@@ -1,23 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
+var people = new List<Person> {
+   new("Alice", 30), new("Bob", 25), new("Eve", 35)
+};
 
-namespace TodoApp.Models;
+var result = people.Where(p => p.Age > 28)
+                   .Select(p => p.Name);
 
-public class TaskItem {
-	public int Id { get; set; }
-	public string Title { get; set; }
+await foreach (var name in result.ToAsyncEnumerable())
+   Console.WriteLine(name);
 
-	public TaskItem(string title) {
-		Title = title;
-	}
-
-	public async Task SaveAsync() {
-		try {
-			new TaskItem("test");
-			await Database.SaveAsync(this);
-		} catch (Exception ex) when (ex is HttpException) {
-			throw new InvalidOperationException("save failed", ex);
-		}
-	}
-}
+public record Person(string Name, int Age);

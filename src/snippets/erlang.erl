@@ -1,26 +1,13 @@
--module(todo_server).
--export([start/0, stop/0, add_task/1]).
--record(task, {id, title, done = false}).
+-module(counter).
+-export([start/0, loop/0, inc/1, val/1]).
 
-% start the server process
-start() ->
-    spawn(todo_server, init, []).
+loop() ->
+   receive
+      {inc, Pid} -> Pid ! ok, loop();
+      {val,  Pid} -> Pid ! 0,  loop();
+      stop -> ok
+   end.
 
-stop() ->
-    todo_server ! {stop}.
-
-add_task(Title) ->
-    todo_server ! {add, Title}.
-
-% internal loop
-init() ->
-    loop(0, []).
-
-loop(NextId, Tasks) ->
-    receive
-        {add, Title} ->
-            Task = {task, NextId, Title, false},
-            loop(NextId + 1, [Task | Tasks]);
-        {stop} ->
-            ok
-    end.
+inc(Pid) -> Pid ! {inc, self()}, receive ok -> ok end.
+val(Pid) -> Pid ! {val, self()}, receive V -> V end.
+start() -> spawn(fun loop/0).

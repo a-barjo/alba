@@ -1,16 +1,27 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-// count words in input
-int main(int argc, char argv[]) {
-	char buf[256];
-	const char msg[] = "hello";
-	int count = 0;
+typedef struct {
+   char *name;
+   int age;
+} Person;
 
-	while (fgets(buf, sizeof buf, stdin)) {
-		count++;
-	}
+Person *person_new(const char *name, int age) {
+   Person *p = malloc(sizeof(Person));
+   p->name = strdup(name);
+   p->age = age;
+   return p;
+}
 
-	printf("word estimate: %d\n", count);
-	return 0;
+void person_free(Person *p) {
+   free(p->name);
+   free(p);
+}
+
+int main(void) {
+   Person *p = person_new("Alice", 30);
+   printf("%s is %d\n", p->name, p->age);
+   person_free(p);
+   return 0;
 }

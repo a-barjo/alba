@@ -7,50 +7,28 @@
 
 <link rel="stylesheet" href="alba.css">
 <style>
-.Keyword { color: #ffac70 }
-.String { color: #ffc89e }
 .Type { color: #fbb1cd }
-.Identifier { color: #ffc0bd }
-.Constant { color: #ffd285 }
-.Statement { color: #ffac70 }
+.Keyword { color: #ffac70 }
 .dartNumber { color: #ffd285 }
-.Comment { color: #967c89; font-style: italic }
+.Statement { color: #ffac70 }
+.String { color: #ffc89e }
+.dartRepeat { color: #ffac70 }
 </style>
 </head>
 <body>
 <pre>
-<span class="Keyword">import</span> <span class="String">'dart:io'</span>;
-<span class="Keyword">import</span> <span class="String">'dart:convert'</span>;
-<span class="Keyword">import</span> <span class="String">'package:http/http.dart'</span> as http;
-
-@immutable
-<span class="Keyword">class</span> User <span class="dartBraces">{</span>
-    <span class="Keyword">final</span> <span class="Type">String</span> name;
-    <span class="Keyword">final</span> <span class="Type">int</span> age;
-    <span class="Keyword">final</span> <span class="Type">bool</span> isActive;
-
-    <span class="Keyword">const</span> User<span class="dartParens">(</span><span class="dartBraces">{</span>
-        required <span class="Identifier">this</span>.name,
-        required <span class="Identifier">this</span>.age,
-        <span class="Identifier">this</span>.isActive = <span class="Constant">false</span>,
-    <span class="dartBraces">}</span><span class="dartParens">)</span>;
-
-    User fromJson<span class="dartParens">(</span>Map&lt;<span class="Type">String</span>, <span class="Identifier">dynamic</span>&gt; json<span class="dartParens">)</span> <span class="dartBraces">{</span>
-        <span class="Statement">return</span> User<span class="dartParens">(</span>
-            name: json<span class="dartBraces">[</span><span class="String">'name'</span><span class="dartBraces">]</span> as <span class="Type">String</span>,
-            age: json<span class="dartBraces">[</span><span class="String">'age'</span><span class="dartBraces">]</span> as <span class="Type">int</span>,
-            isActive: json<span class="dartBraces">[</span><span class="String">'isActive'</span><span class="dartBraces">]</span> as <span class="Type">bool</span>,
-        <span class="dartParens">)</span>;
-    <span class="dartBraces">}</span>
+Future&lt;<span class="Type">String</span>&gt; fetchGreeting<span class="dartParens">(</span><span class="Type">String</span> name<span class="dartParens">)</span> <span class="Keyword">async</span> <span class="dartBraces">{</span>
+   <span class="Keyword">await</span> Future.delayed<span class="dartParens">(</span><span class="Keyword">const</span> Duration<span class="dartParens">(</span>milliseconds: <span class="dartNumber">100</span><span class="dartParens">))</span>;
+   <span class="Statement">return</span> <span class="String">'Hello, $name!'</span>;
 <span class="dartBraces">}</span>
 
-Future&lt;<span class="Type">void</span>&gt; fetchUsers<span class="dartParens">()</span> <span class="Keyword">async</span> <span class="dartBraces">{</span>
-    <span class="Keyword">final</span> uri = Uri.parse<span class="dartParens">(</span><span class="String">'https://api.example.com/users'</span><span class="dartParens">)</span>;
-    <span class="Keyword">final</span> response = <span class="Keyword">await</span> http.get<span class="dartParens">(</span>uri<span class="dartParens">)</span>;
-    <span class="Statement">if</span> <span class="dartParens">(</span>response.statusCode == <span class="dartNumber">200</span><span class="dartParens">)</span> <span class="dartBraces">{</span>
-        <span class="Keyword">final</span> data = jsonDecode<span class="dartParens">(</span>response.body<span class="dartParens">)</span>;
-        <span class="Comment">// process data</span>
-    <span class="dartBraces">}</span>
+<span class="Type">void</span> main<span class="dartParens">()</span> <span class="Keyword">async</span> <span class="dartBraces">{</span>
+   <span class="Keyword">final</span> names = &lt;<span class="Type">String</span>?&gt;<span class="dartBraces">[</span><span class="String">'Alice'</span>, <span class="Keyword">null</span>, <span class="String">'Bob'</span><span class="dartBraces">]</span>;
+   <span class="Keyword">final</span> results = names.map<span class="dartParens">((</span>n<span class="dartParens">)</span> =&gt; n?.toLowerCase<span class="dartParens">()</span> ?? <span class="String">'friend'</span><span class="dartParens">)</span>;
+   <span class="Keyword">await</span> <span class="dartRepeat">for</span> <span class="dartParens">(</span><span class="Keyword">final</span> r <span class="dartRepeat">in</span> results<span class="dartParens">)</span> <span class="dartBraces">{</span>
+      <span class="Keyword">final</span> msg = <span class="Keyword">await</span> fetchGreeting<span class="dartParens">(</span>r<span class="dartParens">)</span>;
+      print<span class="dartParens">(</span>msg<span class="dartParens">)</span>;
+   <span class="dartBraces">}</span>
 <span class="dartBraces">}</span>
 
 </pre>

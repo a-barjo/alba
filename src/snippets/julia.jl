@@ -1,30 +1,10 @@
-# numerical integration
-using Statistics
-using Printf
+abstract type Animal end
+struct Dog <: Animal; name::String end
+struct Cat <: Animal; name::String end
 
-"""
-    integrate(f, a, b, n)
+speak(a::Dog) = "$(a.name) says woof"
+speak(a::Cat) = "$(a.name) says meow"
 
-Approximate the definite integral of f from a to b
-using the trapezoidal rule with n steps.
-"""
-function integrate(
-    f::Function,
-    a::Float64,
-    b::Float64,
-    n::Int = 1000
-)
-    h = (b - a) / n
-    total = (f(a) + f(b)) / 2.0
-
-    for i in 1:(n - 1)
-        x = a + i * h
-        total += f(x)
-    end
-
-    return total * h
-end
-
-# test with a simple function
-result = integrate(x -> x ^ 2, 0.0, 1.0, 10_000)
-@printf "integral = %.6f\n" result
+pets = [Dog("Rex"), Cat("Luna")]
+sounds = speak.(pets)
+println(join([s for s in sounds], "\n"))

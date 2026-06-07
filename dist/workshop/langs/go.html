@@ -9,45 +9,35 @@
 <style>
 .Statement { color: #ffac70 }
 .String { color: #ffc89e }
-.Comment { color: #967c89; font-style: italic }
 .Keyword { color: #ffac70 }
 .goDeclType { color: #dbbcf0 }
 .Type { color: #fbb1cd }
-.Constant { color: #ffd285 }
-.Special { color: #dbbcf0 }
 .goBuiltins { color: #f99880 }
+.Constant { color: #ffd285 }
 </style>
 </head>
 <body>
 <pre>
 <span class="Statement">package</span> main
 
-<span class="Statement">import</span> (
-        <span class="String">&quot;fmt&quot;</span>
-        <span class="String">&quot;strings&quot;</span>
-)
+<span class="Statement">import</span><span class="goSingleDecl"> </span><span class="String">&quot;fmt&quot;</span>
 
-<span class="Comment">// User represents a person</span>
-<span class="Keyword">type</span> User <span class="goDeclType">struct</span> {
-        Name <span class="Type">string</span>
-        Age  <span class="Type">int</span>
+<span class="Keyword">type</span> Greeter <span class="goDeclType">interface</span> {
+   Greet() <span class="Type">string</span>
 }
 
-<span class="Comment">// NewUser creates a new User</span>
-<span class="Keyword">func</span> NewUser(name <span class="Type">string</span>, age <span class="Type">int</span>) User {
-        <span class="Statement">return</span> User{Name: name, Age: age}
+<span class="Keyword">type</span> Person <span class="goDeclType">struct</span>{ Name <span class="Type">string</span> }
+
+<span class="Keyword">func</span> (p Person) Greet() <span class="Type">string</span> {
+   <span class="Statement">return</span> <span class="String">&quot;Hi, I'm &quot;</span> + p.Name
 }
 
-<span class="Comment">// main demonstrates builtins</span>
 <span class="Keyword">func</span> main() {
-        u := NewUser(<span class="String">&quot;alice&quot;</span>, <span class="Constant">30</span>)
-        fmt.Printf(<span class="String">&quot;</span><span class="Special">%+v\n</span><span class="String">&quot;</span>, u)
-
-        <span class="Statement">if</span> u.Age &gt; <span class="Constant">18</span> {
-                items := <span class="goBuiltins">make</span>([]<span class="Type">string</span>, <span class="Constant">0</span>)
-                items = <span class="goBuiltins">append</span>(items, <span class="String">&quot;adult&quot;</span>)
-                fmt.Println(items)
-        }
+   ch := <span class="goBuiltins">make</span>(<span class="Type">chan</span> <span class="Type">string</span>, <span class="Constant">2</span>)
+   <span class="Statement">go</span> <span class="Keyword">func</span>() { ch &lt;- Person{<span class="String">&quot;Alice&quot;</span>}.Greet() }()
+   <span class="Statement">go</span> <span class="Keyword">func</span>() { ch &lt;- Person{<span class="String">&quot;Bob&quot;</span>}.Greet() }()
+   fmt.Println(&lt;-ch)
+   fmt.Println(&lt;-ch)
 }
 
 </pre>

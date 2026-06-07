@@ -13,32 +13,31 @@
 .String { color: #ffc89e }
 .zigKeyword { color: #ffac70 }
 .Type { color: #fbb1cd }
-.Constant { color: #ffd285 }
+.zigExecution { color: #ffac70 }
 .Statement { color: #ffac70 }
-.Special { color: #dbbcf0 }
-.PreProc { color: #ffc0bd }
+.zigMacro { color: #dbbcf0 }
 .Comment { color: #967c89; font-style: italic }
+.Special { color: #dbbcf0 }
+.Constant { color: #ffd285 }
 </style>
 </head>
 <body>
 <pre>
 <span class="zigVarDecl">const</span> std <span class="Operator">=</span> <span class="zigBuiltinFn">@import</span>(<span class="String">&quot;std&quot;</span>);
-<span class="zigVarDecl">const</span> stdout <span class="Operator">=</span> std.io.getStdOut().writer();
 
-<span class="zigKeyword">pub</span> <span class="zigKeyword">fn</span> main() <span class="Type">void</span> {
-  <span class="zigVarDecl">const</span> name: []<span class="zigVarDecl">const</span> <span class="Type">u8</span> <span class="Operator">=</span> <span class="String">&quot;zig&quot;</span>;
-  <span class="zigVarDecl">var</span> count: <span class="Type">u32</span> <span class="Operator">=</span> <span class="Constant">0</span>;
+<span class="zigKeyword">fn</span> max(<span class="zigVarDecl">comptime</span> T: <span class="Type">type</span>, a: T, b: T) T {
+   <span class="zigExecution">return</span> <span class="Statement">if</span> (a <span class="Operator">&gt;</span> b) a <span class="Statement">else</span> b;
+}
 
-  <span class="Statement">while</span> (count <span class="Operator">&lt;</span> <span class="Constant">3</span>) : (count <span class="Operator">+=</span> <span class="Constant">1</span>) {
-    stdout.print(<span class="String">&quot;hello {s}</span><span class="Special">\n</span><span class="String">&quot;</span>, .{name}) <span class="PreProc">catch</span> <span class="Constant">unreachable</span>;
-  }
+<span class="zigKeyword">pub</span> <span class="zigKeyword">fn</span> main() <span class="Operator">!</span><span class="Type">void</span> {
+   <span class="zigVarDecl">var</span> gpa <span class="Operator">=</span> std.heap.GeneralPurposeAllocator(.{}){};
+   <span class="zigMacro">defer</span> <span class="Comment">_</span> <span class="Operator">=</span> gpa.deinit();
+   <span class="zigVarDecl">const</span> alloc <span class="Operator">=</span> gpa.allocator();
 
-  <span class="Statement">if</span> (count <span class="Operator">==</span> <span class="Constant">3</span>) {
-    <span class="zigBuiltinFn">@panic</span>(<span class="String">&quot;done&quot;</span>);
-  }
+   <span class="zigVarDecl">const</span> slice <span class="Operator">=</span> <span class="zigKeyword">try</span> alloc.dupe(<span class="Type">u8</span>, <span class="String">&quot;hello&quot;</span>);
+   <span class="zigMacro">defer</span> alloc.free(slice);
 
-  <span class="zigVarDecl">const</span> result <span class="Operator">=</span> <span class="zigBuiltinFn">@as</span>(<span class="Type">u64</span>, <span class="zigBuiltinFn">@intCast</span>(count));
-  <span class="Comment">_</span> <span class="Operator">=</span> result;
+   std.debug.print(<span class="String">&quot;{s} {d}</span><span class="Special">\n</span><span class="String">&quot;</span>, .{ slice, max(<span class="Type">u8</span>, <span class="Constant">1</span>, <span class="Constant">2</span>) });
 }
 
 </pre>

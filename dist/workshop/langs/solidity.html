@@ -15,6 +15,7 @@
 .solContract { color: #ffac70 }
 .solContractName { color: #ffdec2 }
 .Type { color: #fbb1cd }
+.Function { color: #f99880 }
 .String { color: #ffc89e }
 </style>
 </head>
@@ -23,24 +24,21 @@
 <span class="Comment">// SPDX-License-Identifier: MIT</span>
 <span class="Keyword">pragma</span> solidity <span class="solOperator">^</span><span class="Float">0.8</span>.<span class="Constant">0</span>;
 
-<span class="solContract">contract</span> <span class="solContractName">Token</span> {
-  <span class="Type">string</span> <span class="Keyword">public</span> name;
-  <span class="Type">uint256</span> <span class="Keyword">public</span> totalSupply;
+<span class="solContract">contract</span> <span class="solContractName">Auction</span> {
+   <span class="Type">event</span> <span class="Function">HighestBidIncreased</span><span class="solFuncParens">(</span><span class="Type">address</span><span class="solEventArgs"> bidder</span><span class="solEventArgCommas">,</span><span class="solEventArgs"> </span><span class="Type">uint</span><span class="solEventArgs"> amount</span><span class="solFuncParens">)</span>;
+   <span class="Type">address</span> <span class="Keyword">public</span> highestBidder;
+   <span class="Type">uint</span> <span class="Keyword">public</span> highestBid;
 
-  <span class="Keyword">constructor</span>(<span class="Type">string</span> <span class="Keyword">memory</span> _name) {
-    name <span class="solOperator">=</span> _name;
-    totalSupply <span class="solOperator">=</span> 1_000_000;
-  }
+   <span class="Keyword">modifier</span> onlyHigher(<span class="Type">uint</span> amount) {
+      <span class="Keyword">require</span>(amount <span class="solOperator">&gt;</span> highestBid, <span class="String">&quot;Bid too low&quot;</span>);
+      _;
+   }
 
-  <span class="Keyword">function</span> balanceOf(<span class="Type">address</span> addr) <span class="Keyword">public</span> <span class="Keyword">view</span> <span class="Keyword">returns</span> (<span class="Type">uint256</span>) {
-    <span class="Keyword">return</span> addr.balance;
-  }
-
-  <span class="Keyword">function</span> transfer(<span class="Type">address</span> to, <span class="Type">uint256</span> amount) <span class="Keyword">public</span> <span class="Keyword">returns</span> (<span class="Type">bool</span>) {
-    <span class="Keyword">require</span>(amount <span class="solOperator">&gt;</span> <span class="Constant">0</span>, <span class="String">&quot;invalid amount&quot;</span>);
-    <span class="Keyword">emit</span> Transfer(<span class="Constant">msg</span>.sender, to, amount);
-    <span class="Keyword">return</span> <span class="Constant">true</span>;
-  }
+   <span class="Keyword">function</span> bid() <span class="Keyword">external</span> <span class="Keyword">payable</span> onlyHigher(<span class="Constant">msg</span>.value) {
+      highestBidder <span class="solOperator">=</span> <span class="Constant">msg</span>.sender;
+      highestBid <span class="solOperator">=</span> <span class="Constant">msg</span>.value;
+      <span class="Keyword">emit</span> HighestBidIncreased(<span class="Constant">msg</span>.sender, <span class="Constant">msg</span>.value);
+   }
 }
 
 </pre>

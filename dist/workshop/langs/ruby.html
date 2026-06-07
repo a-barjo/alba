@@ -7,44 +7,36 @@
 
 <link rel="stylesheet" href="alba.css">
 <style>
-.Comment { color: #967c89; font-style: italic }
-.Special { color: #dbbcf0 }
-.Constant { color: #ffd285 }
-.PreProc { color: #ffc0bd }
-.rubyStringDelimiter { color: #ffc89e }
-.String { color: #ffc89e }
 .rubyClass { color: #ffac70 }
 .rubyClassName { color: #ffdec2 }
-.rubySymbol { color: #ffc0bd }
 .rubyDefine { color: #ffac70 }
 .rubyMethodName { color: #ffdec2 }
 .Identifier { color: #ffc0bd }
+.rubyStringDelimiter { color: #ffc89e }
 .rubyInterpolationDelimiter { color: #ffc0bd }
+.String { color: #ffc89e }
+.Constant { color: #ffd285 }
 .rubyConstant { color: #fbb1cd }
 </style>
 </head>
 <body>
 <pre>
-<span class="Comment"># </span><span class="Special">frozen_string_literal:</span><span class="Comment"> </span><span class="Constant">true</span>
+<span class="rubyClass">class</span><span class="rubyClassBlock"> </span><span class="rubyClassName">Greeter</span>
+<span class="rubyClassBlock">   </span><span class="rubyDefine">def</span><span class="rubyMethodBlock"> </span><span class="rubyMethodName">initialize</span><span class="rubyMethodBlock">(name)</span>
+<span class="rubyMethodBlock">      </span><span class="Identifier">@name</span><span class="rubyMethodBlock"> = name</span>
+<span class="rubyMethodBlock">   </span><span class="rubyDefine">end</span>
 
-<span class="PreProc">require</span> <span class="rubyStringDelimiter">&quot;</span><span class="String">json</span><span class="rubyStringDelimiter">&quot;</span>
+<span class="rubyClassBlock">   </span><span class="rubyDefine">def</span><span class="rubyMethodBlock"> </span><span class="rubyMethodName">method_missing</span><span class="rubyMethodBlock">(m, *args, &amp;block)</span>
+<span class="rubyMethodBlock">      puts </span><span class="rubyStringDelimiter">&quot;</span><span class="rubyInterpolationDelimiter">#{</span><span class="Identifier">@name</span><span class="rubyInterpolationDelimiter">}</span><span class="String"> doesn't know how to </span><span class="rubyInterpolationDelimiter">#{</span><span class="rubyInterpolation">m</span><span class="rubyInterpolationDelimiter">}</span><span class="rubyStringDelimiter">&quot;</span>
+<span class="rubyMethodBlock">   </span><span class="rubyDefine">end</span>
 
-<span class="rubyClass">class</span><span class="rubyClassBlock"> </span><span class="rubyClassName">Weather</span>
-<span class="rubyClassBlock">  </span><span class="PreProc">attr_reader</span><span class="rubyClassBlock"> </span><span class="rubySymbol">:city</span>
-
-<span class="rubyClassBlock">  </span><span class="rubyDefine">def</span><span class="rubyMethodBlock"> </span><span class="rubyMethodName">initialize</span><span class="rubyMethodBlock">(city)</span>
-<span class="rubyMethodBlock">    </span><span class="Identifier">@city</span><span class="rubyMethodBlock"> = city</span>
-<span class="rubyMethodBlock">    </span><span class="Identifier">@cache</span><span class="rubyMethodBlock"> = </span><span class="rubyCurlyBlockDelimiter">{}</span>
-<span class="rubyMethodBlock">  </span><span class="rubyDefine">end</span>
-
-<span class="rubyClassBlock">  </span><span class="rubyDefine">def</span><span class="rubyMethodBlock"> </span><span class="rubyMethodName">fetch</span>
-<span class="rubyMethodBlock">    url = </span><span class="rubyStringDelimiter">&quot;</span><span class="String">https://api.weather/</span><span class="rubyInterpolationDelimiter">#{</span><span class="Identifier">@city</span><span class="rubyInterpolationDelimiter">}</span><span class="rubyStringDelimiter">&quot;</span>
-<span class="rubyMethodBlock">    response = </span><span class="rubyConstant">HTTP</span><span class="rubyMethodBlock">.get(url)</span>
-<span class="rubyMethodBlock">    </span><span class="rubyConstant">JSON</span><span class="rubyMethodBlock">.parse(response.body)</span>
-<span class="rubyMethodBlock">  </span><span class="rubyDefine">rescue</span><span class="rubyMethodBlock"> </span><span class="rubyConstant">HTTP</span><span class="rubyMethodBlock">::</span><span class="rubyConstant">Error</span><span class="rubyMethodBlock"> =&gt; e</span>
-<span class="rubyMethodBlock">    warn </span><span class="rubyStringDelimiter">&quot;</span><span class="String">request failed: </span><span class="rubyInterpolationDelimiter">#{</span><span class="rubyInterpolation">e.message</span><span class="rubyInterpolationDelimiter">}</span><span class="rubyStringDelimiter">&quot;</span>
-<span class="rubyMethodBlock">  </span><span class="rubyDefine">end</span>
+<span class="rubyClassBlock">   </span><span class="rubyDefine">def</span><span class="rubyMethodBlock"> </span><span class="rubyMethodName">respond_to_missing?</span><span class="rubyMethodBlock">(m, include_all = </span><span class="Constant">false</span><span class="rubyMethodBlock">)</span>
+<span class="rubyMethodBlock">      </span><span class="Constant">true</span>
+<span class="rubyMethodBlock">   </span><span class="rubyDefine">end</span>
 <span class="rubyClass">end</span>
+
+g = <span class="rubyConstant">Greeter</span>.new(<span class="rubyStringDelimiter">&quot;</span><span class="String">Alice</span><span class="rubyStringDelimiter">&quot;</span>)
+g.say_something
 
 </pre>
 </body>

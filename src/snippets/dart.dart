@@ -1,33 +1,13 @@
-import 'dart:io';
-import 'dart:convert';
-import 'package:http/http.dart' as http;
-
-@immutable
-class User {
-    final String name;
-    final int age;
-    final bool isActive;
-
-    const User({
-        required this.name,
-        required this.age,
-        this.isActive = false,
-    });
-
-    User fromJson(Map<String, dynamic> json) {
-        return User(
-            name: json['name'] as String,
-            age: json['age'] as int,
-            isActive: json['isActive'] as bool,
-        );
-    }
+Future<String> fetchGreeting(String name) async {
+   await Future.delayed(const Duration(milliseconds: 100));
+   return 'Hello, $name!';
 }
 
-Future<void> fetchUsers() async {
-    final uri = Uri.parse('https://api.example.com/users');
-    final response = await http.get(uri);
-    if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        // process data
-    }
+void main() async {
+   final names = <String?>['Alice', null, 'Bob'];
+   final results = names.map((n) => n?.toLowerCase() ?? 'friend');
+   await for (final r in results) {
+      final msg = await fetchGreeting(r);
+      print(msg);
+   }
 }

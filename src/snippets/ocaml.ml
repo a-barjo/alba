@@ -1,13 +1,14 @@
-(* OCaml example *)
-type 'a tree =
-  | Leaf of 'a
-  | Node of 'a tree * 'a tree
+type shape =
+   | Circle of float
+   | Rect   of float * float
 
-let rec map f = function
-  | Leaf x -> Leaf (f x)
-  | Node (l, r) -> Node (map f l, map f r)
+let area = function
+   | Circle r -> Float.pi *. r *. r
+   | Rect (w, h) -> w *. h
 
-let () =
-  let t = Node (Leaf 1, Leaf 2) in
-  let t' = map (fun x -> x + 1) t in
-  print_endline "done"
+module ShapePrinter = struct
+   let print s =
+      Printf.printf "Area: %.2f\n" (area s)
+end
+
+let () = List.iter ShapePrinter.print [Circle 3.0; Rect 4.0 5.0]

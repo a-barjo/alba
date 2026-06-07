@@ -7,40 +7,28 @@
 
 <link rel="stylesheet" href="alba.css">
 <style>
-.Comment { color: #967c89; font-style: italic }
-.hsModule { color: #ffc0bd }
-.ConId { color: #fbb1cd }
 .hsStructure { color: #ffac70 }
+.ConId { color: #fbb1cd }
 .hsVarSym { color: #ffc0bd }
 .hsConSym { color: #dbbcf0 }
+.Constant { color: #ffd285 }
+.String { color: #ffc89e }
 </style>
 </head>
 <body>
 <pre>
-<span class="Comment">-- Binary search tree</span>
-<span class="hsModule">module</span> <span class="ConId">BST</span> <span class="hsStructure">where</span>
+<span class="hsStructure">data</span> <span class="ConId">Maybe</span> <span class="VarId">a</span> <span class="hsVarSym">=</span> <span class="ConId">Nothing</span> <span class="hsVarSym">|</span> <span class="ConId">Just</span> <span class="VarId">a</span>
 
-<span class="hsStructure">data</span> <span class="ConId">Tree</span> <span class="VarId">a</span>
-    <span class="hsVarSym">=</span> <span class="ConId">Empty</span>
-    <span class="hsVarSym">|</span> <span class="ConId">Node</span> <span class="hsDelimiter">{</span>
-        <span class="VarId">value</span> <span class="hsConSym">::</span> <span class="VarId">a</span><span class="hsDelimiter">,</span>
-        <span class="VarId">left</span>  <span class="hsConSym">::</span> <span class="ConId">Tree</span> <span class="VarId">a</span><span class="hsDelimiter">,</span>
-        <span class="VarId">right</span> <span class="hsConSym">::</span> <span class="ConId">Tree</span> <span class="VarId">a</span>
-    <span class="hsDelimiter">}</span>
-    <span class="hsStructure">deriving</span> <span class="hsDelimiter">(</span><span class="ConId">Show</span><span class="hsDelimiter">,</span> <span class="ConId">Eq</span><span class="hsDelimiter">)</span>
+<span class="VarId">safeDiv</span> <span class="hsConSym">::</span> <span class="ConId">Int</span> <span class="hsVarSym">-&gt;</span> <span class="ConId">Int</span> <span class="hsVarSym">-&gt;</span> <span class="ConId">Maybe</span> <span class="ConId">Int</span>
+<span class="VarId">safeDiv</span> _ <span class="Constant">0</span> <span class="hsVarSym">=</span> <span class="ConId">Nothing</span>
+<span class="VarId">safeDiv</span> <span class="VarId">x</span> <span class="VarId">y</span> <span class="hsVarSym">=</span> <span class="ConId">Just</span> <span class="hsDelimiter">(</span><span class="VarId">x</span> <span class="hsVarSym">`div`</span> <span class="VarId">y</span><span class="hsDelimiter">)</span>
 
-<span class="Comment">-- insert an element into the tree</span>
-<span class="VarId">insert</span> <span class="hsConSym">::</span> <span class="ConId">Ord</span> <span class="VarId">a</span> <span class="hsVarSym">=&gt;</span> <span class="VarId">a</span> <span class="hsVarSym">-&gt;</span> <span class="ConId">Tree</span> <span class="VarId">a</span> <span class="hsVarSym">-&gt;</span> <span class="ConId">Tree</span> <span class="VarId">a</span>
-<span class="VarId">insert</span> <span class="VarId">x</span> <span class="ConId">Empty</span> <span class="hsVarSym">=</span> <span class="ConId">Node</span> <span class="VarId">x</span> <span class="ConId">Empty</span> <span class="ConId">Empty</span>
-<span class="VarId">insert</span> <span class="VarId">x</span> <span class="VarId">node</span><span class="hsVarSym">@</span><span class="hsDelimiter">(</span><span class="ConId">Node</span> <span class="VarId">v</span> <span class="VarId">l</span> <span class="VarId">r</span><span class="hsDelimiter">)</span>
-    <span class="hsVarSym">|</span> <span class="VarId">x</span> <span class="hsVarSym">&lt;</span> <span class="VarId">v</span>     <span class="hsVarSym">=</span> <span class="VarId">node</span> <span class="hsDelimiter">{</span> <span class="VarId">left</span> <span class="hsVarSym">=</span> <span class="VarId">insert</span> <span class="VarId">x</span> <span class="VarId">l</span> <span class="hsDelimiter">}</span>
-    <span class="hsVarSym">|</span> <span class="VarId">x</span> <span class="hsVarSym">&gt;</span> <span class="VarId">v</span>     <span class="hsVarSym">=</span> <span class="VarId">node</span> <span class="hsDelimiter">{</span> <span class="VarId">right</span> <span class="hsVarSym">=</span> <span class="VarId">insert</span> <span class="VarId">x</span> <span class="VarId">r</span> <span class="hsDelimiter">}</span>
-    <span class="hsVarSym">|</span> <span class="VarId">otherwise</span> <span class="hsVarSym">=</span> <span class="VarId">node</span>
+<span class="VarId">eval</span> <span class="hsConSym">::</span> <span class="ConId">Maybe</span> <span class="ConId">Int</span> <span class="hsVarSym">-&gt;</span> <span class="ConId">String</span>
+<span class="VarId">eval</span> <span class="hsDelimiter">(</span><span class="ConId">Just</span> <span class="VarId">n</span><span class="hsDelimiter">)</span> <span class="hsVarSym">=</span> <span class="String">&quot;Result: &quot;</span> <span class="hsVarSym">++</span> <span class="VarId">show</span> <span class="VarId">n</span>
+<span class="VarId">eval</span> <span class="ConId">Nothing</span>  <span class="hsVarSym">=</span> <span class="String">&quot;Division by zero&quot;</span>
 
-<span class="Comment">-- in-order traversal</span>
-<span class="VarId">inorder</span> <span class="hsConSym">::</span> <span class="ConId">Tree</span> <span class="VarId">a</span> <span class="hsVarSym">-&gt;</span> <span class="hsDelimiter">[</span><span class="VarId">a</span><span class="hsDelimiter">]</span>
-<span class="VarId">inorder</span> <span class="ConId">Empty</span>       <span class="hsVarSym">=</span> <span class="hsDelimiter">[]</span>
-<span class="VarId">inorder</span> <span class="hsDelimiter">(</span><span class="ConId">Node</span> <span class="VarId">v</span> <span class="VarId">l</span> <span class="VarId">r</span><span class="hsDelimiter">)</span> <span class="hsVarSym">=</span> <span class="VarId">inorder</span> <span class="VarId">l</span> <span class="hsVarSym">++</span> <span class="hsDelimiter">[</span><span class="VarId">v</span><span class="hsDelimiter">]</span> <span class="hsVarSym">++</span> <span class="VarId">inorder</span> <span class="VarId">r</span>
+<span class="VarId">main</span> <span class="hsConSym">::</span> <span class="ConId">IO</span> <span class="hsDelimiter">()</span>
+<span class="VarId">main</span> <span class="hsVarSym">=</span> <span class="VarId">putStrLn</span> <span class="hsVarSym">$</span> <span class="VarId">eval</span> <span class="hsVarSym">$</span> <span class="VarId">safeDiv</span> <span class="Constant">10</span> <span class="Constant">2</span>
 
 </pre>
 </body>

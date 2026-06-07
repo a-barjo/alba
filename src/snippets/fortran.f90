@@ -1,15 +1,11 @@
-! Fortran example
-program factorial
-  implicit none
-  integer :: n, result
+program main
+   implicit none
+   real, dimension(5) :: a = [ (i * 1.5, i = 1, 5) ]
+   real, dimension(5) :: b
+   character(len=*), parameter :: fmt = "(5f6.2)"
 
-  n = 5
-  result = 1
+   b = sin(a) + cos(a)
+   print fmt, b
 
-  do while (n > 0)
-    result = result * n
-    n = n - 1
-  end do
-
-  print *, "result:", result
-end program factorial
+   print "(a, f6.2)", "Max diff: ", maxval(abs(a - b))
+end program main

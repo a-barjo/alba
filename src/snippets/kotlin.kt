@@ -1,28 +1,10 @@
-package com.example.todo
+data class Person(val name: String, val age: Int)
 
-import kotlinx.coroutines.*
-import java.time.LocalDate
-
-// data class with default values
-data class Task(
-    val id: Long,
-    val title: String,
-    val isDone: Boolean = false,
-    val dueDate: LocalDate? = null,
-)
-
-sealed class Result<out T> {
-    data class Success<T>(val data: T) : Result<T>()
-    data class Error(val message: String) : Result<Nothing>()
-}
-
-class TaskRepository {
-    suspend fun fetchTasks(): Result<List<Task>> {
-        return try {
-            val response = api.getTasks()
-            Result.Success(response)
-        } catch (e: Exception) {
-            Result.Error(e.message ?: "unknown error")
-        }
-    }
+fun main() {
+   val people = listOf(Person("Alice", 30), null)
+   people.forEach { person ->
+      person?.let {
+         println("${it.name} is ${it.age}")
+      } ?: println("unknown person")
+   }
 }

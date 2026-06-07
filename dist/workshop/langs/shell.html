@@ -9,35 +9,32 @@
 <style>
 .Comment { color: #967c89; font-style: italic }
 .shVariable { color: #ffdec2 }
-.Constant { color: #ffd285 }
-.shLoop { color: #ffac70 }
-.Statement { color: #ffac70 }
-.shCmdSubRegion { color: #dbbcf0 }
-.shCommandSub { color: #ffc0bd }
+.shShellVariables { color: #fbb1cd }
 .shQuote { color: #ffc89e }
-.shDerefSimple { color: #ffc0bd }
-.shOperator { color: #ffdec2 }
-.shStatement { color: #f99880 }
 .String { color: #ffc89e }
-.shRange { color: #fbb1cd }
-.shTestOpr { color: #dbbcf0 }
+.shCmdSubRegion { color: #dbbcf0 }
+.shStatement { color: #f99880 }
+.shCommandSub { color: #ffc0bd }
+.Special { color: #dbbcf0 }
 .PreProc { color: #ffc0bd }
 .shDerefVar { color: #ffc0bd }
+.shDeref { color: #ffdec2 }
+.shDerefVarArray { color: #dbbcf0 }
+.shOperator { color: #ffdec2 }
+.shDerefSpecial { color: #fbb1cd }
 </style>
 </head>
 <body>
 <pre>
-<span class="Comment">#!/bin/bash</span>
+<span class="Comment">#!/usr/bin/env bash</span>
+<span class="Comment"># pipes, subshells, parameter expansion</span>
+<span class="shVariable">names</span><span class="shVarAssign">=</span><span class="shShellVariables">(</span><span class="shQuote">&quot;</span><span class="String">Alice</span><span class="shQuote">&quot;</span><span class="shArrayRegion"> </span><span class="shQuote">&quot;</span><span class="String">Bob</span><span class="shQuote">&quot;</span><span class="shArrayRegion"> </span><span class="shQuote">&quot;</span><span class="String">Charlie</span><span class="shQuote">&quot;</span><span class="shShellVariables">)</span>
 
-<span class="Comment"># check disk usage</span>
-<span class="shVariable">threshold</span><span class="shVarAssign">=</span><span class="Constant">90</span>
+<span class="shVariable">result</span><span class="shVarAssign">=</span><span class="shCmdSubRegion">$(</span><span class="shStatement">printf</span><span class="shCommandSub"> </span><span class="shQuote">&quot;</span><span class="String">%s</span><span class="Special">\n</span><span class="shQuote">&quot;</span><span class="shCommandSub"> </span><span class="shQuote">&quot;</span><span class="PreProc">${</span><span class="shDerefVar">names</span><span class="shDeref">[</span><span class="shDerefVarArray">@</span><span class="shDeref">]</span><span class="PreProc">}</span><span class="shQuote">&quot;</span><span class="shCommandSub"> </span><span class="shOperator">|</span><span class="shCommandSub"> </span><span class="shStatement">grep</span><span class="shCommandSub"> A </span><span class="shOperator">|</span><span class="shCommandSub"> </span><span class="shStatement">tr</span><span class="shCommandSub"> </span><span class="shQuote">'</span><span class="String">[:lower:]</span><span class="shQuote">'</span><span class="shCommandSub"> </span><span class="shQuote">'</span><span class="String">[:upper:]</span><span class="shQuote">'</span><span class="shCmdSubRegion">)</span>
+<span class="shStatement">echo</span><span class="String"> </span><span class="shQuote">&quot;</span><span class="String">Filtered: </span><span class="PreProc">${</span><span class="shDerefVar">result</span><span class="shOperator">:-</span><span class="shDerefPattern">none</span><span class="PreProc">}</span><span class="shQuote">&quot;</span>
 
-<span class="shLoop">for</span><span class="shFor"> dir </span><span class="shLoop">in</span> /var/log /home; <span class="Statement">do</span>
-  <span class="shVariable">usage</span><span class="shVarAssign">=</span><span class="shCmdSubRegion">$(</span><span class="shCommandSub">df -h </span><span class="shQuote">&quot;</span><span class="shDerefSimple">$dir</span><span class="shQuote">&quot;</span><span class="shCommandSub"> </span><span class="shOperator">|</span><span class="shCommandSub"> </span><span class="shStatement">tail</span><span class="shCommandSub"> </span><span class="Constant">-1</span><span class="shCommandSub"> </span><span class="shOperator">|</span><span class="shCommandSub"> awk </span><span class="shQuote">'</span><span class="String">{print $5}</span><span class="shQuote">'</span><span class="shCommandSub"> </span><span class="shOperator">|</span><span class="shCommandSub"> </span><span class="shStatement">tr</span><span class="shCommandSub"> -d </span><span class="shQuote">'</span><span class="String">%</span><span class="shQuote">'</span><span class="shCmdSubRegion">)</span>
-  <span class="Statement">if </span><span class="shRange">[</span><span class="shExpr"> </span><span class="shQuote">&quot;</span><span class="shDerefSimple">$usage</span><span class="shQuote">&quot;</span><span class="shExpr"> </span><span class="shTestOpr">-gt</span><span class="shExpr"> </span><span class="shQuote">&quot;</span><span class="shDerefSimple">$threshold</span><span class="shQuote">&quot;</span><span class="shExpr"> </span><span class="shRange">]</span><span class="shOperator">;</span> <span class="Statement">then</span>
-    <span class="shStatement">echo</span><span class="String"> </span><span class="shQuote">&quot;</span><span class="String">WARNING: </span><span class="shDerefSimple">$dir</span><span class="String"> is at </span><span class="PreProc">${</span><span class="shDerefVar">usage</span><span class="PreProc">}</span><span class="String">%</span><span class="shQuote">&quot;</span>
-  <span class="Statement">fi</span>
-<span class="Statement">done</span>
+<span class="shVariable">count</span><span class="shVarAssign">=</span><span class="shQuote">&quot;</span><span class="PreProc">${#</span><span class="shDerefSpecial">names</span><span class="shDeref">[</span><span class="shDerefVarArray">@</span><span class="shDeref">]</span><span class="PreProc">}</span><span class="shQuote">&quot;</span>
+<span class="shStatement">echo</span><span class="String"> </span><span class="shQuote">&quot;</span><span class="String">Count: </span><span class="PreProc">${</span><span class="shDerefVar">count</span><span class="PreProc">}</span><span class="shQuote">&quot;</span>
 
 </pre>
 </body>

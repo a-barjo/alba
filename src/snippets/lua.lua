@@ -1,25 +1,18 @@
--- configuration loader
-local json = require("json")
+local Vector = {}
+Vector.__index = Vector
 
-local Config = {}
-Config.__index = Config
-
-function Config:new(opts)
-	local self = setmetatable({}, Config)
-	self.path = opts.path or "config.json"
-	self.data = {}
-	return self
+function Vector:new(x, y)
+   return setmetatable({x = x, y = y}, self)
 end
 
-function Config:load()
-	local file, err = io.open(self.path, "r")
-	if not file then
-		error("could not open " .. self.path)
-	end
-	local content = file:read("*a")
-	file:close()
-	self.data = json.decode(content)
+function Vector:__add(other)
+   return Vector:new(self.x + other.x, self.y + other.y)
 end
 
-local PI = 3.14
-print(PI)
+function Vector:__tostring()
+   return "(" .. self.x .. ", " .. self.y .. ")"
+end
+
+local a = Vector:new(1, 2)
+local b = Vector:new(3, 4)
+print(a + b)

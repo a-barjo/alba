@@ -1,6 +1,10 @@
-#!/usr/bin/awk -f
-
-# print lines where field 3 > 100
-$3 > 100 {
-  printf "%s: %d\n", $1, $NF
+# Count word frequency: pattern matching + associative arrays
+{
+   for (i = 1; i <= NF; i++)
+      count[tolower($i)]++
+}
+END {
+   for (w in count)
+      if (count[w] > 1)
+         print w, count[w]
 }

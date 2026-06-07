@@ -1,20 +1,16 @@
-# frozen_string_literal: true
+class Greeter
+   def initialize(name)
+      @name = name
+   end
 
-require "json"
+   def method_missing(m, *args, &block)
+      puts "#{@name} doesn't know how to #{m}"
+   end
 
-class Weather
-  attr_reader :city
-
-  def initialize(city)
-    @city = city
-    @cache = {}
-  end
-
-  def fetch
-    url = "https://api.weather/#{@city}"
-    response = HTTP.get(url)
-    JSON.parse(response.body)
-  rescue HTTP::Error => e
-    warn "request failed: #{e.message}"
-  end
+   def respond_to_missing?(m, include_all = false)
+      true
+   end
 end
+
+g = Greeter.new("Alice")
+g.say_something

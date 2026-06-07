@@ -8,56 +8,29 @@
 <link rel="stylesheet" href="alba.css">
 <style>
 .PreProc { color: #ffc0bd }
-.Comment { color: #967c89; font-style: italic }
-.Special { color: #dbbcf0 }
 .javaScopeDecl { color: #ffac70 }
 .javaClassDecl { color: #ffac70 }
 .Type { color: #fbb1cd }
-.Constant { color: #ffd285 }
-.Statement { color: #ffac70 }
-.String { color: #ffc89e }
-.javaStorageClass { color: #ffc0bd }
 .javaOperator { color: #dbbcf0 }
+.String { color: #ffc89e }
+.Constant { color: #ffd285 }
 </style>
 </head>
 <body>
 <pre>
-<span class="PreProc">package</span> com.example.todo;
-
 <span class="PreProc">import</span> java.util.List;
-<span class="PreProc">import</span> java.util.ArrayList;
 
-<span class="Comment">/**</span>
-<span class="Comment"> *</span><span class="Special"> A simple todo item.</span>
-<span class="Comment"> */</span>
-<span class="PreProc">@Entity</span>
-<span class="javaScopeDecl">public</span> <span class="javaClassDecl">class</span> TodoItem <span class="javaBlockOtherStart">{</span>
-    <span class="javaScopeDecl">private</span> <span class="Type">int</span> id;
-    <span class="javaScopeDecl">private</span> String title;
-    <span class="javaScopeDecl">private</span> <span class="Type">boolean</span> completed;
+<span class="javaScopeDecl">public</span> <span class="javaClassDecl">record</span> Person<span class="javaParen">(</span>String name, <span class="Type">int</span> age<span class="javaParen">)</span> <span class="javaBlockOtherStart">{}</span>
 
-    <span class="javaScopeDecl">public</span> TodoItem<span class="javaParen">(</span>String title<span class="javaParen">)</span> <span class="javaBlockStart">{</span>
-        <span class="Type">this</span>.id = hashCode<span class="javaParen">()</span>;
-        <span class="Type">this</span>.title = title;
-        <span class="Type">this</span>.completed = <span class="Constant">false</span>;
-    <span class="javaBlockStart">}</span>
+<span class="javaOperator">var</span> people = List.of<span class="javaParen">(</span><span class="javaOperator">new</span> Person<span class="javaParen1">(</span><span class="String">&quot;Alice&quot;</span>, <span class="Constant">30</span><span class="javaParen1">)</span>, <span class="javaOperator">new</span> Person<span class="javaParen1">(</span><span class="String">&quot;Bob&quot;</span>, <span class="Constant">25</span><span class="javaParen1">)</span><span class="javaParen">)</span>;
+<span class="javaOperator">var</span> names = people.stream<span class="javaParen">()</span>
+   .filter<span class="javaParen">(</span>p -&gt; p.age<span class="javaParen1">()</span> &gt; <span class="Constant">28</span><span class="javaParen">)</span>
+   .map<span class="javaParen">(</span>Person::name<span class="javaParen">)</span>
+   .toList<span class="javaParen">()</span>;
 
-    <span class="PreProc">@Override</span>
-    <span class="javaScopeDecl">public</span> String toString<span class="javaParen">()</span> <span class="javaBlockStart">{</span>
-        <span class="Statement">return</span> <span class="String">&quot;Todo{&quot;</span> + title + <span class="String">&quot;}&quot;</span>;
-    <span class="javaBlockStart">}</span>
-
-    <span class="javaScopeDecl">public</span> <span class="Type">boolean</span> isOverdue<span class="javaParen">()</span> <span class="javaBlockStart">{</span>
-        <span class="Statement">return</span> <span class="Constant">false</span>;
-    <span class="javaBlockStart">}</span>
-<span class="javaBlockOtherStart">}</span>
-
-<span class="javaClassDecl">class</span> Main <span class="javaBlockOtherStart">{</span>
-    <span class="javaScopeDecl">public</span> <span class="javaStorageClass">static</span> <span class="Type">void</span> main<span class="javaParen">(</span>String<span class="javaParen1">[]</span> args<span class="javaParen">)</span> <span class="javaBlockStart">{</span>
-        List&lt;TodoItem&gt; items = <span class="javaOperator">new</span> ArrayList&lt;&gt;<span class="javaParen">()</span>;
-        items.add<span class="javaParen">(</span><span class="javaOperator">new</span> TodoItem<span class="javaParen1">(</span><span class="String">&quot;write docs&quot;</span><span class="javaParen1">)</span><span class="javaParen">)</span>;
-    <span class="javaBlockStart">}</span>
-<span class="javaBlockOtherStart">}</span>
+System.out.println<span class="javaParen">(</span>&quot;&quot;&quot;
+<span class="String">   Selected: %s</span>
+<span class="String">   </span>&quot;&quot;&quot;.formatted<span class="javaParen1">(</span>names<span class="javaParen1">)</span><span class="javaParen">)</span>;
 
 </pre>
 </body>

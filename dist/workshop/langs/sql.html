@@ -7,23 +7,24 @@
 
 <link rel="stylesheet" href="alba.css">
 <style>
-.Comment { color: #967c89; font-style: italic }
-.Statement { color: #ffac70 }
-.sqlKeyword { color: #ffc0bd }
+.sqlKeyword { color: #ffac70 }
+.sqlStatement { color: #f99880 }
+.Quote { color: #ffc89e }
+.String { color: #ffc89e }
 .Constant { color: #ffd285 }
 </style>
 </head>
 <body>
 <pre>
-<span class="Comment">-- fetch user orders</span>
-<span class="Statement">SELECT</span>
-  u.id,
-  u.name,
-  o.total <span class="sqlKeyword">AS</span> order_total
-<span class="sqlKeyword">FROM</span> users u
-<span class="sqlKeyword">JOIN</span> orders o <span class="sqlKeyword">ON</span> u.id = o.user_id
-<span class="sqlKeyword">WHERE</span> o.total &gt; <span class="Constant">100</span>
-<span class="sqlKeyword">ORDER</span> <span class="sqlKeyword">BY</span> o.total <span class="sqlKeyword">DESC</span>;
+<span class="sqlKeyword">WITH</span> ranked <span class="sqlKeyword">AS</span> (
+   <span class="sqlStatement">SELECT</span> name, salary,
+          ROW_NUMBER() OVER (PARTITION <span class="sqlKeyword">BY</span> dept <span class="sqlKeyword">ORDER</span> <span class="sqlKeyword">BY</span> salary <span class="sqlKeyword">DESC</span>) <span class="sqlKeyword">AS</span> rn
+   <span class="sqlKeyword">FROM</span> employees
+)
+<span class="sqlStatement">SELECT</span> name, salary,
+       JSON_OBJECT(<span class="Quote">'</span><span class="String">rank</span><span class="Quote">'</span> VALUE rn) <span class="sqlKeyword">AS</span> meta
+<span class="sqlKeyword">FROM</span> ranked
+<span class="sqlKeyword">WHERE</span> rn &lt;= <span class="Constant">3</span>;
 
 </pre>
 </body>

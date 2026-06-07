@@ -1,28 +1,21 @@
 #include <iostream>
+#include <memory>
 #include <vector>
-#include <string>
 
 template <typename T>
-class Stack {
-	std::vector<T> data;
-
+class ScopedVector {
+   std::vector<T> data_;
 public:
-	void push(T value) {
-		data.push_back(value);
-	}
-
-	T pop() {
-		T top = data.back();
-		data.pop_back();
-		return top;
-	}
+   ScopedVector(std::initializer_list<T> il) : data_(il) {}
+   ScopedVector(ScopedVector &&other) noexcept
+       : data_(std::move(other.data_)) {}
+   void push(T val) { data_.push_back(val); }
+   auto begin() const { return data_.begin(); }
+   auto end() const { return data_.end(); }
 };
 
 int main() {
-	Stack<int> s;
-	s.push(42);
-	s.push(7);
-	std::cout << s.pop() << std::endl;
-
-	auto str = R"(raw string)";
+   auto sv = ScopedVector({1, 2, 3});
+   sv.push(4);
+   for (auto n : sv) std::cout << n << " ";
 }

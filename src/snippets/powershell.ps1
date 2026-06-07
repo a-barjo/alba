@@ -1,6 +1,15 @@
-# get running processes
-$threshold = 100
+function Get-Greeting {
+   [CmdletBinding()]
+   param(
+      [Parameter(Mandatory, ValueFromPipeline)]
+      [string]$Name
+   )
+   process {
+      [PSCustomObject]@{
+         Name = $Name
+         Greeting = "Hello, $Name!"
+      }
+   }
+}
 
-Get-Process | Where-Object {
-  $_.WorkingSet -gt $threshold
-} | Select-Object Name, Id, @{Name="MB"; Expression={$_.WorkingSet / 1MB}}
+"Alice", "Bob" | Get-Greeting | Format-Table

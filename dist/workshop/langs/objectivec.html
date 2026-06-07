@@ -9,38 +9,44 @@
 <style>
 .PreProc { color: #ffc0bd }
 .String { color: #ffc89e }
-.objcObjDef { color: #dbbcf0 }
-.cOperator { color: #f99880 }
-.Constant { color: #ffd285 }
-.Type { color: #fbb1cd }
+.objcProtocol { color: #dbbcf0 }
 .Function { color: #f99880 }
-.Special { color: #dbbcf0 }
-.objcHiddenArgument { color: #b5a6ab }
-.objcMethodCall { color: #ffdec2 }
+.Type { color: #fbb1cd }
+.objcObjDef { color: #dbbcf0 }
+.objcProperty { color: #ffc0bd }
 .Statement { color: #ffac70 }
+.objcMethodCall { color: #ffdec2 }
+.objcHiddenArgument { color: #b5a6ab }
+.Special { color: #dbbcf0 }
+.Constant { color: #ffd285 }
 </style>
 </head>
 <body>
 <pre>
 <span class="PreProc">#import </span><span class="String">&lt;Foundation/Foundation.h&gt;</span>
 
-<span class="objcObjDef">@interface</span> Person : NSObject
-<span class="cOperator">@property</span> (<span class="Constant">nonatomic</span>, <span class="Constant">strong</span>) <span class="Type">NSString</span> *name;
-<span class="Function">- </span>(<span class="Type">void</span>)sayHello;
+<span class="objcProtocol">@protocol</span> Speaker
+<span class="Function">- </span>(<span class="Type">void</span>)speak;
+<span class="objcObjDef">@end</span>
+
+<span class="objcObjDef">@interface</span> Person : NSObject <span class="objcProtocolList">&lt;Speaker&gt;</span>
+<span class="objcProperty">@property</span> <span class="Type">NSString</span> *name;
+<span class="Function">+ </span>(<span class="Type">instancetype</span>)withName:(<span class="Type">NSString</span> *)name;
 <span class="objcObjDef">@end</span>
 
 <span class="objcObjDef">@implementation</span> Person
-<span class="Function">- </span>(<span class="Type">void</span>)sayHello {
-  NSLog(<span class="String">@&quot;Hello, </span><span class="Special">%@</span><span class="String">&quot;</span>, <span class="objcHiddenArgument">self</span>.name);
+<span class="Function">+ </span>(<span class="Type">instancetype</span>)withName:(<span class="Type">NSString</span> *)name {
+   <span class="Statement">return</span> <span class="objcMethodCall">[[</span><span class="objcHiddenArgument">self</span><span class="objcMethodCall"> alloc] init]</span>.name = name;
+}
+<span class="Function">- </span>(<span class="Type">void</span>)speak {
+   NSLog(<span class="String">@&quot;</span><span class="Special">%@</span><span class="String"> says hello&quot;</span>, <span class="objcHiddenArgument">self</span>.name);
 }
 <span class="objcObjDef">@end</span>
 
 <span class="Type">int</span> main(<span class="Type">void</span>) {
-  <span class="cOperator">@autoreleasepool</span> {
-    Person *p = <span class="objcMethodCall">[[Person alloc] init]</span>;
-    <span class="objcMethodCall">[p sayHello]</span>;
-  }
-  <span class="Statement">return</span> <span class="Constant">0</span>;
+   <span class="Type">id</span><span class="objcProtocolList">&lt;Speaker&gt;</span> p = <span class="objcMethodCall">[Person withName:</span><span class="String">@&quot;Alice&quot;</span><span class="objcMethodCall">]</span>;
+   <span class="objcMethodCall">[p speak]</span>;
+   <span class="Statement">return</span> <span class="Constant">0</span>;
 }
 
 </pre>

@@ -1,11 +1,9 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# pipes, subshells, parameter expansion
+names=("Alice" "Bob" "Charlie")
 
-# check disk usage
-threshold=90
+result=$(printf "%s\n" "${names[@]}" | grep A | tr '[:lower:]' '[:upper:]')
+echo "Filtered: ${result:-none}"
 
-for dir in /var/log /home; do
-  usage=$(df -h "$dir" | tail -1 | awk '{print $5}' | tr -d '%')
-  if [ "$usage" -gt "$threshold" ]; then
-    echo "WARNING: $dir is at ${usage}%"
-  fi
-done
+count="${#names[@]}"
+echo "Count: ${count}"
