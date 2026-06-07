@@ -12,15 +12,15 @@
 .typescriptBraces { color: #ffdec2 }
 .typescriptMember { color: #ffc0bd }
 .Type { color: #fbb1cd }
-.typescriptInterfaceExtends { color: #dbbcf0 }
-.String { color: #ffc89e }
 .typescriptEndColons { color: #ffdec2 }
+.typescriptInterfaceExtends { color: #ffc0bd }
+.String { color: #ffc89e }
 .Operator { color: #ffdec2 }
 .typescriptAliasDeclaration { color: #ffdec2 }
 .typescriptTypeReference { color: #fbb1cd }
 .typescriptFuncName { color: #ffdec2 }
 .Identifier { color: #ffc0bd }
-.typescriptConstraint { color: #dbbcf0 }
+.typescriptConstraint { color: #ffc0bd }
 .Normal { color: #ffdec2 }
 .typescriptCall { color: #ffdec2 }
 .Statement { color: #ffac70 }
@@ -28,18 +28,29 @@
 </head>
 <body>
 <pre>
-<span class="Keyword">interface</span> <span class="typescriptInterfaceName">Animal</span> <span class="typescriptBraces">{</span><span class="typescriptObjectType"> </span><span class="typescriptMember">kind</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="Type">string</span><span class="typescriptObjectType"> </span><span class="typescriptBraces">}</span>
+<span class="Keyword">interface</span> <span class="typescriptInterfaceName">Animal</span> <span class="typescriptBraces">{</span>
+<span class="typescriptObjectType">  </span><span class="typescriptMember">kind</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="Type">string</span><span class="typescriptEndColons">;</span>
+<span class="typescriptBraces">}</span>
 
-<span class="Keyword">interface</span> <span class="typescriptInterfaceName">Dog</span> <span class="typescriptInterfaceExtends">extends</span> <span class="typescriptInterfaceHeritage">Animal</span> <span class="typescriptBraces">{</span><span class="typescriptObjectType"> </span><span class="typescriptMember">kind</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="String">&quot;dog&quot;</span><span class="typescriptEndColons">;</span><span class="typescriptObjectType"> </span><span class="typescriptMember">bark</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="Type">string</span><span class="typescriptObjectType"> </span><span class="typescriptBraces">}</span>
-<span class="Keyword">interface</span> <span class="typescriptInterfaceName">Cat</span> <span class="typescriptInterfaceExtends">extends</span> <span class="typescriptInterfaceHeritage">Animal</span> <span class="typescriptBraces">{</span><span class="typescriptObjectType"> </span><span class="typescriptMember">kind</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="String">&quot;cat&quot;</span><span class="typescriptEndColons">;</span><span class="typescriptObjectType"> </span><span class="typescriptMember">meow</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="Type">string</span><span class="typescriptObjectType"> </span><span class="typescriptBraces">}</span>
+<span class="Keyword">interface</span> <span class="typescriptInterfaceName">Dog</span> <span class="typescriptInterfaceExtends">extends</span> <span class="typescriptInterfaceHeritage">Animal</span> <span class="typescriptBraces">{</span>
+<span class="typescriptObjectType">  </span><span class="typescriptMember">kind</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="String">&quot;dog&quot;</span><span class="typescriptEndColons">;</span>
+<span class="typescriptObjectType">  </span><span class="typescriptMember">bark</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="Type">string</span><span class="typescriptEndColons">;</span>
+<span class="typescriptBraces">}</span>
+
+<span class="Keyword">interface</span> <span class="typescriptInterfaceName">Cat</span> <span class="typescriptInterfaceExtends">extends</span> <span class="typescriptInterfaceHeritage">Animal</span> <span class="typescriptBraces">{</span>
+<span class="typescriptObjectType">  </span><span class="typescriptMember">kind</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="String">&quot;cat&quot;</span><span class="typescriptEndColons">;</span>
+<span class="typescriptObjectType">  </span><span class="typescriptMember">meow</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="Type">string</span><span class="typescriptEndColons">;</span>
+<span class="typescriptBraces">}</span>
 
 <span class="Keyword">type</span><span class="Operator"> </span><span class="typescriptAliasDeclaration">Pet </span><span class="Operator">=</span> <span class="typescriptTypeReference">Dog</span> <span class="Operator">|</span> <span class="typescriptTypeReference">Cat</span>;
 
 <span class="Keyword">function</span> <span class="typescriptFuncName">speak</span><span class="typescriptTypeBrackets">&lt;</span><span class="Identifier">T</span><span class="typescriptGenericCall"> </span><span class="typescriptConstraint">extends</span><span class="typescriptGenericCall"> </span><span class="typescriptTypeReference">Pet</span><span class="typescriptTypeBrackets">&gt;</span><span class="Normal">(</span><span class="typescriptCall">pet</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptCall"> </span><span class="typescriptTypeReference">T</span><span class="Normal">)</span><span class="typescriptTypeAnnotation">:</span> <span class="Type">string</span> <span class="typescriptBraces">{</span>
-<span class="typescriptBlock">   </span><span class="Statement">switch</span><span class="typescriptBlock"> </span><span class="Normal">(</span><span class="typescriptConditionalParen">pet</span><span class="typescriptDotNotation">.</span><span class="typescriptConditionalParen">kind</span><span class="Normal">)</span><span class="typescriptBlock"> </span><span class="typescriptBraces">{</span>
-<span class="typescriptBlock">      </span><span class="Statement">case</span><span class="typescriptBlock"> </span><span class="String">&quot;dog&quot;</span><span class="typescriptBlock">: </span><span class="Statement">return</span><span class="typescriptBlock"> pet</span><span class="typescriptDotNotation">.</span><span class="typescriptBlock">bark;</span>
-<span class="typescriptBlock">      </span><span class="Statement">case</span><span class="typescriptBlock"> </span><span class="String">&quot;cat&quot;</span><span class="typescriptBlock">: </span><span class="Statement">return</span><span class="typescriptBlock"> pet</span><span class="typescriptDotNotation">.</span><span class="typescriptBlock">meow;</span>
-<span class="typescriptBlock">   </span><span class="typescriptBraces">}</span>
+<span class="typescriptBlock">  </span><span class="Statement">switch</span><span class="typescriptBlock"> </span><span class="Normal">(</span><span class="typescriptConditionalParen">pet</span><span class="typescriptDotNotation">.</span><span class="typescriptConditionalParen">kind</span><span class="Normal">)</span><span class="typescriptBlock"> </span><span class="typescriptBraces">{</span>
+<span class="typescriptBlock">    </span><span class="Statement">case</span><span class="typescriptBlock"> </span><span class="String">&quot;dog&quot;</span><span class="typescriptBlock">:</span>
+<span class="typescriptBlock">      </span><span class="Statement">return</span><span class="typescriptBlock"> pet</span><span class="typescriptDotNotation">.</span><span class="typescriptBlock">bark;</span>
+<span class="typescriptBlock">    </span><span class="Statement">case</span><span class="typescriptBlock"> </span><span class="String">&quot;cat&quot;</span><span class="typescriptBlock">:</span>
+<span class="typescriptBlock">      </span><span class="Statement">return</span><span class="typescriptBlock"> pet</span><span class="typescriptDotNotation">.</span><span class="typescriptBlock">meow;</span>
+<span class="typescriptBlock">  </span><span class="typescriptBraces">}</span>
 <span class="typescriptBraces">}</span>
 
 </pre>

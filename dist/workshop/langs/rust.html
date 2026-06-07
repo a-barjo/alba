@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="alba.css">
 <style>
 .Keyword { color: #ffac70 }
-.Identifier { color: #ffc0bd }
+.rustIdentifier { color: #ffdec2 }
 .rustFuncName { color: #ffdec2 }
 .rustSigil { color: #ffc0bd }
 .rustSelf { color: #ffc0bd }
@@ -27,11 +27,11 @@
 </head>
 <body>
 <pre>
-<span class="Keyword">trait</span> <span class="Identifier">Speak</span> {
+<span class="Keyword">trait</span> <span class="rustIdentifier">Speak</span> {
    <span class="Keyword">fn</span> <span class="rustFuncName">greet</span>(<span class="rustSigil">&amp;</span><span class="rustSelf">self</span>) <span class="rustArrowCharacter">-&gt;</span> <span class="Type">String</span>;
 }
 
-<span class="Keyword">enum</span> <span class="Identifier">Name</span> { <span class="Function">Known</span>(<span class="Type">String</span>), Unknown }
+<span class="Keyword">enum</span> <span class="rustIdentifier">Name</span> { <span class="Function">Known</span>(<span class="Type">String</span>), Unknown }
 
 <span class="Keyword">impl</span> Speak <span class="Keyword">for</span> Name {
    <span class="Keyword">fn</span> <span class="rustFuncName">greet</span>(<span class="rustSigil">&amp;</span><span class="rustSelf">self</span>) <span class="rustArrowCharacter">-&gt;</span> <span class="Type">String</span> {
