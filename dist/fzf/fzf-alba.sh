@@ -1,10 +1,10 @@
 export FZF_DEFAULT_OPTS="\
 --color=bg:#0e070f,bg+:#160f1a \
---color=fg:#ffe8ca,fg+:#ffcf9f \
---color=hl:#ffb574,hl+:#ffb574 \
+--color=fg:#ffdec2,fg+:#ffc89e \
+--color=hl:#ffac70,hl+:#ffac70 \
 --color=info:#967c89 \
---color=prompt:#ffb574 \
---color=pointer:#ffcf9f \
+--color=prompt:#ffac70 \
+--color=pointer:#ffc89e \
 --color=marker:#c4d89a \
 --color=spinner:#88c8be \
 --color=header:#967c89 \
