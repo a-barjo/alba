@@ -22,22 +22,22 @@
 </head>
 <body>
 <pre>
-<span class="PreProc">#import </span><span class="String"><span class="DiagnosticUnderlineError">&lt;Foundation/Foundation.h&gt;</span></span>
+<span class="PreProc">#import </span><span class="String">&lt;Foundation/Foundation.h&gt;</span>
 
-<span class="objcObjDef">@interface</span> <span class="DiagnosticUnderlineWarn">Person</span> : <span class="DiagnosticUnderlineError">NSObject</span>
-<span class="cOperator"><span class="DiagnosticUnderlineError">@</span>property</span> (<span class="Constant">nonatomic</span>, <span class="Constant">strong</span>) <span class="Type"><span class="DiagnosticUnderlineError">NSString</span></span> *name;
+<span class="objcObjDef">@interface</span> Person : NSObject
+<span class="cOperator">@property</span> (<span class="Constant">nonatomic</span>, <span class="Constant">strong</span>) <span class="Type">NSString</span> *name;
 <span class="Function">- </span>(<span class="Type">void</span>)sayHello;
 <span class="objcObjDef">@end</span>
 
 <span class="objcObjDef">@implementation</span> Person
 <span class="Function">- </span>(<span class="Type">void</span>)sayHello {
-  <span class="DiagnosticUnderlineError">NSLog</span>(<span class="String">@&quot;Hello, </span><span class="Special">%@</span><span class="String">&quot;</span>, <span class="objcHiddenArgument"><span class="DiagnosticUnderlineWarn">self</span></span><span class="DiagnosticUnderlineWarn">.name</span>);
+  NSLog(<span class="String">@&quot;Hello, </span><span class="Special">%@</span><span class="String">&quot;</span>, <span class="objcHiddenArgument">self</span>.name);
 }
 <span class="objcObjDef">@end</span>
 
 <span class="Type">int</span> main(<span class="Type">void</span>) {
   <span class="cOperator">@autoreleasepool</span> {
-    Person *p = <span class="objcMethodCall">[[Person <span class="DiagnosticUnderlineWarn">alloc</span>] <span class="DiagnosticUnderlineWarn">init</span>]</span>;
+    Person *p = <span class="objcMethodCall">[[Person alloc] init]</span>;
     <span class="objcMethodCall">[p sayHello]</span>;
   }
   <span class="Statement">return</span> <span class="Constant">0</span>;

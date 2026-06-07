@@ -24,27 +24,27 @@
 
 <span class="cppStructure">template</span> &lt;<span class="cppStructure">typename</span> T&gt;
 <span class="cppStructure">class</span> Stack {
-  std::vector&lt;T&gt; data;
+        std::vector&lt;T&gt; data;
 
 <span class="Statement">public</span>:
-  <span class="Type">void</span> push(T value) {
-    data.push_back(value);
-  }
+        <span class="Type">void</span> push(T value) {
+                data.push_back(value);
+        }
 
-  T pop() {
-    T top = data.back();
-    data.pop_back();
-    <span class="Statement">return</span> top;
-  }
+        T pop() {
+                T top = data.back();
+                data.pop_back();
+                <span class="Statement">return</span> top;
+        }
 };
 
 <span class="Type">int</span> main() {
-  Stack&lt;<span class="Type">int</span>&gt; s;
-  s.push(<span class="Constant">42</span>);
-  s.push(<span class="Constant">7</span>);
-  std::cout &lt;&lt; s.pop() &lt;&lt; std::endl;
+        Stack&lt;<span class="Type">int</span>&gt; s;
+        s.push(<span class="Constant">42</span>);
+        s.push(<span class="Constant">7</span>);
+        std::cout &lt;&lt; s.pop() &lt;&lt; std::endl;
 
-  <span class="Type">auto</span> str = <span class="cppRawStringDelimiter">R&quot;(</span><span class="String">raw string</span><span class="cppRawStringDelimiter">)&quot;</span>;
+        <span class="Type">auto</span> str = <span class="cppRawStringDelimiter">R&quot;(</span><span class="String">raw string</span><span class="cppRawStringDelimiter">)&quot;</span>;
 }
 
 </pre>

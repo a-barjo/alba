@@ -24,19 +24,19 @@
 
 <span class="Comment">// fetch user data</span>
 <span class="Keyword">async</span> <span class="Keyword">function</span> loadUser<span class="javaScriptParens">(</span>id<span class="javaScriptParens">)</span> <span class="javaScriptBraces">{</span>
-  <span class="Keyword">const</span> res = <span class="javaScriptStatement">await</span> fetch<span class="javaScriptParens">(</span><span class="String">`/api/users/</span><span class="Special">${id}</span><span class="String">`</span><span class="javaScriptParens">)</span>;
-  <span class="Statement">if</span> <span class="javaScriptParens">(</span>!res.ok<span class="javaScriptParens">)</span> <span class="Statement">throw</span> <span class="javaScriptOperator">new</span> Error<span class="javaScriptParens">(</span><span class="String">&quot;fetch failed&quot;</span><span class="javaScriptParens">)</span>;
+        <span class="Keyword">const</span> res = <span class="javaScriptStatement">await</span> fetch<span class="javaScriptParens">(</span><span class="String">`/api/users/</span><span class="Special">${id}</span><span class="String">`</span><span class="javaScriptParens">)</span>;
+        <span class="Statement">if</span> <span class="javaScriptParens">(</span>!res.ok<span class="javaScriptParens">)</span> <span class="Statement">throw</span> <span class="javaScriptOperator">new</span> Error<span class="javaScriptParens">(</span><span class="String">&quot;fetch failed&quot;</span><span class="javaScriptParens">)</span>;
 
-  <span class="Keyword">const</span> data = <span class="javaScriptStatement">await</span> res.json<span class="javaScriptParens">()</span>;
-  <span class="javaScriptStatement">return</span> data.items.map<span class="javaScriptParens">(</span>item =&gt; item.name<span class="javaScriptParens">)</span>;
+        <span class="Keyword">const</span> data = <span class="javaScriptStatement">await</span> res.json<span class="javaScriptParens">()</span>;
+        <span class="javaScriptStatement">return</span> data.items.map<span class="javaScriptParens">(</span>item =&gt; item.name<span class="javaScriptParens">)</span>;
 <span class="javaScriptBraces">}</span>
 
 <span class="Keyword">class</span> Cache <span class="javaScriptBraces">{</span>
-  #store = <span class="javaScriptOperator">new</span> Map<span class="javaScriptParens">()</span>;
+        #store = <span class="javaScriptOperator">new</span> Map<span class="javaScriptParens">()</span>;
 
-  get<span class="javaScriptParens">(</span>key<span class="javaScriptParens">)</span> <span class="javaScriptBraces">{</span>
-    <span class="javaScriptStatement">return</span> <span class="Identifier">this</span>.#store.get<span class="javaScriptParens">(</span>key<span class="javaScriptParens">)</span>;
-  <span class="javaScriptBraces">}</span>
+        get<span class="javaScriptParens">(</span>key<span class="javaScriptParens">)</span> <span class="javaScriptBraces">{</span>
+                <span class="javaScriptStatement">return</span> <span class="Identifier">this</span>.#store.get<span class="javaScriptParens">(</span>key<span class="javaScriptParens">)</span>;
+        <span class="javaScriptBraces">}</span>
 <span class="javaScriptBraces">}</span>
 
 </pre>

@@ -484,6 +484,7 @@ vim.api.nvim_set_hl(0, "rubySymbol", { fg = vim.g.AlbaProperty })
 
 vim.api.nvim_set_hl(0, "rustArrowCharacter", { fg = vim.g.AlbaStorage })
 vim.api.nvim_set_hl(0, "rustAttribute", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "rustCommentLineDoc", { fg = vim.g.AlbaStorage })
 vim.api.nvim_set_hl(0, "rustDerive", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "rustDynKeyword", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "rustEnumVariant", { fg = vim.g.AlbaProperty })

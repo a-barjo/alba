@@ -1,3 +1,31 @@
+@font-face {
+  font-family: 'AdwaitaMono Nerd Font';
+  src: url('fonts/AdwaitaMonoNerdFont-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'AdwaitaMono Nerd Font';
+  src: url('fonts/AdwaitaMonoNerdFont-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'AdwaitaMono Nerd Font';
+  src: url('fonts/AdwaitaMonoNerdFont-Italic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'AdwaitaMono Nerd Font';
+  src: url('fonts/AdwaitaMonoNerdFont-BoldItalic.ttf') format('truetype');
+  font-weight: bold;
+  font-style: italic;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -7,8 +35,8 @@
 body {
   background-color: #0e070f;
   color: #ffdec2;
-  font-family: monospace;
-  font-weight: 500;
+  font-family: 'AdwaitaMono Nerd Font', monospace;
+  font-weight: 700;
   padding: 2rem;
   display: flex;
   flex-direction: column;
@@ -36,14 +64,13 @@ h1 {
 }
 
 .swatch {
-  width: 8rem;
-  height: 8rem;
+  width: 4rem;
+  height: 4rem;
   border-radius: 0.5rem;
   display: flex;
   align-items: flex-end;
   justify-content: flex-start;
-  padding: 0.5rem;
-  font-size: 1rem;
+  padding: 0.3rem;
   text-align: center;
   position: relative;
 }
@@ -51,9 +78,9 @@ h1 {
 .swatch span {
   background: #0e070f54;
   color: #ffffff;
-  padding: 0.2rem 0.5rem;
+  padding: 0.1rem 0.3rem;
   border-radius: 0.3rem;
-  font-size: 0.85rem;
+  font-size: 0.6rem;
 }
 
 .grey1  { background-color: #160f1a; }

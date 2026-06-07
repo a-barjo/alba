@@ -37,7 +37,7 @@ func main() {
 		if err != nil {
 			return err
 		}
-		if d.IsDir() || !strings.Contains(d.Name(), ".template") {
+		if d.IsDir() {
 			return nil
 		}
 
@@ -50,6 +50,17 @@ func main() {
 		base := stripTemplate(d.Name())
 		outputName := filepath.Join(dir, base)
 		outputPath := filepath.Join(root, "dist", outputName)
+
+		if !strings.Contains(d.Name(), ".template") {
+			data, err := os.ReadFile(path)
+			if err != nil {
+				return err
+			}
+			if err := os.MkdirAll(filepath.Dir(outputPath), 0755); err != nil {
+				return err
+			}
+			return os.WriteFile(outputPath, data, 0644)
+		}
 
 		template, err := os.ReadFile(path)
 		if err != nil {

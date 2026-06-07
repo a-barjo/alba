@@ -1,2 +1,2 @@
 #!/bin/sh
-cd "$(dirname "$0")" && go run ./src/build/
+cd "$(dirname "$0")" && go run ./src/build/ "$@"

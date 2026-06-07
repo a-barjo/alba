@@ -92,9 +92,18 @@ func processSnippet(lang, snippetFilename, snippetPath, outputDir string) error 
 		ft = mapped
 	}
 
+	tmpInit := filepath.Join(os.TempDir(), "alba-init-"+snippetFilename+".lua")
+	initContent := []byte(`vim.cmd("packadd nvim.tohtml")
+vim.cmd("colorscheme alba")
+vim.cmd("syntax on")
+`)
+	if err := os.WriteFile(tmpInit, initContent, 0644); err != nil {
+		return fmt.Errorf("writing temp init: %w", err)
+	}
+	defer os.Remove(tmpInit)
+
 	cmd := exec.Command("nvim", "--headless",
-		"+packadd nvim.tohtml",
-		"+colorscheme alba",
+		"-u", tmpInit,
 		"+set ft="+ft,
 		"+TOhtml",
 		"+wq! "+tmpOutput,
