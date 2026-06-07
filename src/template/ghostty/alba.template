@@ -1,7 +1,7 @@
 background = {{ALBA_BLACK}}
 foreground = {{ALBA_HAZE}}
 
-palette = 0={{ALBA_GREY3}}
+palette = 0={{ALBA_GREY2}}
 palette = 1={{ALBA_ROUGE}}
 palette = 2={{ALBA_GREEN}}
 palette = 3={{ALBA_LUZ}}

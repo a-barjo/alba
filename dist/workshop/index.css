@@ -8,6 +8,7 @@ body {
   background-color: #0e070f;
   color: #ffdec2;
   font-family: monospace;
+  font-weight: 500;
   padding: 2rem;
   display: flex;
   flex-direction: column;
@@ -73,7 +74,7 @@ h1 {
 .luz    { background-color: #ffd285; }
 .haze   { background-color: #ffdec2; }
 
-.ansi-0  { background-color: #463046; }
+.ansi-0  { background-color: #241826; }
 .ansi-1  { background-color: #f99880; }
 .ansi-2  { background-color: #c4d89a; }
 .ansi-3  { background-color: #ffd285; }

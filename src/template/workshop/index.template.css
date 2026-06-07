@@ -8,6 +8,7 @@ body {
   background-color: {{ALBA_BLACK}};
   color: {{ALBA_HAZE}};
   font-family: monospace;
+  font-weight: 500;
   padding: 2rem;
   display: flex;
   flex-direction: column;
@@ -73,7 +74,7 @@ h1 {
 .luz    { background-color: {{ALBA_LUZ}}; }
 .haze   { background-color: {{ALBA_HAZE}}; }
 
-.ansi-0  { background-color: {{ALBA_GREY3}}; }
+.ansi-0  { background-color: {{ALBA_GREY2}}; }
 .ansi-1  { background-color: {{ALBA_ROUGE}}; }
 .ansi-2  { background-color: {{ALBA_GREEN}}; }
 .ansi-3  { background-color: {{ALBA_LUZ}}; }
