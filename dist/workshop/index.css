@@ -90,7 +90,7 @@ h1 {
 }
 
 .swatch span {
-  background: #0e070f54;
+  background: #0e070f66;
   color: #ffffff;
   padding: 0.1rem 0.3rem;
   border-radius: 0.3rem;
@@ -110,7 +110,7 @@ h1 {
 .pink   { background-color: #fbb1cd; }
 .rouge  { background-color: #f99880; }
 .coral  { background-color: #ffc0bd; }
-.orange { background-color: #ffac70; }
+.orange { background-color: #ffb27a; }
 .peach  { background-color: #ffc89e; }
 .luz    { background-color: #ffd285; }
 .haze   { background-color: #ffdec2; }
@@ -119,7 +119,7 @@ h1 {
 .ansi-1  { background-color: #f99880; }
 .ansi-2  { background-color: #c4d89a; }
 .ansi-3  { background-color: #ffd285; }
-.ansi-4  { background-color: #ffac70; }
+.ansi-4  { background-color: #ffb27a; }
 .ansi-5  { background-color: #ffc89e; }
 .ansi-6  { background-color: #ffdec2; }
 .ansi-7  { background-color: #ffffff; }

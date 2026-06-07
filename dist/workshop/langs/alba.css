@@ -81,7 +81,7 @@ pre {
 
 /* @keyword, @keyword.conditional, @keyword.repeat, @keyword.exception, @keyword.return,
    @keyword.function, @keyword.coroutine, @keyword.operator, @label → Keyword/Statement → ORANGE */
-.hl-keyword  { color: #ffac70; }
+.hl-keyword  { color: #ffb27a; }
 
 /* @type, @type.builtin, @type.definition, @keyword.type → Type → PINK */
 .hl-type     { color: #fbb1cd; }
@@ -117,7 +117,7 @@ pre {
 .hl-module   { color: #ffc0bd; }          /* @module → Identifier → CORAL */
 .hl-attribute { color: #ffc0bd; }         /* @attribute → Macro/PreProc → CORAL */
 .hl-operator { color: #ffdec2; }           /* @operator → Operator → HAZE */
-.hl-label    { color: #ffac70; }         /* @label → Label/Statement → ORANGE */
+.hl-label    { color: #ffb27a; }         /* @label → Label/Statement → ORANGE */
 .hl-number   { color: #ffd285; }            /* @number → Constant → LUZ */
 .hl-boolean  { color: #ffd285; }            /* @boolean → Constant → LUZ */
 .hl-white    { color: #ffffff; }
