@@ -3,31 +3,31 @@ vim.cmd.highlight("clear")
 
 vim.g.colors_name = "alba"
 
-vim.g.AlbaGrey1 = "#160f1a"
-vim.g.AlbaGrey2 = "#241826"
-vim.g.AlbaGrey3 = "#463046"
-vim.g.AlbaGrey4 = "#5f435a"
-vim.g.AlbaGrey5 = "#7a5b70"
-vim.g.AlbaGrey6 = "#987a89"
-vim.g.AlbaGrey7 = "#b7a4aa"
-vim.g.AlbaGrey8 = "#dfd7d9"
+vim.g.AlbaGrey1 = "#161118"
+vim.g.AlbaGrey2 = "#261e29"
+vim.g.AlbaGrey3 = "#2b232f"
+vim.g.AlbaGrey4 = "#392e3d"
+vim.g.AlbaGrey5 = "#4f4054"
+vim.g.AlbaGrey6 = "#67556d"
+vim.g.AlbaGrey7 = "#8a7490"
+vim.g.AlbaGrey8 = "#b2a5b6"
 
-vim.g.AlbaCoral = "#ffc0bd"
-vim.g.AlbaDusk = "#dbbcf0"
-vim.g.AlbaHaze = "#ffdec2"
-vim.g.AlbaLuz = "#ffd285"
-vim.g.AlbaOrange = "#ffb27a"
-vim.g.AlbaPeach = "#ffc89e"
-vim.g.AlbaPink = "#fbb1cd"
-vim.g.AlbaRouge = "#f99880"
+vim.g.AlbaCoral = "#ffb6a3"
+vim.g.AlbaDusk = "#d6b5ed"
+vim.g.AlbaHaze = "#ffe1cc"
+vim.g.AlbaLuz = "#ffcd75"
+vim.g.AlbaOrange = "#f19b65"
+vim.g.AlbaPeach = "#ffcda3"
+vim.g.AlbaPink = "#f8aac7"
+vim.g.AlbaRouge = "#f9957b"
 
-vim.g.AlbaBlack = "#0e0a10"
+vim.g.AlbaBlack = "#0d0b0f"
 vim.g.AlbaRed = vim.g.AlbaRouge
-vim.g.AlbaGreen = "#c4d89a"
+vim.g.AlbaGreen = "#c5d89c"
 vim.g.AlbaYellow = vim.g.AlbaLuz
-vim.g.AlbaBlue = "#a0c8e8"
+vim.g.AlbaBlue = "#a1c8e8"
 vim.g.AlbaMagenta = vim.g.AlbaDusk
-vim.g.AlbaCyan = "#88c8be"
+vim.g.AlbaCyan = "#88c8bf"
 vim.g.AlbaWhite = "#ffffff"
 
 -- Editor
@@ -65,13 +65,14 @@ vim.api.nvim_set_hl(0, "GitSignsAdd", { fg = vim.g.AlbaGreen, bg = vim.g.AlbaBla
 vim.api.nvim_set_hl(0, "GitSignsChange", { fg = vim.g.AlbaGrey5, bg = vim.g.AlbaBlack })
 vim.api.nvim_set_hl(0, "GitSignsDelete", { fg = vim.g.AlbaRouge, bg = vim.g.AlbaBlack })
 vim.api.nvim_set_hl(0, "IncSearch", { fg = vim.g.AlbaBlack, bg = vim.g.AlbaLuz })
-vim.api.nvim_set_hl(0, "LineNr", { fg = vim.g.AlbaGrey3, bg = vim.g.AlbaBlack })
-vim.api.nvim_set_hl(0, "MatchParen", { bg = vim.g.AlbaGrey4, fg = vim.g.AlbaHaze })
+vim.api.nvim_set_hl(0, "LineNr", { fg = vim.g.AlbaGrey4, bg = vim.g.AlbaBlack })
+vim.api.nvim_set_hl(0, "MatchParen", { bg = vim.g.AlbaGrey4, fg = vim.g.AlbaLuz })
+vim.api.nvim_set_hl(0, "ModeMsg", { bg = vim.g.AlbaWhite })
 vim.api.nvim_set_hl(0, "ModeMsg", { fg = vim.g.AlbaHaze })
 vim.api.nvim_set_hl(0, "MoreMsg", { fg = vim.g.AlbaPeach })
 vim.api.nvim_set_hl(0, "MoreMsg", { fg = vim.g.AlbaPink })
-vim.api.nvim_set_hl(0, "MsgArea", { fg = vim.g.AlbaGrey8 })
-vim.api.nvim_set_hl(0, "NonText", { fg = vim.g.AlbaGrey5, italic = true })
+vim.api.nvim_set_hl(0, "MsgArea", { fg = vim.g.AlbaPeach })
+vim.api.nvim_set_hl(0, "NonText", { fg = vim.g.AlbaGrey4, italic = true })
 vim.api.nvim_set_hl(0, "Normal", { fg = vim.g.AlbaHaze, bg = vim.g.AlbaBlack })
 vim.api.nvim_set_hl(0, "NormalFloat", { fg = vim.g.AlbaHaze, bg = vim.g.AlbaBlack })
 vim.api.nvim_set_hl(0, "Pmenu", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaGrey1 })
@@ -110,21 +111,22 @@ vim.g.AlbaFunction = vim.g.AlbaRouge
 vim.g.AlbaKeyword = vim.g.AlbaOrange
 vim.g.AlbaMisc = vim.g.AlbaDusk
 vim.g.AlbaProperty = vim.g.AlbaCoral
+vim.g.AlbaPunctuation = vim.g.AlbaGrey7
 vim.g.AlbaStorage = vim.g.AlbaGrey7
 vim.g.AlbaString = vim.g.AlbaPeach
 vim.g.AlbaType = vim.g.AlbaPink
 vim.g.AlbaVariable = vim.g.AlbaHaze
 
 vim.api.nvim_set_hl(0, "@constant", { fg = vim.g.AlbaConstant })
-vim.api.nvim_set_hl(0, "@punctuation", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "@punctuation", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "@variable", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "Constant", { fg = vim.g.AlbaConstant })
-vim.api.nvim_set_hl(0, "Delimiter", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "Delimiter", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "Float", { fg = vim.g.AlbaConstant })
 vim.api.nvim_set_hl(0, "Function", { fg = vim.g.AlbaFunction })
 vim.api.nvim_set_hl(0, "Identifier", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "Keyword", { fg = vim.g.AlbaKeyword })
-vim.api.nvim_set_hl(0, "Operator", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "Operator", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "PreProc", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "Question", { fg = vim.g.AlbaString })
 vim.api.nvim_set_hl(0, "Quote", { fg = vim.g.AlbaString })
@@ -146,7 +148,7 @@ vim.api.nvim_set_hl(0, "netrwClassify", { fg = vim.g.AlbaProperty })
 
 -- Ada
 
-vim.api.nvim_set_hl(0, "adaAssignment", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "adaAssignment", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "adaAttribute", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "adaBegin", { fg = vim.g.AlbaKeyword })
 vim.api.nvim_set_hl(0, "adaInc", { fg = vim.g.AlbaProperty })
@@ -180,7 +182,7 @@ vim.api.nvim_set_hl(0, "cTypedef", { fg = vim.g.AlbaMisc })
 
 -- Clojure
 
-vim.api.nvim_set_hl(0, "clojureParen", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "clojureParen", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "clojureDefine", { fg = vim.g.AlbaKeyword })
 
 
@@ -356,13 +358,19 @@ vim.api.nvim_set_hl(0, "juliaOperator", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "juliaStringVarDelim", { fg = vim.g.AlbaMisc })
 
 
+-- JSON
+
+vim.api.nvim_set_hl(0, "jsonNoise", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "jsonKeywordMatch", { fg = vim.g.AlbaPunctuation })
+
+
 -- Kotlin
 
 vim.api.nvim_set_hl(0, "ktArrow", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "ktComplexInterpolationBrace", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "ktConditional", { fg = vim.g.AlbaKeyword })
 vim.api.nvim_set_hl(0, "ktModifier", { fg = vim.g.AlbaMisc })
-vim.api.nvim_set_hl(0, "ktOperator", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "ktOperator", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "ktSimpleInterpolation", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "ktStructure", { fg = vim.g.AlbaKeyword })
 
@@ -375,7 +383,8 @@ vim.api.nvim_set_hl(0, "@constructor.lua", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "@function.builtin.lua", { fg = vim.g.AlbaFunction })
 vim.api.nvim_set_hl(0, "@module.builtin.lua", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "@module.builtin.lua", { fg = vim.g.AlbaVariable })
-vim.api.nvim_set_hl(0, "@punctuation.bracket.lua", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "@operator.lua", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "@punctuation.bracket.lua", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "@variable.member.lua", { fg = vim.g.AlbaProperty })
 
 
@@ -408,7 +417,7 @@ vim.api.nvim_set_hl(0, "ocamlModPath", { fg = vim.g.AlbaMisc })
 -- Odin
 
 vim.api.nvim_set_hl(0, "odinMacro", { fg = vim.g.AlbaMisc })
-vim.api.nvim_set_hl(0, "odinOperator", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "odinOperator", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "odinProcedure", { fg = vim.g.AlbaVariable })
 
 
@@ -421,10 +430,10 @@ vim.api.nvim_set_hl(0, "pascalPredefined", { fg = vim.g.AlbaProperty })
 
 -- Perl
 
-vim.api.nvim_set_hl(0, "perlConditional", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "perlConditional", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "perlMatchStartEnd", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "perlOperator", { fg = vim.g.AlbaKeyword })
-vim.api.nvim_set_hl(0, "perlSharpBang", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "perlSharpBang", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "perlStatementInclude", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "perlStatementList", { fg = vim.g.AlbaFunction })
 vim.api.nvim_set_hl(0, "perlStatementRegexp", { fg = vim.g.AlbaFunction })
@@ -461,7 +470,7 @@ vim.api.nvim_set_hl(0, "ps1Cmdlet", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "ps1Exception", { fg = vim.g.AlbaFunction })
 vim.api.nvim_set_hl(0, "ps1Function", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "ps1Label", { fg = vim.g.AlbaProperty })
-vim.api.nvim_set_hl(0, "ps1Operator", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "ps1Operator", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "ps1Variable", { fg = vim.g.AlbaProperty })
 
 
@@ -474,7 +483,7 @@ vim.api.nvim_set_hl(0, "pythonClassVar", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "pythonDecorator", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "pythonDecoratorName", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "pythonFunction", { fg = vim.g.AlbaVariable })
-vim.api.nvim_set_hl(0, "pythonOperator", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "pythonOperator", { fg = vim.g.AlbaPunctuation })
 
 
 -- Ruby
@@ -496,18 +505,19 @@ vim.api.nvim_set_hl(0, "rubySymbol", { fg = vim.g.AlbaProperty })
 
 -- Rust
 
-vim.api.nvim_set_hl(0, "rustArrowCharacter", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "rustArrowCharacter", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "rustAttribute", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "rustCommentLineDoc", { fg = vim.g.AlbaStorage })
 vim.api.nvim_set_hl(0, "rustDerive", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "rustDynKeyword", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "rustEnumVariant", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "rustFoldBraces", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "rustFuncName", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "rustIdentifier", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "rustMacro", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "rustModPath", { fg = vim.g.AlbaString })
-vim.api.nvim_set_hl(0, "rustModPathSep", { fg = vim.g.AlbaStorage })
-vim.api.nvim_set_hl(0, "rustOperator", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "rustModPathSep", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "rustOperator", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "rustSelf", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "rustSigil", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "rustStorage", { fg = vim.g.AlbaProperty })
@@ -524,8 +534,8 @@ vim.api.nvim_set_hl(0, "scalaKeywordModifier", { fg = vim.g.AlbaStorage })
 vim.api.nvim_set_hl(0, "scalaNameDefinition", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "scalaOperator", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "scalaSpecial", { fg = vim.g.AlbaStorage })
-vim.api.nvim_set_hl(0, "scalaSquareBracketsBrackets", { fg = vim.g.AlbaStorage })
-vim.api.nvim_set_hl(0, "scalaTypeOperator", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "scalaSquareBracketsBrackets", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "scalaTypeOperator", { fg = vim.g.AlbaPunctuation })
 
 
 -- Shell
@@ -571,7 +581,7 @@ vim.api.nvim_set_hl(0, "shVariable", { fg = vim.g.AlbaVariable })
 
 vim.api.nvim_set_hl(0, "solContract", { fg = vim.g.AlbaKeyword })
 vim.api.nvim_set_hl(0, "solContractName", { fg = vim.g.AlbaVariable })
-vim.api.nvim_set_hl(0, "solOperator", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "solOperator", { fg = vim.g.AlbaPunctuation })
 
 
 -- SQL
@@ -588,7 +598,6 @@ vim.api.nvim_set_hl(0, "swiftDefinitionModifier", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "swiftFuncDefinition", { fg = vim.g.AlbaKeyword })
 vim.api.nvim_set_hl(0, "swiftImplicitVarName", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "swiftImportModule", { fg = vim.g.AlbaString })
-vim.api.nvim_set_hl(0, "swiftOperator", { fg = vim.g.AlbaStorage })
 vim.api.nvim_set_hl(0, "swiftOperator", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "swiftTypeDeclaration", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "swiftTypeDefinition", { fg = vim.g.AlbaKeyword })
@@ -605,39 +614,57 @@ vim.api.nvim_set_hl(0, "tsxCloseString", { link = "htmlTag" })
 
 -- TypeScript
 
+vim.api.nvim_set_hl(0, "@lsp.mod.defaultLibrary", { fg = vim.g.AlbaType })
+vim.api.nvim_set_hl(0, "@lsp.typemod.member.defaultLibrary", { fg = vim.g.AlbaFunction })
 vim.api.nvim_set_hl(0, "typescriptAliasDeclaration", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "typescriptArrowFunc", { fg = vim.g.AlbaMisc })
-vim.api.nvim_set_hl(0, "typescriptAsyncFuncKeyword", { fg = vim.g.AlbaKeyword })
-vim.api.nvim_set_hl(0, "typescriptBraces", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "typescriptAssign", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "typescriptAsyncFuncKeyword", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "typescriptBinaryOp", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "typescriptBraces", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "typescriptCall", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "typescriptCastKeyword", { fg = vim.g.AlbaMisc })
-vim.api.nvim_set_hl(0, "typescriptClassExtends", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "typescriptClassExtends", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "typescriptClassName", { fg = vim.g.AlbaVariable })
-vim.api.nvim_set_hl(0, "typescriptConstraint", { fg = vim.g.AlbaProperty })
-vim.api.nvim_set_hl(0, "typescriptDestructureVariable", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "typescriptConstraint", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "typescriptDestructureComma", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "typescriptDocNotation", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "typescriptDocTags", { fg = vim.g.AlbaProperty })
-vim.api.nvim_set_hl(0, "typescriptEndColons", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "typescriptDotNotation", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "typescriptEndColons", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "typescriptExceptions", { fg = vim.g.AlbaKeyword })
 vim.api.nvim_set_hl(0, "typescriptFuncCallArg", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "typescriptFuncName", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "typescriptFuncType", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "typescriptFuncTypeArrow", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "typescriptGlobal", { fg = vim.g.AlbaType })
+vim.api.nvim_set_hl(0, "typescriptGlobalConsoleDot", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "typescriptGlobalConsoleDot", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "typescriptGlobalObjectDot", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "typescriptIdentifier", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "typescriptIdentifierName", { fg = vim.g.AlbaProperty })
-vim.api.nvim_set_hl(0, "typescriptInterfaceExtends", { fg = vim.g.AlbaProperty })
+vim.api.nvim_set_hl(0, "typescriptInterfaceExtends", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "typescriptInterfaceName", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "typescriptKeywordOp", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "typescriptMember", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "typescriptMemberOptionality", { fg = vim.g.AlbaMisc })
-vim.api.nvim_set_hl(0, "typescriptOperator", { fg = vim.g.AlbaStorage })
-vim.api.nvim_set_hl(0, "typescriptProperty", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "typescriptObjectColon", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "typescriptObjectSpread", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "typescriptOperator", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "typescriptParens", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "typescriptProperty", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "typescriptReadonlyModifier", { fg = vim.g.AlbaStorage })
 vim.api.nvim_set_hl(0, "typescriptRegexpString", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "typescriptRestOrSpread", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "typescriptStringProperty", { fg = vim.g.AlbaString })
 vim.api.nvim_set_hl(0, "typescriptTemplateSB", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "typescriptTernary", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "typescriptTernaryOp", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "typescriptTypeAnnotation", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "typescriptTypeBracket", { fg = vim.g.AlbaPunctuation })
+vim.api.nvim_set_hl(0, "typescriptTypeBrackets", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "typescriptTypeReference", { fg = vim.g.AlbaType })
+vim.api.nvim_set_hl(0, "typescriptUnaryOp", { fg = vim.g.AlbaPunctuation })
 
 -- TypeScript regexp
 
@@ -763,14 +790,14 @@ vim.api.nvim_set_hl(0, "typescriptObjectLabel", { fg = vim.g.AlbaProperty })
 
 -- Vim script
 
-vim.api.nvim_set_hl(0, "vimFunctionBang", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "vimFunctionBang", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "vimSpecfile", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "vimUserFunc", { fg = vim.g.AlbaFunction })
 
 
 -- YAML
 
-vim.api.nvim_set_hl(0, "yamlBlockMappingDelimiter", { fg = vim.g.AlbaStorage })
+vim.api.nvim_set_hl(0, "yamlBlockMappingDelimiter", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "yamlBlockMappingKey", { fg = vim.g.AlbaKeyword })
 
 

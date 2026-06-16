@@ -47,8 +47,8 @@
 }
 
 body {
-  background-color: #0e0a10;
-  color: #ffdec2;
+  background-color: #0d0b0f;
+  color: #ffe1cc;
   font-family: 'Roboto Mono', monospace;
   font-weight: 500;
   padding: 2rem;
@@ -68,56 +68,56 @@ pre {
 }
 
 /* @comment → Comment → GREY6 italic */
-.hl-comment  { color: #987a89; font-style: italic; }
+.hl-comment  { color: #67556d; font-style: italic; }
 
 /* @string, @string.documentation, @string.regexp → String → PEACH */
-.hl-string   { color: #ffc89e; }
+.hl-string   { color: #ffcda3; }
 
 /* @constant, @number, @boolean, @character → Constant → LUZ */
-.hl-constant { color: #ffd285; }
+.hl-constant { color: #ffcd75; }
 
 /* @function, @function.call, @function.method, @function.method.call → Function → ROUGE */
-.hl-function { color: #f99880; }
+.hl-function { color: #f9957b; }
 
 /* @keyword, @keyword.conditional, @keyword.repeat, @keyword.exception, @keyword.return,
    @keyword.function, @keyword.coroutine, @keyword.operator, @label → Keyword/Statement → ORANGE */
-.hl-keyword  { color: #ffb27a; }
+.hl-keyword  { color: #f19b65; }
 
 /* @type, @type.builtin, @type.definition, @keyword.type → Type → PINK */
-.hl-type     { color: #fbb1cd; }
+.hl-type     { color: #f8aac7; }
 
 /* @property, @variable.parameter, @variable.member, @keyword.import,
    @keyword.directive, @constant.macro, @function.macro, @attribute,
    @module → Identifier/PreProc → CORAL */
-.hl-property { color: #ffc0bd; }
+.hl-property { color: #ffb6a3; }
 
 /* @constructor, @function.builtin, @constant.builtin, @attribute.builtin,
    @string.escape, @string.special, @character.special, @tag,
    @tag.builtin, @keyword.debug → Special → DUSK */
-.hl-misc     { color: #dbbcf0; }
+.hl-misc     { color: #d6b5ed; }
 
 /* @variable, @variable.builtin, @punctuation.*, @operator → AlbaVariable → HAZE */
-.hl-variable { color: #ffdec2; }
+.hl-variable { color: #ffe1cc; }
 
 /* AlbaStorage (= AlbaGrey7) → used by many language-specific groups */
-.hl-storage  { color: #b7a4aa; }
+.hl-storage  { color: #8a7490; }
 
 /* @diff.plus → diffAdded → GREEN */
-.hl-green    { color: #c4d89a; }
+.hl-green    { color: #c5d89c; }
 
 /* Extra aliases for readability */
-.hl-tag      { color: #dbbcf0; }           /* @tag → Special → DUSK */
-.hl-tag-attr { color: #ffc0bd; }          /* @tag.attribute → Identifier → CORAL */
-.hl-tag-delim { color: #ffdec2; }          /* @tag.delimiter → Operator → HAZE */
-.hl-constructor { color: #dbbcf0; }        /* @constructor → Special → DUSK */
-.hl-builtin  { color: #dbbcf0; }           /* @*.builtin → Special → DUSK */
-.hl-escape   { color: #dbbcf0; }           /* @string.escape → Special -> DUSK */
-.hl-param    { color: #ffc0bd; }          /* @variable.parameter → Identifier → CORAL */
-.hl-member   { color: #ffc0bd; }          /* @variable.member → Identifier → CORAL */
-.hl-module   { color: #ffc0bd; }          /* @module → Identifier → CORAL */
-.hl-attribute { color: #ffc0bd; }         /* @attribute → Macro/PreProc → CORAL */
-.hl-operator { color: #ffdec2; }           /* @operator → Operator → HAZE */
-.hl-label    { color: #ffb27a; }         /* @label → Label/Statement → ORANGE */
-.hl-number   { color: #ffd285; }            /* @number → Constant → LUZ */
-.hl-boolean  { color: #ffd285; }            /* @boolean → Constant → LUZ */
+.hl-tag      { color: #d6b5ed; }           /* @tag → Special → DUSK */
+.hl-tag-attr { color: #ffb6a3; }          /* @tag.attribute → Identifier → CORAL */
+.hl-tag-delim { color: #ffe1cc; }          /* @tag.delimiter → Operator → HAZE */
+.hl-constructor { color: #d6b5ed; }        /* @constructor → Special → DUSK */
+.hl-builtin  { color: #d6b5ed; }           /* @*.builtin → Special → DUSK */
+.hl-escape   { color: #d6b5ed; }           /* @string.escape → Special -> DUSK */
+.hl-param    { color: #ffb6a3; }          /* @variable.parameter → Identifier → CORAL */
+.hl-member   { color: #ffb6a3; }          /* @variable.member → Identifier → CORAL */
+.hl-module   { color: #ffb6a3; }          /* @module → Identifier → CORAL */
+.hl-attribute { color: #ffb6a3; }         /* @attribute → Macro/PreProc → CORAL */
+.hl-operator { color: #ffe1cc; }           /* @operator → Operator → HAZE */
+.hl-label    { color: #f19b65; }         /* @label → Label/Statement → ORANGE */
+.hl-number   { color: #ffcd75; }            /* @number → Constant → LUZ */
+.hl-boolean  { color: #ffcd75; }            /* @boolean → Constant → LUZ */
 .hl-white    { color: #ffffff; }

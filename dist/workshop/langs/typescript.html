@@ -7,23 +7,26 @@
 
 <link rel="stylesheet" href="alba.css">
 <style>
-.Keyword { color: #ffb27a }
-.typescriptInterfaceName { color: #ffdec2 }
-.typescriptBraces { color: #ffdec2 }
-.typescriptMember { color: #ffc0bd }
-.Type { color: #fbb1cd }
-.typescriptEndColons { color: #ffdec2 }
-.typescriptInterfaceExtends { color: #ffc0bd }
-.String { color: #ffc89e }
-.Operator { color: #ffdec2 }
-.typescriptAliasDeclaration { color: #ffdec2 }
-.typescriptTypeReference { color: #fbb1cd }
-.typescriptFuncName { color: #ffdec2 }
-.Identifier { color: #ffc0bd }
-.typescriptConstraint { color: #ffc0bd }
-.Normal { color: #ffdec2 }
-.typescriptCall { color: #ffdec2 }
-.Statement { color: #ffb27a }
+.Keyword { color: #f19b65 }
+.typescriptInterfaceName { color: #ffe1cc }
+.typescriptBraces { color: #8a7490 }
+.typescriptMember { color: #ffb6a3 }
+.typescriptTypeAnnotation { color: #8a7490 }
+.Type { color: #f8aac7 }
+.typescriptEndColons { color: #8a7490 }
+.typescriptInterfaceExtends { color: #d6b5ed }
+.String { color: #ffcda3 }
+.Operator { color: #8a7490 }
+.typescriptAliasDeclaration { color: #ffe1cc }
+.typescriptTypeReference { color: #f8aac7 }
+.typescriptFuncName { color: #ffe1cc }
+.typescriptTypeBrackets { color: #8a7490 }
+.Identifier { color: #ffb6a3 }
+.typescriptConstraint { color: #d6b5ed }
+.typescriptParens { color: #8a7490 }
+.typescriptCall { color: #ffe1cc }
+.Statement { color: #f19b65 }
+.typescriptDotNotation { color: #8a7490 }
 </style>
 </head>
 <body>
@@ -44,8 +47,8 @@
 
 <span class="Keyword">type</span><span class="Operator"> </span><span class="typescriptAliasDeclaration">Pet </span><span class="Operator">=</span> <span class="typescriptTypeReference">Dog</span> <span class="Operator">|</span> <span class="typescriptTypeReference">Cat</span>;
 
-<span class="Keyword">function</span> <span class="typescriptFuncName">speak</span><span class="typescriptTypeBrackets">&lt;</span><span class="Identifier">T</span><span class="typescriptGenericCall"> </span><span class="typescriptConstraint">extends</span><span class="typescriptGenericCall"> </span><span class="typescriptTypeReference">Pet</span><span class="typescriptTypeBrackets">&gt;</span><span class="Normal">(</span><span class="typescriptCall">pet</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptCall"> </span><span class="typescriptTypeReference">T</span><span class="Normal">)</span><span class="typescriptTypeAnnotation">:</span> <span class="Type">string</span> <span class="typescriptBraces">{</span>
-<span class="typescriptBlock">  </span><span class="Statement">switch</span><span class="typescriptBlock"> </span><span class="Normal">(</span><span class="typescriptConditionalParen">pet</span><span class="typescriptDotNotation">.</span><span class="typescriptConditionalParen">kind</span><span class="Normal">)</span><span class="typescriptBlock"> </span><span class="typescriptBraces">{</span>
+<span class="Keyword">function</span> <span class="typescriptFuncName">speak</span><span class="typescriptTypeBrackets">&lt;</span><span class="Identifier">T</span><span class="typescriptGenericCall"> </span><span class="typescriptConstraint">extends</span><span class="typescriptGenericCall"> </span><span class="typescriptTypeReference">Pet</span><span class="typescriptTypeBrackets">&gt;</span><span class="typescriptParens">(</span><span class="typescriptCall">pet</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptCall"> </span><span class="typescriptTypeReference">T</span><span class="typescriptParens">)</span><span class="typescriptTypeAnnotation">:</span> <span class="Type">string</span> <span class="typescriptBraces">{</span>
+<span class="typescriptBlock">  </span><span class="Statement">switch</span><span class="typescriptBlock"> </span><span class="typescriptParens">(</span><span class="typescriptConditionalParen">pet</span><span class="typescriptDotNotation">.</span><span class="typescriptConditionalParen">kind</span><span class="typescriptParens">)</span><span class="typescriptBlock"> </span><span class="typescriptBraces">{</span>
 <span class="typescriptBlock">    </span><span class="Statement">case</span><span class="typescriptBlock"> </span><span class="String">&quot;dog&quot;</span><span class="typescriptBlock">:</span>
 <span class="typescriptBlock">      </span><span class="Statement">return</span><span class="typescriptBlock"> pet</span><span class="typescriptDotNotation">.</span><span class="typescriptBlock">bark;</span>
 <span class="typescriptBlock">    </span><span class="Statement">case</span><span class="typescriptBlock"> </span><span class="String">&quot;cat&quot;</span><span class="typescriptBlock">:</span>

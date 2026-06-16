@@ -7,30 +7,36 @@
 
 <link rel="stylesheet" href="alba.css">
 <style>
-.Keyword { color: #ffb27a }
-.typescriptBraces { color: #ffdec2 }
-.String { color: #ffc89e }
-.typescriptInterfaceName { color: #ffdec2 }
-.Identifier { color: #ffc0bd }
-.typescriptMember { color: #ffc0bd }
-.typescriptTypeReference { color: #fbb1cd }
-.typescriptEndColons { color: #ffdec2 }
-.Normal { color: #ffdec2 }
-.typescriptFuncType { color: #ffdec2 }
-.typescriptFuncTypeArrow { color: #dbbcf0 }
-.typescriptFuncName { color: #ffdec2 }
-.typescriptCall { color: #ffdec2 }
-.Operator { color: #ffdec2 }
-.typescriptDestructureVariable { color: #ffdec2 }
-.Type { color: #fbb1cd }
-.Constant { color: #ffd285 }
-.Statement { color: #ffb27a }
-.htmltag { color: #b7a4aa }
-.htmlTagName { color: #dbbcf0 }
-.typescriptArrayMethod { color: #f99880 }
-.typescriptArrowFunc { color: #dbbcf0 }
-.typescriptFuncCallArg { color: #ffdec2 }
-.tsxAttrib { color: #ffc0bd }
+.Keyword { color: #f19b65 }
+.typescriptBraces { color: #8a7490 }
+.String { color: #ffcda3 }
+.typescriptInterfaceName { color: #ffe1cc }
+.Identifier { color: #ffb6a3 }
+.typescriptMember { color: #ffb6a3 }
+.typescriptTypeAnnotation { color: #8a7490 }
+.typescriptTypeReference { color: #f8aac7 }
+.typescriptTypeBracket { color: #8a7490 }
+.typescriptEndColons { color: #8a7490 }
+.typescriptParens { color: #8a7490 }
+.typescriptFuncType { color: #ffe1cc }
+.typescriptFuncTypeArrow { color: #d6b5ed }
+.typescriptFuncName { color: #ffe1cc }
+.typescriptTypeBrackets { color: #8a7490 }
+.typescriptCall { color: #ffe1cc }
+.Operator { color: #8a7490 }
+.PreProc { color: #ffb6a3 }
+.typescriptDestructureComma { color: #8a7490 }
+.typescriptAssign { color: #8a7490 }
+.Type { color: #f8aac7 }
+.Constant { color: #ffcd75 }
+.Statement { color: #f19b65 }
+.htmltag { color: #8a7490 }
+.htmlTagName { color: #d6b5ed }
+.typescriptDotNotation { color: #8a7490 }
+.typescriptArrayMethod { color: #f9957b }
+.typescriptArrowFunc { color: #d6b5ed }
+.typescriptFuncCallArg { color: #ffe1cc }
+.tsxAttrib { color: #ffb6a3 }
 </style>
 </head>
 <body>
@@ -39,20 +45,20 @@
 
 <span class="Keyword">interface</span> <span class="typescriptInterfaceName">Props</span><span class="typescriptInterfaceTypeParameter">&lt;</span><span class="Identifier">T</span><span class="typescriptInterfaceTypeParameter">&gt;</span> <span class="typescriptBraces">{</span>
 <span class="typescriptObjectType">   </span><span class="typescriptMember">items</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="typescriptTypeReference">T</span><span class="typescriptTypeBracket">[]</span><span class="typescriptEndColons">;</span>
-<span class="typescriptObjectType">   </span><span class="typescriptMember">renderItem</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="Normal">(</span><span class="typescriptFuncType">item</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptFuncType"> </span><span class="typescriptTypeReference">T</span><span class="Normal">) </span><span class="typescriptFuncTypeArrow">=&gt;</span><span class="typescriptObjectType"> </span><span class="typescriptTypeReference">React.ReactNode</span><span class="typescriptEndColons">;</span>
+<span class="typescriptObjectType">   </span><span class="typescriptMember">renderItem</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptObjectType"> </span><span class="typescriptParens">(</span><span class="typescriptFuncType">item</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptFuncType"> </span><span class="typescriptTypeReference">T</span><span class="typescriptParens">) </span><span class="typescriptFuncTypeArrow">=&gt;</span><span class="typescriptObjectType"> </span><span class="typescriptTypeReference">React.ReactNode</span><span class="typescriptEndColons">;</span>
 <span class="typescriptBraces">}</span>
 
-<span class="Keyword">function</span> <span class="typescriptFuncName">List</span><span class="typescriptTypeBrackets">&lt;</span><span class="Identifier">T</span><span class="typescriptTypeBrackets">&gt;</span><span class="Normal">(</span><span class="typescriptCall">{ items</span><span class="Operator">,</span><span class="typescriptCall"> renderItem }</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptCall"> </span><span class="typescriptTypeReference">Props</span><span class="typescriptTypeBrackets">&lt;</span><span class="typescriptTypeReference">T</span><span class="typescriptTypeBrackets">&gt;</span><span class="Normal">)</span> <span class="typescriptBraces">{</span>
-<span class="typescriptBlock">   </span><span class="Keyword">const</span><span class="typescriptBlock"> </span><span class="typescriptBraces">[</span><span class="typescriptDestructureVariable">selected</span><span class="typescriptDestructureComma">,</span><span class="typescriptBlock"> </span><span class="typescriptDestructureVariable">setSelected</span><span class="typescriptBraces">]</span><span class="typescriptBlock"> </span><span class="typescriptAssign">=</span><span class="typescriptBlock"> useState</span><span class="typescriptTypeBrackets">&lt;</span><span class="typescriptTypeReference">T</span><span class="typescriptTypeArguments"> </span><span class="Operator">|</span><span class="typescriptTypeArguments"> </span><span class="Type">null</span><span class="typescriptTypeBrackets">&gt;</span><span class="Normal">(</span><span class="Constant">null</span><span class="Normal">)</span><span class="typescriptBlock">;</span>
-<span class="typescriptBlock">   </span><span class="Statement">return</span><span class="typescriptBlock"> </span><span class="Normal">(</span>
+<span class="Keyword">function</span> <span class="typescriptFuncName">List</span><span class="typescriptTypeBrackets">&lt;</span><span class="Identifier">T</span><span class="typescriptTypeBrackets">&gt;</span><span class="typescriptParens">(</span><span class="typescriptCall">{ items</span><span class="Operator">,</span><span class="typescriptCall"> renderItem }</span><span class="typescriptTypeAnnotation">:</span><span class="typescriptCall"> </span><span class="typescriptTypeReference">Props</span><span class="typescriptTypeBrackets">&lt;</span><span class="typescriptTypeReference">T</span><span class="typescriptTypeBrackets">&gt;</span><span class="typescriptParens">)</span> <span class="typescriptBraces">{</span>
+<span class="typescriptBlock">   </span><span class="Keyword">const</span><span class="typescriptBlock"> </span><span class="typescriptBraces">[</span><span class="PreProc">selected</span><span class="typescriptDestructureComma">,</span><span class="typescriptBlock"> </span><span class="PreProc">setSelected</span><span class="typescriptBraces">]</span><span class="typescriptBlock"> </span><span class="typescriptAssign">=</span><span class="typescriptBlock"> useState</span><span class="typescriptTypeBrackets">&lt;</span><span class="typescriptTypeReference">T</span><span class="typescriptTypeArguments"> </span><span class="Operator">|</span><span class="typescriptTypeArguments"> </span><span class="Type">null</span><span class="typescriptTypeBrackets">&gt;</span><span class="typescriptParens">(</span><span class="Constant">null</span><span class="typescriptParens">)</span><span class="typescriptBlock">;</span>
+<span class="typescriptBlock">   </span><span class="Statement">return</span><span class="typescriptBlock"> </span><span class="typescriptParens">(</span>
 <span class="typescriptParenExp">      </span><span class="htmltag">&lt;</span><span class="htmlTagName">ul</span><span class="htmltag">&gt;</span>
-<span class="tsxRegion">         </span><span class="typescriptBraces">{</span><span class="tsxEscapeJs">items</span><span class="typescriptDotNotation">.</span><span class="typescriptArrayMethod">map</span><span class="Normal">((</span><span class="typescriptCall">item</span><span class="Operator">,</span><span class="typescriptCall"> i</span><span class="Normal">)</span><span class="typescriptArrowFuncDef"> </span><span class="typescriptArrowFunc">=&gt;</span><span class="typescriptFuncCallArg"> </span><span class="Normal">(</span>
-<span class="typescriptParenExp">            </span><span class="htmltag">&lt;</span><span class="htmlTagName">li</span><span class="htmltag"> </span><span class="tsxAttrib">key</span><span class="tsxEqual">=</span><span class="typescriptBraces">{</span><span class="tsxEscapeJs">i</span><span class="typescriptBraces">}</span><span class="htmltag"> </span><span class="tsxAttrib">onClick</span><span class="tsxEqual">=</span><span class="typescriptBraces">{</span><span class="Normal">()</span><span class="typescriptArrowFuncDef"> </span><span class="typescriptArrowFunc">=&gt;</span><span class="tsxEscapeJs"> setSelected</span><span class="Normal">(</span><span class="typescriptFuncCallArg">item</span><span class="Normal">)</span><span class="typescriptBraces">}</span><span class="htmltag">&gt;</span>
-<span class="tsxRegion">               </span><span class="typescriptBraces">{</span><span class="tsxEscapeJs">renderItem</span><span class="Normal">(</span><span class="typescriptFuncCallArg">item</span><span class="Normal">)</span><span class="typescriptBraces">}</span>
+<span class="tsxRegion">         </span><span class="typescriptBraces">{</span><span class="tsxEscapeJs">items</span><span class="typescriptDotNotation">.</span><span class="typescriptArrayMethod">map</span><span class="typescriptParens">((</span><span class="typescriptCall">item</span><span class="Operator">,</span><span class="typescriptCall"> i</span><span class="typescriptParens">)</span><span class="typescriptArrowFuncDef"> </span><span class="typescriptArrowFunc">=&gt;</span><span class="typescriptFuncCallArg"> </span><span class="typescriptParens">(</span>
+<span class="typescriptParenExp">            </span><span class="htmltag">&lt;</span><span class="htmlTagName">li</span><span class="htmltag"> </span><span class="tsxAttrib">key</span><span class="tsxEqual">=</span><span class="typescriptBraces">{</span><span class="tsxEscapeJs">i</span><span class="typescriptBraces">}</span><span class="htmltag"> </span><span class="tsxAttrib">onClick</span><span class="tsxEqual">=</span><span class="typescriptBraces">{</span><span class="typescriptParens">()</span><span class="typescriptArrowFuncDef"> </span><span class="typescriptArrowFunc">=&gt;</span><span class="tsxEscapeJs"> setSelected</span><span class="typescriptParens">(</span><span class="typescriptFuncCallArg">item</span><span class="typescriptParens">)</span><span class="typescriptBraces">}</span><span class="htmltag">&gt;</span>
+<span class="tsxRegion">               </span><span class="typescriptBraces">{</span><span class="tsxEscapeJs">renderItem</span><span class="typescriptParens">(</span><span class="typescriptFuncCallArg">item</span><span class="typescriptParens">)</span><span class="typescriptBraces">}</span>
 <span class="tsxRegion">            </span><span class="htmltag">&lt;/</span><span class="htmlTagName">li</span><span class="htmltag">&gt;</span>
-<span class="typescriptParenExp">         </span><span class="Normal">))</span><span class="typescriptBraces">}</span>
+<span class="typescriptParenExp">         </span><span class="typescriptParens">))</span><span class="typescriptBraces">}</span>
 <span class="tsxRegion">      </span><span class="htmltag">&lt;/</span><span class="htmlTagName">ul</span><span class="htmltag">&gt;</span>
-<span class="typescriptParenExp">   </span><span class="Normal">)</span><span class="typescriptBlock">;</span>
+<span class="typescriptParenExp">   </span><span class="typescriptParens">)</span><span class="typescriptBlock">;</span>
 <span class="typescriptBraces">}</span>
 
 </pre>

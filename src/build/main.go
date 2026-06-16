@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -69,7 +70,7 @@ func main() {
 
 		output := string(template)
 		for key, value := range palette {
-			output = strings.ReplaceAll(output, "{{"+key+"}}", value)
+			output = strings.ReplaceAll(output, "{{"+key+"}}", hslToHex(value))
 		}
 
 		if strings.Contains(path, "index.template.html") {
@@ -108,4 +109,54 @@ func main() {
 			panic(fmt.Sprintf("Language samples generation failed: %v", err))
 		}
 	}
+}
+
+func hueToRGB(p, q, t float64) float64 {
+	if t < 0 {
+		t += 1
+	}
+	if t > 1 {
+		t -= 1
+	}
+	if t < 1.0/6 {
+		return p + (q-p)*6*t
+	}
+	if t < 1.0/2 {
+		return q
+	}
+	if t < 2.0/3 {
+		return p + (q-p)*(2.0/3-t)*6
+	}
+	return p
+}
+
+func hslToHex(hsl string) string {
+	var h, s, l float64
+	if _, err := fmt.Sscanf(hsl, "%f %f%% %f%%", &h, &s, &l); err != nil {
+		return hsl
+	}
+	s /= 100
+	l /= 100
+
+	var r, g, b float64
+	if s == 0 {
+		r, g, b = l, l, l
+	} else {
+		var q float64
+		if l < 0.5 {
+			q = l * (1 + s)
+		} else {
+			q = l + s - l*s
+		}
+		p := 2*l - q
+		r = hueToRGB(p, q, h/360+1.0/3)
+		g = hueToRGB(p, q, h/360)
+		b = hueToRGB(p, q, h/360-1.0/3)
+	}
+
+	return fmt.Sprintf("#%02x%02x%02x",
+		int(math.Round(r*255)),
+		int(math.Round(g*255)),
+		int(math.Round(b*255)),
+	)
 }
