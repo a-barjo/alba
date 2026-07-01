@@ -120,8 +120,8 @@ h1 {
 .ansi-2  { background-color: {{ALBA_GREEN}}; }
 .ansi-3  { background-color: {{ALBA_LUZ}}; }
 .ansi-4  { background-color: {{ALBA_ORANGE}}; }
-.ansi-5  { background-color: {{ALBA_PEACH}}; }
-.ansi-6  { background-color: {{ALBA_HAZE}}; }
+.ansi-5  { background-color: {{ALBA_ORANGE_GRADE_2}}; }
+.ansi-6  { background-color: {{ALBA_ORANGE_GRADE_3}}; }
 .ansi-7  { background-color: {{ALBA_WHITE}}; }
 
 .ansi-8   { background-color: {{ALBA_GREY5}}; }
@@ -129,8 +129,8 @@ h1 {
 .ansi-10  { background-color: {{ALBA_GREEN_BRIGHT}}; }
 .ansi-11  { background-color: {{ALBA_LUZ_BRIGHT}}; }
 .ansi-12  { background-color: {{ALBA_ORANGE_BRIGHT}}; }
-.ansi-13  { background-color: {{ALBA_PEACH_BRIGHT}}; }
-.ansi-14  { background-color: {{ALBA_HAZE_BRIGHT}}; }
+.ansi-13  { background-color: {{ALBA_ORANGE_GRADE_2_BRIGHT}}; }
+.ansi-14  { background-color: {{ALBA_ORANGE_GRADE_3_BRIGHT}}; }
 .ansi-15  { background-color: {{ALBA_HAZE}}; }
 
 .lang-links {
