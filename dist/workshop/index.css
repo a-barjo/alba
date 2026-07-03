@@ -47,7 +47,7 @@
 }
 
 body {
-  background-color: #121019;
+  background-color: #100e16;
   color: #ffede0;
   font-family: 'Roboto Mono', monospace;
   font-weight: 500;
@@ -90,7 +90,7 @@ h1 {
 }
 
 .swatch span {
-  background: #12101966;
+  background: #100e1666;
   color: #ffffff;
   padding: 0.1rem 0.3rem;
   border-radius: 0.3rem;
