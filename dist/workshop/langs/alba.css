@@ -47,7 +47,7 @@
 }
 
 body {
-  background-color: #0d0b13;
+  background-color: #121019;
   color: #ffede0;
   font-family: 'Roboto Mono', monospace;
   font-weight: 500;
@@ -68,7 +68,7 @@ pre {
 }
 
 /* @comment → Comment → GREY6 italic */
-.hl-comment  { color: #5d527a; font-style: italic; }
+.hl-comment  { color: #9f96b6; font-style: italic; }
 
 /* @string, @string.documentation, @string.regexp → String → PEACH */
 .hl-string   { color: #ffd5b3; }
@@ -100,7 +100,7 @@ pre {
 .hl-variable { color: #ffede0; }
 
 /* AlbaStorage (= AlbaGrey7) → used by many language-specific groups */
-.hl-storage  { color: #7e709e; }
+.hl-storage  { color: #bbb4ca; }
 
 /* @diff.plus → diffAdded → GREEN */
 .hl-green    { color: #c5d89c; }

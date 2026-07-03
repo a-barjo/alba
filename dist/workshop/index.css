@@ -47,7 +47,7 @@
 }
 
 body {
-  background-color: #0d0b13;
+  background-color: #121019;
   color: #ffede0;
   font-family: 'Roboto Mono', monospace;
   font-weight: 500;
@@ -90,21 +90,21 @@ h1 {
 }
 
 .swatch span {
-  background: #0d0b1366;
+  background: #12101966;
   color: #ffffff;
   padding: 0.1rem 0.3rem;
   border-radius: 0.3rem;
   font-size: 0.6rem;
 }
 
-.grey1  { background-color: #161320; }
-.grey2  { background-color: #1d1929; }
-.grey3  { background-color: #262135; }
-.grey4  { background-color: #342e48; }
-.grey5  { background-color: #453c5d; }
-.grey6  { background-color: #5d527a; }
-.grey7  { background-color: #7e709e; }
-.grey8  { background-color: #ada5c0; }
+.grey1  { background-color: #211d2f; }
+.grey2  { background-color: #38324e; }
+.grey3  { background-color: #50476c; }
+.grey4  { background-color: #685c8a; }
+.grey5  { background-color: #8376a2; }
+.grey6  { background-color: #9f96b6; }
+.grey7  { background-color: #bbb4ca; }
+.grey8  { background-color: #d7d3df; }
 
 .dusk   { background-color: #b4a1e8; }
 .pink   { background-color: #f39bc5; }
@@ -115,7 +115,7 @@ h1 {
 .luz    { background-color: #ffcd75; }
 .haze   { background-color: #ffede0; }
 
-.ansi-0  { background-color: #1d1929; }
+.ansi-0  { background-color: #38324e; }
 .ansi-1  { background-color: #e7897e; }
 .ansi-2  { background-color: #c5d89c; }
 .ansi-3  { background-color: #ffcd75; }
@@ -124,7 +124,7 @@ h1 {
 .ansi-6  { background-color: #fadac6; }
 .ansi-7  { background-color: #ffffff; }
 
-.ansi-8   { background-color: #453c5d; }
+.ansi-8   { background-color: #8376a2; }
 .ansi-9   { background-color: #fbc0b1; }
 .ansi-10  { background-color: #d0e0ae; }
 .ansi-11  { background-color: #ffe3b3; }
@@ -145,7 +145,7 @@ h1 {
   color: #ffbbad;
   text-decoration: none;
   padding: 0.3rem 0.7rem;
-  border: 1px solid #262135;
+  border: 1px solid #50476c;
   border-radius: 0.25rem;
   font-size: 0.85rem;
   transition: border-color 0.15s;
