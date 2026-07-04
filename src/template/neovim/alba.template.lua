@@ -23,12 +23,8 @@ vim.g.AlbaPink = "{{ALBA_PINK}}"
 vim.g.AlbaRouge = "{{ALBA_ROUGE}}"
 
 vim.g.AlbaBlack = "{{ALBA_BLACK}}"
-vim.g.AlbaRed = vim.g.AlbaRouge
 vim.g.AlbaGreen = "{{ALBA_GREEN}}"
-vim.g.AlbaYellow = vim.g.AlbaLuz
 vim.g.AlbaBlue = "{{ALBA_BLUE}}"
-vim.g.AlbaMagenta = vim.g.AlbaDusk
-vim.g.AlbaCyan = "{{ALBA_CYAN}}"
 vim.g.AlbaWhite = "{{ALBA_WHITE}}"
 
 -- Editor
