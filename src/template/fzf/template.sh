@@ -1,5 +1,5 @@
 export FZF_DEFAULT_OPTS="\
---color=bg:{{ALBA_BLACK}},bg+:{{ALBA_GREY1}} \
+--color=bg+:{{ALBA_GREY1}} \
 --color=fg:{{ALBA_HAZE}},fg+:{{ALBA_PEACH}} \
 --color=hl:{{ALBA_ORANGE}},hl+:{{ALBA_ORANGE}} \
 --color=info:{{ALBA_GREY6}} \
