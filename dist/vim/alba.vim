@@ -5,102 +5,102 @@ let g:colors_name = "alba"
 
 " Editor
 
-highlight ColorColumn guibg=#100e16
-highlight Comment guifg=#9f96b6 gui=italic
-highlight CursorColumn guibg=#50476c
-highlight CursorLine guibg=#211d2f
-highlight CursorLineNr guifg=#ffffff gui=bold cterm=bold
-highlight DiagnosticError guifg=#e7897e
-highlight DiagnosticHint guifg=#f39bc5
-highlight DiagnosticInfo guifg=#f39d68
-highlight DiagnosticWarn guifg=#ffd5b3
-highlight DiffAdd guibg=#38324e
-highlight DiffChange guibg=#38324e
-highlight DiffDelete guifg=#50476c
-highlight DiffText guibg=#685c8a
-highlight Directory guifg=#f39d68
-highlight EndOfBuffer guifg=#685c8a
-highlight Error guifg=#e7897e guibg=#100e16
-highlight ErrorMsg guifg=#e7897e
-highlight FoldColumn guifg=#9f96b6 guibg=#100e16
-highlight Folded guifg=#bbb4ca guibg=#211d2f
-highlight IncSearch guifg=#100e16 guibg=#ffcd75
-highlight LineNr guifg=#50476c guibg=#100e16
-highlight MatchParen guibg=#685c8a guifg=#ffede0
-highlight ModeMsg guifg=#ffede0
-highlight MoreMsg guifg=#f39bc5
-highlight NonText guifg=#8376a2 gui=italic
-highlight Normal guifg=#ffede0 guibg=#100e16
-highlight Pmenu guifg=#ffede0 guibg=#211d2f
-highlight PmenuMatch guifg=#ffffff guibg=#38324e
-highlight PmenuSel guifg=#d7d3df guibg=#38324e
-highlight PmenuSbar guibg=#211d2f
-highlight PmenuThumb guibg=#50476c
-highlight Popup guifg=#ffede0 guibg=#211d2f
-highlight QuickFixLine guibg=#38324e
-highlight Search guifg=#ffede0 guibg=#50476c
-highlight SignColumn guibg=#100e16
-highlight SpellBad guifg=#e7897e gui=undercurl
-highlight SpellCap guifg=#ffd5b3 gui=undercurl
-highlight SpellLocal guifg=#f39bc5 gui=undercurl
-highlight SpellRare guifg=#ffede0 gui=undercurl
-highlight StatusLine guifg=#d7d3df guibg=#211d2f gui=NONE cterm=NONE term=NONE
-highlight StatusLineNC guifg=#9f96b6 guibg=#211d2f gui=NONE cterm=NONE term=NONE
-highlight StatusLineTerm guifg=#d7d3df guibg=#38324e gui=NONE cterm=NONE term=NONE
-highlight StatusLineTermNC guifg=#9f96b6 guibg=#38324e gui=NONE cterm=NONE term=NONE
-highlight TabLine guifg=#8376a2 guibg=#211d2f
-highlight TabLineFill guifg=#100e16 guibg=#211d2f gui=NONE cterm=NONE term=NONE
-highlight TabLineSel guifg=#d7d3df guibg=#38324e
-highlight Title guifg=#f39d68
-highlight Underlined guifg=#ffede0 gui=underline
-highlight VertSplit guifg=#9f96b6 guibg=#100e16
-highlight Visual guifg=NONE guibg=#38324e
-highlight WarningMsg guifg=#f39d68
-highlight WinSeparator guifg=#38324e guibg=#100e16
+highlight ColorColumn guibg=#13121E
+highlight Comment guifg=#9997B2 gui=italic
+highlight CursorColumn guibg=#494766
+highlight CursorLine guibg=#201E33
+highlight CursorLineNr guifg=#FFFFFF gui=bold cterm=bold
+highlight DiagnosticError guifg=#E88A7F
+highlight DiagnosticHint guifg=#F29BC5
+highlight DiagnosticInfo guifg=#F29D68
+highlight DiagnosticWarn guifg=#FFD4B2
+highlight DiffAdd guibg=#33314C
+highlight DiffChange guibg=#33314C
+highlight DiffDelete guifg=#494766
+highlight DiffText guibg=#625F7F
+highlight Directory guifg=#F29D68
+highlight EndOfBuffer guifg=#625F7F
+highlight Error guifg=#E88A7F guibg=#13121E
+highlight ErrorMsg guifg=#E88A7F
+highlight FoldColumn guifg=#9997B2 guibg=#13121E
+highlight Folded guifg=#B9B7CC guibg=#201E33
+highlight IncSearch guifg=#13121E guibg=#FFCC75
+highlight LineNr guifg=#494766 guibg=#13121E
+highlight MatchParen guibg=#625F7F guifg=#FFEDE0
+highlight ModeMsg guifg=#FFEDE0
+highlight MoreMsg guifg=#F29BC5
+highlight NonText guifg=#7C7A99 gui=italic
+highlight Normal guifg=#FFEDE0 guibg=#13121E
+highlight Pmenu guifg=#FFEDE0 guibg=#201E33
+highlight PmenuMatch guifg=#FFFFFF guibg=#33314C
+highlight PmenuSel guifg=#DADAE5 guibg=#33314C
+highlight PmenuSbar guibg=#201E33
+highlight PmenuThumb guibg=#494766
+highlight Popup guifg=#FFEDE0 guibg=#201E33
+highlight QuickFixLine guibg=#33314C
+highlight Search guifg=#FFEDE0 guibg=#494766
+highlight SignColumn guibg=#13121E
+highlight SpellBad guifg=#E88A7F gui=undercurl
+highlight SpellCap guifg=#FFD4B2 gui=undercurl
+highlight SpellLocal guifg=#F29BC5 gui=undercurl
+highlight SpellRare guifg=#FFEDE0 gui=undercurl
+highlight StatusLine guifg=#DADAE5 guibg=#201E33 gui=NONE cterm=NONE term=NONE
+highlight StatusLineNC guifg=#9997B2 guibg=#201E33 gui=NONE cterm=NONE term=NONE
+highlight StatusLineTerm guifg=#DADAE5 guibg=#33314C gui=NONE cterm=NONE term=NONE
+highlight StatusLineTermNC guifg=#9997B2 guibg=#33314C gui=NONE cterm=NONE term=NONE
+highlight TabLine guifg=#7C7A99 guibg=#201E33
+highlight TabLineFill guifg=#13121E guibg=#201E33 gui=NONE cterm=NONE term=NONE
+highlight TabLineSel guifg=#DADAE5 guibg=#33314C
+highlight Title guifg=#F29D68
+highlight Underlined guifg=#FFEDE0 gui=underline
+highlight VertSplit guifg=#9997B2 guibg=#13121E
+highlight Visual guifg=NONE guibg=#33314C
+highlight WarningMsg guifg=#F29D68
+highlight WinSeparator guifg=#33314C guibg=#13121E
 
 " Syntax
 
-highlight Constant guifg=#ffcd75
-highlight Delimiter guifg=#ffede0
-highlight Float guifg=#ffcd75
-highlight Function guifg=#e7897e
-highlight Identifier guifg=#ffbbad
-highlight Keyword guifg=#f39d68
-highlight Operator guifg=#ffede0
-highlight PreProc guifg=#ffbbad
-highlight Question guifg=#ffd5b3
-highlight Special guifg=#b4a1e8
-highlight SpecialKey guifg=#f39d68
-highlight Statement guifg=#f39d68
-highlight String guifg=#ffd5b3
-highlight Type guifg=#f39bc5
-highlight htmlTagName guifg=#b4a1e8
-highlight typescriptBraces guifg=#9f96b6
-highlight typescriptParens guifg=#9f96b6
-highlight typescriptAssign guifg=#9f96b6
-highlight typescriptTypeBrackets guifg=#9f96b6
-highlight typescriptTypeBracket guifg=#9f96b6
-highlight typescriptCall guifg=#ffede0
-highlight typescriptRestOrSpread guifg=#9f96b6
-highlight typescriptTypeAnnotation guifg=#9f96b6
-highlight typescriptMember guifg=#9f96b6
-highlight typescriptDotNotation guifg=#9f96b6
-highlight typescriptObjectSpread guifg=#9f96b6
-highlight typescriptGlobalObjectDot guifg=#9f96b6
-highlight typescriptFuncComma guifg=#9f96b6
-highlight typescriptProperty guifg=#9f96b6
-highlight typescriptOperator guifg=#9f96b6
-highlight typescriptGlobalConsoleDot guifg=#9f96b6
-highlight typescriptBinaryOp guifg=#ffede0
-highlight typescriptArrowFunc guifg=#b4a1e8
-highlight tsxTag guifg=#9f96b6
-highlight tsxCloseString guifg=#9f96b6
-highlight tsxCloseTag guifg=#9f96b6
-highlight markdownCode guifg=#ffcd75
-highlight markdownCodeDelimiter guifg=#100e16
-highlight markdownItalic guifg=#b4a1e8 gui=italic
-highlight markdownLinkText guifg=#a1c8e8 gui=underline
-highlight markdownLinkTextDelimiter guifg=#685c8a
-highlight markdownLinkDelimiter guifg=#685c8a
-highlight markdownUrl guifg=#685c8a
-highlight markdownUrlDelimiter guifg=#685c8a
+highlight Constant guifg=#FFCC75
+highlight Delimiter guifg=#FFEDE0
+highlight Float guifg=#FFCC75
+highlight Function guifg=#E88A7F
+highlight Identifier guifg=#FFBBAD
+highlight Keyword guifg=#F29D68
+highlight Operator guifg=#FFEDE0
+highlight PreProc guifg=#FFBBAD
+highlight Question guifg=#FFD4B2
+highlight Special guifg=#B3A0E8
+highlight SpecialKey guifg=#F29D68
+highlight Statement guifg=#F29D68
+highlight String guifg=#FFD4B2
+highlight Type guifg=#F29BC5
+highlight htmlTagName guifg=#B3A0E8
+highlight typescriptBraces guifg=#9997B2
+highlight typescriptParens guifg=#9997B2
+highlight typescriptAssign guifg=#9997B2
+highlight typescriptTypeBrackets guifg=#9997B2
+highlight typescriptTypeBracket guifg=#9997B2
+highlight typescriptCall guifg=#FFEDE0
+highlight typescriptRestOrSpread guifg=#9997B2
+highlight typescriptTypeAnnotation guifg=#9997B2
+highlight typescriptMember guifg=#9997B2
+highlight typescriptDotNotation guifg=#9997B2
+highlight typescriptObjectSpread guifg=#9997B2
+highlight typescriptGlobalObjectDot guifg=#9997B2
+highlight typescriptFuncComma guifg=#9997B2
+highlight typescriptProperty guifg=#9997B2
+highlight typescriptOperator guifg=#9997B2
+highlight typescriptGlobalConsoleDot guifg=#9997B2
+highlight typescriptBinaryOp guifg=#FFEDE0
+highlight typescriptArrowFunc guifg=#B3A0E8
+highlight tsxTag guifg=#9997B2
+highlight tsxCloseString guifg=#9997B2
+highlight tsxCloseTag guifg=#9997B2
+highlight markdownCode guifg=#FFCC75
+highlight markdownCodeDelimiter guifg=#13121E
+highlight markdownItalic guifg=#B3A0E8 gui=italic
+highlight markdownLinkText guifg=#A0C7E8 gui=underline
+highlight markdownLinkTextDelimiter guifg=#625F7F
+highlight markdownLinkDelimiter guifg=#625F7F
+highlight markdownUrl guifg=#625F7F
+highlight markdownUrlDelimiter guifg=#625F7F

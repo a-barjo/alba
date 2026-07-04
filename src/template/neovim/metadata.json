@@ -1,3 +1,4 @@
 {
-  "destination": "~/.config/nvim/colors"
+  "src": "template.lua",
+  "destination": "~/.config/nvim/colors/alba.lua"
 }

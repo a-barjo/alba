@@ -20,7 +20,6 @@
     "albaCoral": "{{ALBA_CORAL}}",
     "albaGreen": "{{ALBA_GREEN}}",
     "albaBlue": "{{ALBA_BLUE}}",
-    "albaCyan": "{{ALBA_CYAN}}",
     "albaWhite": "{{ALBA_WHITE}}"
   },
   "theme": {
@@ -54,7 +53,7 @@
     "markdownText": { "dark": "albaHaze", "light": "albaBlack" },
     "markdownHeading": { "dark": "albaOrange", "light": "albaOrange" },
     "markdownLink": { "dark": "albaBlue", "light": "albaBlue" },
-    "markdownLinkText": { "dark": "albaCyan", "light": "albaCyan" },
+    "markdownLinkText": { "dark": "albaDusk", "light": "albaDusk" },
     "markdownCode": { "dark": "albaLuz", "light": "albaLuz" },
     "markdownBlockQuote": { "dark": "albaGrey6", "light": "albaGrey6" },
     "markdownEmph": { "dark": "albaPeach", "light": "albaPeach" },
@@ -63,7 +62,7 @@
     "markdownListItem": { "dark": "albaOrange", "light": "albaOrange" },
     "markdownListEnumeration": { "dark": "albaDusk", "light": "albaDusk" },
     "markdownImage": { "dark": "albaBlue", "light": "albaBlue" },
-    "markdownImageText": { "dark": "albaCyan", "light": "albaCyan" },
+    "markdownImageText": { "dark": "albaDusk", "light": "albaDusk" },
     "markdownCodeBlock": { "dark": "albaHaze", "light": "albaBlack" },
     "syntaxComment": { "dark": "albaGrey6", "light": "albaGrey6" },
     "syntaxKeyword": { "dark": "albaOrange", "light": "albaOrange" },

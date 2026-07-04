@@ -1,3 +1,4 @@
 {
-  "destination": "~/.vim/colors"
+  "src": "template.vim",
+  "destination": "~/.vim/colors/alba.vim"
 }

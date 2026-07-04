@@ -1,3 +1,4 @@
 {
-  "destination": "~/.config/ghostty/themes"
+  "src": "template",
+  "destination": "~/.config/ghostty/themes/alba"
 }
