@@ -1,5 +1,5 @@
 export FZF_DEFAULT_OPTS="\
---color=bg+:#1a192d \
+--color=bg:#11101e,bg+:#1a192d \
 --color=fg:#ffede0,fg+:#ffd4b2 \
 --color=hl:#f29d68,hl+:#f29d68 \
 --color=info:#918eb2 \

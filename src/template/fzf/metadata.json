@@ -1,4 +1,4 @@
 {
   "src": "template.sh",
-  "destination": "~/.config/fzf-alba.sh"
+  "destination": "~/.config/fzf/fzf-alba.sh"
 }
