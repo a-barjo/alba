@@ -18,7 +18,6 @@ type metadataJson struct {
 
 func main() {
 	_, scriptFilePath, _, ok := runtime.Caller(0)
-
 	if !ok {
 		panic("could not determine script location")
 	}
@@ -89,7 +88,7 @@ func main() {
 		}
 		fmt.Println("Successfully created dist file", distFile)
 
-		destinationDir := filepath.Dir(metadata.Destination)
+		destinationDir := expandHome(filepath.Dir(metadata.Destination))
 		err = os.MkdirAll(destinationDir, 0755)
 		if err != nil {
 			panic(err)

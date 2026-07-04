@@ -23,8 +23,8 @@
     "albaWhite": "{{ALBA_WHITE}}"
   },
   "theme": {
-    "primary": { "dark": "albaLuz", "light": "albaLuz" },
-    "secondary": { "dark": "albaOrange", "light": "albaOrange" },
+    "primary": { "dark": "albaLuz", "light": "albaOrange" },
+    "secondary": { "dark": "albaOrange", "light": "albaPeach" },
     "accent": { "dark": "albaDusk", "light": "albaDusk" },
     "error": { "dark": "albaRouge", "light": "albaRouge" },
     "warning": { "dark": "albaPeach", "light": "albaPeach" },
