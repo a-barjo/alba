@@ -45,7 +45,7 @@ func hsvToHex(hsv string) (string, error) {
 		{val, p, q},
 	}
 
-	return fmt.Sprintf("#%02X%02X%02X",
+	return fmt.Sprintf("#%02x%02x%02x",
 		int(table[sector][0]*255),
 		int(table[sector][1]*255),
 		int(table[sector][2]*255)), nil
