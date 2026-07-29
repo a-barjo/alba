@@ -48,6 +48,7 @@ highlight DiagnosticWarn guifg={{ALBA_PEACH}}
 highlight DiffAdd guibg={{ALBA_GREY2}}
 highlight DiffChange guibg={{ALBA_GREY2}}
 highlight DiffDelete guifg={{ALBA_GREY2}}
+highlight DiffFile guifg={{ALBA_PEACH}}
 highlight DiffText guibg={{ALBA_GREY4}}
 highlight Directory guifg={{ALBA_ORANGE}}
 highlight EndOfBuffer guifg={{ALBA_GREY3}}
@@ -93,6 +94,8 @@ highlight StatusLine guifg={{ALBA_GREY8}} guibg={{ALBA_GREY1}}
 highlight StatusLineNC guifg={{ALBA_GREY6}} guibg={{ALBA_GREY1}}
 highlight StatusLineTerm guifg={{ALBA_GREY8}} guibg={{ALBA_GREY2}}
 highlight StatusLineTermNC guifg={{ALBA_GREY6}} guibg={{ALBA_GREY2}}
+highlight StderrMsg guifg={{ALBA_PINK}}
+highlight StdoutMsg guifg={{ALBA_HAZE}}
 highlight Substitute guifg={{ALBA_BLACK}} guibg={{ALBA_LUZ}}
 highlight TabLine guifg={{ALBA_GREY5}} guibg={{ALBA_GREY1}}
 highlight TabLineFill guibg={{ALBA_GREY1}} cterm=none
@@ -209,8 +212,7 @@ highlight csOpSymbols guifg={{ALBA_DUSK}}
 " CSS
 
 highlight cssAtKeyword guifg={{ALBA_DUSK}}
-highlight cssAtRule guifg={{ALBA_HAZE}}
-highlight cssAtRule guifg={{ALBA_HAZE}}
+highlight cssAtRule guifg={{ALBA_ROUGE}}
 highlight cssAttrComma guifg={{ALBA_HAZE}}
 highlight cssAttributeSelector guifg={{ALBA_PINK}}
 highlight cssBraces guifg={{ALBA_HAZE}}
@@ -642,13 +644,14 @@ highlight typescriptGlobal guifg={{ALBA_PINK}}
 highlight typescriptGlobalConsoleDot guifg={{ALBA_GREY7}}
 highlight typescriptGlobalConsoleDot guifg={{ALBA_GREY7}}
 highlight typescriptGlobalObjectDot guifg={{ALBA_GREY7}}
-highlight typescriptIdentifier guifg={{ALBA_HAZE}}
+highlight typescriptIdentifier guifg={{ALBA_PINK}}
 highlight typescriptIdentifierName guifg={{ALBA_CORAL}}
 highlight typescriptInterfaceExtends guifg={{ALBA_DUSK}}
 highlight typescriptInterfaceName guifg={{ALBA_HAZE}}
 highlight typescriptKeywordOp guifg={{ALBA_DUSK}}
 highlight typescriptMember guifg={{ALBA_CORAL}}
 highlight typescriptMemberOptionality guifg={{ALBA_DUSK}}
+highlight typescriptMixinComma guifg={{ALBA_GREY7}}
 highlight typescriptObjectColon guifg={{ALBA_GREY7}}
 highlight typescriptObjectSpread guifg={{ALBA_DUSK}}
 highlight typescriptOperator guifg={{ALBA_DUSK}}

@@ -1,0 +1,4 @@
+{
+  "src": "template.yaml",
+  "destination": "~/.config/k9s/skins/alba.yaml"
+}
