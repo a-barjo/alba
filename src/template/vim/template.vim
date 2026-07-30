@@ -22,6 +22,7 @@ let g:AlbaPink = "{{ALBA_PINK}}"
 let g:AlbaRouge = "{{ALBA_ROUGE}}"
 
 let g:AlbaBlack = "{{ALBA_BLACK}}"
+let g:AlbaEditor = "none"
 let g:AlbaGreen = "{{ALBA_GREEN}}"
 let g:AlbaBlue = "{{ALBA_BLUE}}"
 let g:AlbaWhite = "{{ALBA_WHITE}}"
@@ -32,7 +33,7 @@ highlight CmpItemAbbrMatch guifg={{ALBA_WHITE}}
 highlight ColorColumn guibg={{ALBA_GREY1}}
 highlight Comment guifg={{ALBA_GREY6}} gui=italic
 highlight CurSearch guifg={{ALBA_BLACK}} guibg={{ALBA_LUZ}}
-highlight CursorColumn guibg={{ALBA_BLACK}}
+highlight CursorColumn guibg=none
 highlight CursorLine guibg={{ALBA_GREY1}}
 highlight CursorLineFold guifg={{ALBA_GREY6}}
 highlight CursorLineNr guifg={{ALBA_WHITE}} gui=bold
@@ -52,11 +53,11 @@ highlight DiffFile guifg={{ALBA_PEACH}}
 highlight DiffText guibg={{ALBA_GREY4}}
 highlight Directory guifg={{ALBA_ORANGE}}
 highlight EndOfBuffer guifg={{ALBA_GREY3}}
-highlight Error guifg={{ALBA_ROUGE}} guibg={{ALBA_BLACK}}
+highlight Error guifg={{ALBA_ROUGE}} guibg=none
 highlight ErrorMsg guifg={{ALBA_ROUGE}}
-highlight FloatBorder guifg={{ALBA_GREY2}} guibg={{ALBA_BLACK}}
-highlight FloatTitle guifg={{ALBA_GREY8}} guibg={{ALBA_BLACK}}
-highlight FoldColumn guifg={{ALBA_GREY6}} guibg={{ALBA_BLACK}}
+highlight FloatBorder guifg={{ALBA_GREY2}} guibg=none
+highlight FloatTitle guifg={{ALBA_GREY8}} guibg=none
+highlight FoldColumn guifg={{ALBA_GREY6}} guibg=none
 highlight Folded guifg={{ALBA_GREY7}} guibg={{ALBA_GREY1}}
 highlight GitSignsAdd guifg={{ALBA_GREEN}}
 highlight GitSignsChange guifg={{ALBA_GREY5}}
@@ -75,7 +76,7 @@ if exists("g:AlbaTransparent") && g:AlbaTransparent
 else
 	highlight Normal guifg={{ALBA_HAZE}} guibg={{ALBA_BLACK}}
 endif
-highlight NormalFloat guifg={{ALBA_HAZE}} guibg={{ALBA_BLACK}}
+highlight NormalFloat guifg={{ALBA_HAZE}} guibg=none
 highlight Pmenu guifg={{ALBA_GREY6}} guibg={{ALBA_GREY1}}
 highlight PmenuMatch guifg={{ALBA_WHITE}} guibg={{ALBA_GREY2}}
 highlight PmenuSbar guibg={{ALBA_GREY1}}
@@ -84,7 +85,7 @@ highlight PmenuThumb guibg={{ALBA_GREY3}}
 highlight Popup guifg={{ALBA_HAZE}} guibg={{ALBA_GREY1}}
 highlight QuickFixLine guibg={{ALBA_GREY2}}
 highlight Search guifg={{ALBA_HAZE}} guibg={{ALBA_GREY3}}
-highlight SignColumn guibg={{ALBA_BLACK}}
+highlight SignColumn guibg=none
 highlight SpecialKey guifg={{ALBA_ORANGE}}
 highlight SpellBad guifg={{ALBA_ROUGE}} gui=undercurl
 highlight SpellCap guifg={{ALBA_PEACH}} gui=undercurl
@@ -103,12 +104,12 @@ highlight TabLineSel guifg={{ALBA_GREY8}} guibg={{ALBA_GREY2}}
 highlight Title guifg={{ALBA_ORANGE}}
 highlight Todo guifg={{ALBA_BLACK}} guibg={{ALBA_GREY6}} gui=italic
 highlight Underlined guifg={{ALBA_HAZE}} gui=underline
-highlight VertSplit guifg={{ALBA_GREY6}} guibg={{ALBA_BLACK}}
+highlight VertSplit guifg={{ALBA_GREY6}} guibg=none
 highlight Visual guifg=NONE guibg={{ALBA_GREY2}}
 highlight WarningMsg guifg={{ALBA_ORANGE}}
 highlight WinBar guifg={{ALBA_GREY8}} guibg={{ALBA_GREY1}}
 highlight WinBarNC guifg={{ALBA_GREY6}} guibg={{ALBA_GREY1}}
-highlight WinSeparator guifg={{ALBA_GREY2}} guibg={{ALBA_BLACK}}
+highlight WinSeparator guifg={{ALBA_GREY2}} guibg=none
 highlight diffAdded guifg={{ALBA_GREEN}}
 highlight diffChanged guifg={{ALBA_PEACH}}
 highlight diffRemoved guifg={{ALBA_ROUGE}}
@@ -547,7 +548,7 @@ highlight shBracketExprDelim guifg={{ALBA_CORAL}}
 highlight shCaseEsac guifg={{ALBA_CORAL}}
 highlight shCaseLabel guifg={{ALBA_CORAL}}
 highlight shCaseRange guifg={{ALBA_LUZ}}
-highlight shCmdSubRegion guifg={{ALBA_DUSK}}
+highlight shCmdSubRegion guifg={{ALBA_PINK}}
 highlight shCommandSub guifg={{ALBA_CORAL}}
 highlight shCurlyIn guifg={{ALBA_DUSK}}
 highlight shDblBrace guifg={{ALBA_HAZE}}
@@ -562,7 +563,7 @@ highlight shDo guifg={{ALBA_ORANGE}}
 highlight shForPP guifg={{ALBA_HAZE}}
 highlight shFunctionExpr guifg={{ALBA_HAZE}}
 highlight shFunctionExprRegion guifg={{ALBA_HAZE}}
-highlight shFunctionOne guifg={{ALBA_HAZE}}
+highlight shFunctionOne guifg={{ALBA_ROUGE}}
 highlight shFunctionTwo guifg={{ALBA_HAZE}}
 highlight shLoop guifg={{ALBA_ORANGE}}
 highlight shNoQuote guifg={{ALBA_DUSK}}
@@ -574,7 +575,7 @@ highlight shRedir guifg={{ALBA_DUSK}}
 highlight shShellVariables guifg={{ALBA_PINK}}
 highlight shSnglCase guifg={{ALBA_HAZE}}
 highlight shStatement guifg={{ALBA_ROUGE}}
-highlight shTestOpr guifg={{ALBA_DUSK}}
+highlight shTestOpr guifg={{ALBA_PINK}}
 highlight shVar guifg={{ALBA_LUZ}}
 highlight shVarAssign guifg={{ALBA_GREY7}}
 highlight shVariable guifg={{ALBA_HAZE}}
