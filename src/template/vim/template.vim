@@ -65,9 +65,7 @@ highlight GitSignsDelete guifg={{ALBA_ROUGE}}
 highlight IncSearch guifg={{ALBA_BLACK}} guibg={{ALBA_LUZ}}
 highlight LineNr guifg={{ALBA_GREY3}}
 highlight MatchParen guibg={{ALBA_GREY3}} guifg={{ALBA_LUZ}}
-highlight ModeMsg guibg={{ALBA_WHITE}}
-highlight ModeMsg guifg={{ALBA_HAZE}}
-highlight MoreMsg guifg={{ALBA_PEACH}}
+highlight ModeMsg guifg={{ALBA_PEACH}}
 highlight MoreMsg guifg={{ALBA_PINK}}
 highlight MsgArea guifg={{ALBA_PEACH}}
 highlight NonText guifg={{ALBA_GREY4}} gui=italic
