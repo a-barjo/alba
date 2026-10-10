@@ -1,6 +1,6 @@
 export FZF_DEFAULT_OPTS="\
 --color=bg+:#201d35 \
---color=fg:#ffe1d6,fg+:#ffd4b2 \
+--color=fg:#ffddd1,fg+:#ffd4b2 \
 --color=hl:#f29d68,hl+:#f29d68 \
 --color=info:#938eb2 \
 --color=prompt:#f29d68 \

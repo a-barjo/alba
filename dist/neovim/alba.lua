@@ -11,14 +11,14 @@ vim.g.AlbaGrey6 = "#938eb2"
 vim.g.AlbaGrey7 = "#b1adcc"
 vim.g.AlbaGrey8 = "#d1cee5"
 
-vim.g.AlbaCoral = "#ffbbad"
+vim.g.AlbaCoral = "#ffb6a8"
 vim.g.AlbaDusk = "#ad9ae0"
-vim.g.AlbaHaze = "#ffe1d6"
-vim.g.AlbaLuz = "#ffcc75"
+vim.g.AlbaHaze = "#ffddd1"
+vim.g.AlbaLuz = "#ffd284"
 vim.g.AlbaOrange = "#f29d68"
 vim.g.AlbaPeach = "#ffd4b2"
 vim.g.AlbaPink = "#f29bc5"
-vim.g.AlbaRouge = "#ea938c"
+vim.g.AlbaRouge = "#ea8e88"
 vim.g.AlbaWave = "#b2b7ea"
 
 vim.g.AlbaBlack = "#181628"
@@ -209,8 +209,8 @@ vim.api.nvim_set_hl(0, "@constant.macro", { fg = vim.g.AlbaConstant })
 vim.api.nvim_set_hl(0, "@function.macro", { fg = vim.g.AlbaFunction })
 vim.api.nvim_set_hl(0, "@keyword.conditional", { fg = vim.g.AlbaKeyword })
 vim.api.nvim_set_hl(0, "@keyword.debug", { fg = vim.g.AlbaMisc })
-vim.api.nvim_set_hl(0, "@keyword.directive", { fg = vim.g.AlbaPunctuation })
-vim.api.nvim_set_hl(0, "@keyword.exception", { fg = vim.g.AlbaRouge })
+vim.api.nvim_set_hl(0, "@keyword.directive", { fg = vim.g.AlbaVariable })
+vim.api.nvim_set_hl(0, "@keyword.exception", { fg = vim.g.AlbaKeyword })
 vim.api.nvim_set_hl(0, "@keyword.import", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "@keyword.modifier", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "@keyword.repeat", { fg = vim.g.AlbaKeyword })
@@ -227,7 +227,7 @@ vim.api.nvim_set_hl(0, "@lsp.typemod.method", { fg = vim.g.AlbaFunction })
 vim.api.nvim_set_hl(0, "@lsp.typemod.property.defaultLibrary", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "@lsp.typemod.type.defaultLibrary", { fg = vim.g.AlbaNamespace })
 vim.api.nvim_set_hl(0, "@lsp.typemod.variable.readonly.go", { fg = vim.g.AlbaConstant })
-
+vim.api.nvim_set_hl(0, "@variable.member", { fg = vim.g.AlbaProperty })
 
 -- Markdown
 
@@ -307,6 +307,7 @@ vim.g.alba_hl_patterns = {
   { match = "decorator",           colour = vim.g.AlbaMisc },
   { match = "defaultparam",        colour = vim.g.AlbaPunctuation },
   { match = "derive",              colour = vim.g.AlbaNamespace },
+  { match = "destructure",         colour = vim.g.AlbaVariable },
   { match = "dot",                 colour = vim.g.AlbaPunctuation },
   { match = "enum",                colour = vim.g.AlbaType },
   { match = "equal",               colour = vim.g.AlbaPunctuation },
@@ -314,6 +315,7 @@ vim.g.alba_hl_patterns = {
   { match = "float",               colour = vim.g.AlbaConstant },
   { match = "funcdef",             colour = vim.g.AlbaKeyword },
   { match = "function",            colour = vim.g.AlbaFunction },
+  { match = "functype",            colour = vim.g.AlbaVariable },
   { match = "global",              colour = vim.g.AlbaNamespace },
   { match = "globalregexpdot",     colour = vim.g.AlbaMisc },
   { match = "h1",                  colour = vim.g.AlbaVariable },
@@ -322,7 +324,8 @@ vim.g.alba_hl_patterns = {
   { match = "h4",                  colour = vim.g.AlbaVariable },
   { match = "h5",                  colour = vim.g.AlbaVariable },
   { match = "h6",                  colour = vim.g.AlbaVariable },
-  { match = "identifiername",      colour = vim.g.AlbaVariable },
+  { match = "identifiername",      colour = vim.g.AlbaFunction },
+  { match = "interfacename",       colour = vim.g.AlbaVariable },
   { match = "keyword",             colour = vim.g.AlbaKeyword },
   { match = "label",               colour = vim.g.AlbaProperty },
   { match = "macro",               colour = vim.g.AlbaMisc },
@@ -333,7 +336,7 @@ vim.g.alba_hl_patterns = {
   { match = "number",              colour = vim.g.AlbaConstant },
   { match = "operator",            colour = vim.g.AlbaPunctuation },
   { match = "optional",            colour = vim.g.AlbaMisc },
-  { match = "paren",               colour = vim.g.AlbaPunctuation },
+  { match = "parens",              colour = vim.g.AlbaPunctuation },
   { match = "path",                colour = vim.g.AlbaNamespace },
   { match = "predefinedtype",      colour = vim.g.AlbaType },
   { match = "prop",                colour = vim.g.AlbaProperty },
@@ -369,7 +372,6 @@ vim.g.alba_hl_patterns = {
   { match = "typearg",             colour = vim.g.AlbaPunctuation },
   { match = "typedef",             colour = vim.g.AlbaKeyword },
   { match = "typereference",       colour = vim.g.AlbaType },
-  { match = "typescriptcall",      colour = vim.g.AlbaPunctuation },
   { match = "unaryop",             colour = vim.g.AlbaPunctuation },
   { match = "vardef",              colour = vim.g.AlbaKeyword },
   { match = "variabledeclaration", colour = vim.g.AlbaVariable },
@@ -420,6 +422,7 @@ local function alba_apply_patterns()
   vim.api.nvim_set_hl(0, "jsonFold", { fg = vim.g.AlbaPunctuation })
   vim.api.nvim_set_hl(0, "jsonKeywordMatch", { fg = vim.g.AlbaPunctuation })
   vim.api.nvim_set_hl(0, "jsonQuote", { fg = vim.g.AlbaPunctuation })
+  vim.api.nvim_set_hl(0, "typescriptProperty", { fg = vim.g.AlbaPunctuation })
 end
 
 vim.api.nvim_create_autocmd({ "BufWinEnter" }, {

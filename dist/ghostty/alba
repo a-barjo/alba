@@ -1,10 +1,10 @@
 background = #181628
-foreground = #ffe1d6
+foreground = #ffddd1
 
 palette = 0=#312d4c
-palette = 1=#ea938c
+palette = 1=#ea8e88
 palette = 2=#c5d89c
-palette = 3=#ffcc75
+palette = 3=#ffd284
 palette = 4=#f29d68
 palette = 5=#f7bb96
 palette = 6=#f9d9c5
