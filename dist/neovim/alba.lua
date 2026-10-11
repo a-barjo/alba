@@ -328,6 +328,7 @@ vim.g.alba_hl_patterns = {
   { match = "identifiername",      colour = vim.g.AlbaFunction },
   { match = "imaginary",           colour = vim.g.AlbaMisc },
   { match = "interfacename",       colour = vim.g.AlbaVariable },
+  { match = "itemstart",           colour = vim.g.AlbaPunctuation },
   { match = "keyword",             colour = vim.g.AlbaKeyword },
   { match = "label",               colour = vim.g.AlbaProperty },
   { match = "macro",               colour = vim.g.AlbaMisc },
