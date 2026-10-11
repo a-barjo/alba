@@ -15,7 +15,7 @@ vim.g.AlbaCoral = "#ffb6a8"
 vim.g.AlbaDusk = "#ad9ae0"
 vim.g.AlbaHaze = "#ffddd1"
 vim.g.AlbaLuz = "#ffd284"
-vim.g.AlbaOrange = "#f29d68"
+vim.g.AlbaOrange = "#f29b6d"
 vim.g.AlbaPeach = "#ffd4b2"
 vim.g.AlbaPink = "#f29bc5"
 vim.g.AlbaRouge = "#ea8e88"
@@ -31,7 +31,6 @@ vim.g.AlbaWhite = "#ffffff"
 
 vim.api.nvim_set_hl(0, "CmpItemAbbrMatch", { fg = vim.g.AlbaWhite })
 vim.api.nvim_set_hl(0, "ColorColumn", { bg = vim.g.AlbaGrey1 })
-vim.api.nvim_set_hl(0, "Comment", { fg = vim.g.AlbaGrey6, italic = true })
 vim.api.nvim_set_hl(0, "CurSearch", { fg = vim.g.AlbaBlack, bg = vim.g.AlbaLuz })
 vim.api.nvim_set_hl(0, "CursorColumn", { bg = vim.g.AlbaEditor })
 vim.api.nvim_set_hl(0, "CursorLine", { bg = vim.g.AlbaGrey1 })
@@ -97,7 +96,6 @@ vim.api.nvim_set_hl(0, "TabLine", { fg = vim.g.AlbaGrey5, bg = vim.g.AlbaGrey1 }
 vim.api.nvim_set_hl(0, "TabLineFill", { bg = vim.g.AlbaGrey1 })
 vim.api.nvim_set_hl(0, "TabLineSel", { fg = vim.g.AlbaGrey8, bg = vim.g.AlbaGrey2 })
 vim.api.nvim_set_hl(0, "Title", { fg = vim.g.AlbaOrange })
-vim.api.nvim_set_hl(0, "Todo", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaGrey2, italic = true })
 vim.api.nvim_set_hl(0, "Underlined", { fg = vim.g.AlbaHaze, underline = true })
 vim.api.nvim_set_hl(0, "VertSplit", { fg = vim.g.AlbaGrey6, bg = vim.g.AlbaEditor })
 vim.api.nvim_set_hl(0, "Visual", { fg = "NONE", bg = vim.g.AlbaGrey2 })
@@ -120,7 +118,7 @@ vim.g.AlbaMisc = vim.g.AlbaDusk
 vim.g.AlbaNamespace = vim.g.AlbaWave
 vim.g.AlbaProperty = vim.g.AlbaCoral
 vim.g.AlbaPunctuation = vim.g.AlbaGrey6
-vim.g.AlbaStorage = vim.g.AlbaGrey7
+vim.g.AlbaStorage = vim.g.AlbaWave
 vim.g.AlbaString = vim.g.AlbaPeach
 vim.g.AlbaType = vim.g.AlbaPink
 vim.g.AlbaVariable = vim.g.AlbaHaze
@@ -135,7 +133,7 @@ vim.api.nvim_set_hl(0, "@character.special", { fg = vim.g.AlbaNamespace })
 vim.api.nvim_set_hl(0, "@comment", { fg = vim.g.AlbaComment, italic = true })
 vim.api.nvim_set_hl(0, "@comment.error", { fg = vim.g.AlbaRouge })
 vim.api.nvim_set_hl(0, "@comment.note", { fg = vim.g.AlbaString })
-vim.api.nvim_set_hl(0, "@comment.todo", { fg = vim.g.AlbaNamespace })
+vim.api.nvim_set_hl(0, "@comment.todo", { fg = vim.g.AlbaBlack, bg = vim.g.AlbaNamespace, bold = true })
 vim.api.nvim_set_hl(0, "@comment.warning", { fg = vim.g.AlbaLuz })
 vim.api.nvim_set_hl(0, "@constant", { fg = vim.g.AlbaLuz })
 vim.api.nvim_set_hl(0, "@constant.builtin", { fg = vim.g.AlbaNamespace })
@@ -158,7 +156,7 @@ vim.api.nvim_set_hl(0, "@lsp.type.function", { fg = vim.g.AlbaFunction })
 vim.api.nvim_set_hl(0, "@lsp.type.interface", { fg = vim.g.AlbaType })
 vim.api.nvim_set_hl(0, "@lsp.type.keyword", { fg = vim.g.AlbaKeyword })
 vim.api.nvim_set_hl(0, "@lsp.type.macro", { fg = vim.g.AlbaMisc })
-vim.api.nvim_set_hl(0, "@lsp.type.member", { fg = vim.g.AlbaFunction })
+vim.api.nvim_set_hl(0, "@lsp.type.member", { fg = vim.g.AlbaProperty })
 vim.api.nvim_set_hl(0, "@lsp.type.method", { fg = vim.g.AlbaFunction })
 vim.api.nvim_set_hl(0, "@lsp.type.modifier", { fg = vim.g.AlbaMisc })
 vim.api.nvim_set_hl(0, "@lsp.type.namespace", { fg = vim.g.AlbaNamespace })
@@ -166,7 +164,7 @@ vim.api.nvim_set_hl(0, "@lsp.type.number", { fg = vim.g.AlbaConstant })
 vim.api.nvim_set_hl(0, "@lsp.type.operator", { fg = vim.g.AlbaPunctuation })
 vim.api.nvim_set_hl(0, "@lsp.type.parameter", { fg = vim.g.AlbaVariable })
 vim.api.nvim_set_hl(0, "@lsp.type.property", { fg = vim.g.AlbaProperty })
-vim.api.nvim_set_hl(0, "@lsp.type.regexp", { fg = vim.g.AlbaMisc })
+vim.api.nvim_set_hl(0, "@lsp.type.regexp", { fg = vim.g.AlbaNamespace })
 vim.api.nvim_set_hl(0, "@lsp.type.string", { fg = vim.g.AlbaString })
 vim.api.nvim_set_hl(0, "@lsp.type.struct", { fg = vim.g.AlbaString })
 vim.api.nvim_set_hl(0, "@lsp.type.type", { fg = vim.g.AlbaType })
@@ -277,6 +275,7 @@ vim.api.nvim_set_hl(0, "String", { link = "@string" })
 vim.api.nvim_set_hl(0, "Structure", { link = "@type" })
 vim.api.nvim_set_hl(0, "Tag", { link = "@tag" })
 vim.api.nvim_set_hl(0, "Todo", { link = "@comment.todo" })
+vim.api.nvim_set_hl(0, "Todo", { link = "@comment.todo" })
 vim.api.nvim_set_hl(0, "Type", { link = "@type" })
 vim.api.nvim_set_hl(0, "Typedef", { link = "@type.definition" })
 vim.api.nvim_set_hl(0, "Underlined", { link = "@markup.underline" })
@@ -296,6 +295,8 @@ vim.g.alba_hl_patterns = {
   { match = "bracket",             colour = vim.g.AlbaPunctuation },
   { match = "brackets",            colour = vim.g.AlbaPunctuation },
   { match = "builtin",             colour = vim.g.AlbaNamespace },
+  { match = "cast",                colour = vim.g.AlbaMisc },
+  { match = "classdecl",           colour = vim.g.AlbaKeyword },
   { match = "classid",             colour = vim.g.AlbaMisc },
   { match = "classname",           colour = vim.g.AlbaVariable },
   { match = "closestring",         colour = vim.g.AlbaMisc },
@@ -311,8 +312,8 @@ vim.g.alba_hl_patterns = {
   { match = "dot",                 colour = vim.g.AlbaPunctuation },
   { match = "enum",                colour = vim.g.AlbaType },
   { match = "equal",               colour = vim.g.AlbaPunctuation },
+  { match = "escape",              colour = vim.g.AlbaMisc },
   { match = "execution",           colour = vim.g.AlbaKeyword },
-  { match = "float",               colour = vim.g.AlbaConstant },
   { match = "funcdef",             colour = vim.g.AlbaKeyword },
   { match = "function",            colour = vim.g.AlbaFunction },
   { match = "functype",            colour = vim.g.AlbaVariable },
@@ -325,19 +326,21 @@ vim.g.alba_hl_patterns = {
   { match = "h5",                  colour = vim.g.AlbaVariable },
   { match = "h6",                  colour = vim.g.AlbaVariable },
   { match = "identifiername",      colour = vim.g.AlbaFunction },
+  { match = "imaginary",           colour = vim.g.AlbaMisc },
   { match = "interfacename",       colour = vim.g.AlbaVariable },
   { match = "keyword",             colour = vim.g.AlbaKeyword },
   { match = "label",               colour = vim.g.AlbaProperty },
   { match = "macro",               colour = vim.g.AlbaMisc },
+  { match = "member",              colour = vim.g.AlbaProperty },
   { match = "method",              colour = vim.g.AlbaFunction },
   { match = "namespace",           colour = vim.g.AlbaNamespace },
   { match = "noise",               colour = vim.g.AlbaPunctuation },
-  { match = "notation",            colour = vim.g.AlbaMisc },
   { match = "number",              colour = vim.g.AlbaConstant },
   { match = "operator",            colour = vim.g.AlbaPunctuation },
   { match = "optional",            colour = vim.g.AlbaMisc },
   { match = "parens",              colour = vim.g.AlbaPunctuation },
   { match = "path",                colour = vim.g.AlbaNamespace },
+  { match = "pointer",             colour = vim.g.AlbaMisc },
   { match = "predefinedtype",      colour = vim.g.AlbaType },
   { match = "prop",                colour = vim.g.AlbaProperty },
   { match = "punctuation",         colour = vim.g.AlbaPunctuation },
@@ -360,7 +363,6 @@ vim.g.alba_hl_patterns = {
   { match = "spread",              colour = vim.g.AlbaPunctuation },
   { match = "storage",             colour = vim.g.AlbaStorage },
   { match = "structure",           colour = vim.g.AlbaKeyword },
-  { match = "substitution",        colour = vim.g.AlbaMisc },
   { match = "symbol",              colour = vim.g.AlbaProperty },
   { match = "tag",                 colour = vim.g.AlbaMisc },
   { match = "templatesb",          colour = vim.g.AlbaMisc },

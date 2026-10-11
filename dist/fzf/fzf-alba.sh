@@ -1,9 +1,9 @@
 export FZF_DEFAULT_OPTS="\
 --color=bg+:#201d35 \
 --color=fg:#ffddd1,fg+:#ffd4b2 \
---color=hl:#f29d68,hl+:#f29d68 \
+--color=hl:#f29b6d,hl+:#f29b6d \
 --color=info:#938eb2 \
---color=prompt:#f29d68 \
+--color=prompt:#f29b6d \
 --color=pointer:#ffd4b2 \
 --color=marker:#c5d89c \
 --color=spinner:#ad9ae0 \
