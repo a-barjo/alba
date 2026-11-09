@@ -81,24 +81,34 @@ func main() {
 			panic(err)
 		}
 
-		distFile := filepath.Join(distDir, filepath.Base(metadata.Destination))
+		var distFile string
+
+		if metadata.Destination != "" {
+			distFile = filepath.Join(distDir, filepath.Base(metadata.Destination))
+		} else {
+			distFile = filepath.Join(distDir, "alba"+filepath.Ext(metadata.Src))
+		}
+
 		err = os.WriteFile(distFile, []byte(parsedTemplate), 0644)
 		if err != nil {
 			panic(err)
 		}
 		fmt.Println("Successfully created dist file", distFile)
 
-		destinationDir := expandHome(filepath.Dir(metadata.Destination))
-		err = os.MkdirAll(destinationDir, 0755)
-		if err != nil {
-			panic(err)
+		if metadata.Destination != "" {
+			destinationDir := expandHome(filepath.Dir(metadata.Destination))
+			err = os.MkdirAll(destinationDir, 0755)
+			if err != nil {
+				panic(err)
+			}
+
+			destinationFile := expandHome(metadata.Destination)
+			err = os.WriteFile(destinationFile, []byte(parsedTemplate), 0644)
+			if err != nil {
+				panic(err)
+			}
+			fmt.Println("\tSuccessfully synced with", destinationFile)
 		}
 
-		destinationFile := expandHome(metadata.Destination)
-		err = os.WriteFile(destinationFile, []byte(parsedTemplate), 0644)
-		if err != nil {
-			panic(err)
-		}
-		fmt.Println("\tSuccessfully synced with", destinationFile)
 	}
 }

@@ -1,0 +1,31 @@
+:root {
+  --ALBA_WHITE: #ffffff;
+  --ALBA_BLACK: #151428;
+  --ALBA_GREY1: #1c1a35;
+  --ALBA_GREY2: #2c2a4c;
+  --ALBA_GREY3: #3f3d66;
+  --ALBA_GREY4: #55527f;
+  --ALBA_GREY5: #6e6b99;
+  --ALBA_GREY6: #8885b2;
+  --ALBA_GREY7: #a5a3cc;
+  --ALBA_GREY8: #c5c3e5;
+  --ALBA_DUSK: #927dc6;
+  --ALBA_PINK: #f29bc5;
+  --ALBA_PEACH: #ffd4b2;
+  --ALBA_CORAL: #ffb6a8;
+  --ALBA_ROUGE: #ea8e88;
+  --ALBA_LUZ: #ffd284;
+  --ALBA_WAVE: #b6bdea;
+  --ALBA_ORANGE: #f29b6d;
+  --ALBA_ORANGE_GRADE_2: #f7bb96;
+  --ALBA_ORANGE_GRADE_3: #f9d9c5;
+  --ALBA_HAZE: #ffddd1;
+  --ALBA_GREEN: #c5d89c;
+  --ALBA_BLUE: #a0c7e8;
+  --ALBA_GREEN_BRIGHT: #d0e0af;
+  --ALBA_ROUGE_BRIGHT: #f9bfb1;
+  --ALBA_LUZ_BRIGHT: #ffe2b2;
+  --ALBA_ORANGE_BRIGHT: #f7bb96;
+  --ALBA_ORANGE_GRADE_2_BRIGHT: #f9d4bd;
+  --ALBA_ORANGE_GRADE_3_BRIGHT: #fce7d9;
+}
