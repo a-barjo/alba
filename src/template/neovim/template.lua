@@ -13,6 +13,7 @@ vim.g.AlbaGrey8 = "{{ALBA_GREY8}}"
 
 vim.g.AlbaCoral = "{{ALBA_CORAL}}"
 vim.g.AlbaDusk = "{{ALBA_DUSK}}"
+vim.g.AlbaGreen = "{{ALBA_GREEN}}"
 vim.g.AlbaHaze = "{{ALBA_HAZE}}"
 vim.g.AlbaLuz = "{{ALBA_LUZ}}"
 vim.g.AlbaOrange = "{{ALBA_ORANGE}}"
@@ -21,10 +22,8 @@ vim.g.AlbaPink = "{{ALBA_PINK}}"
 vim.g.AlbaRouge = "{{ALBA_ROUGE}}"
 vim.g.AlbaWave = "{{ALBA_WAVE}}"
 
-vim.g.AlbaBlack = "{{ALBA_BLACK}}"
 vim.g.AlbaEditor = vim.g.AlbaTransparent and "none" or vim.g.AlbaBlack
-vim.g.AlbaGreen = "{{ALBA_GREEN}}"
-vim.g.AlbaBlue = "{{ALBA_BLUE}}"
+vim.g.AlbaBlack = "{{ALBA_BLACK}}"
 vim.g.AlbaWhite = "{{ALBA_WHITE}}"
 
 -- Editor
