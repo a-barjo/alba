@@ -22,9 +22,9 @@ vim.g.AlbaPink = "#f29bc5"
 vim.g.AlbaRouge = "#ea8e88"
 vim.g.AlbaWave = "#b6bdea"
 
-vim.g.AlbaEditor = vim.g.AlbaTransparent and "none" or vim.g.AlbaBlack
 vim.g.AlbaBlack = "#151428"
 vim.g.AlbaWhite = "#ffffff"
+vim.g.AlbaEditor = vim.g.AlbaTransparent and "none" or vim.g.AlbaBlack
 
 -- Editor
 

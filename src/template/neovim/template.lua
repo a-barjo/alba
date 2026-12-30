@@ -22,9 +22,9 @@ vim.g.AlbaPink = "{{ALBA_PINK}}"
 vim.g.AlbaRouge = "{{ALBA_ROUGE}}"
 vim.g.AlbaWave = "{{ALBA_WAVE}}"
 
-vim.g.AlbaEditor = vim.g.AlbaTransparent and "none" or vim.g.AlbaBlack
 vim.g.AlbaBlack = "{{ALBA_BLACK}}"
 vim.g.AlbaWhite = "{{ALBA_WHITE}}"
+vim.g.AlbaEditor = vim.g.AlbaTransparent and "none" or vim.g.AlbaBlack
 
 -- Editor
 
